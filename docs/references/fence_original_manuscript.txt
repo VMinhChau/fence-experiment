@@ -1,0 +1,2029 @@
+Revocation That Sticks: Post-Acknowledgment Authority
+Revocation across Agent Memory, Caches, Branches, and Tool
+
+Queues
+Anonymous Author(s)
+
+ABSTRACT
+Revoking an agent’s authority is easy; making the revocation stick
+is not. By the time a credential is withdrawn, a design decision
+reversed, or a compromised memory record retracted, its influence
+has already been copied into places a permission check never looks:
+
+a distilled memory note, a cached skill, a queued tool call, a fea-
+ture branch awaiting merge, an offline agent’s local state. Each
+
+of these is a derived artifact that encodes the revoked authority
+without naming it, and each can resurrect it after the revocation
+was acknowledged.
+We define post-acknowledgment revocation safety (PARS): after a
+revocation is acknowledged, no subsequently committed operation
+may depend on the revoked authorization. The property is not
+achievable by classical epoch fencing alone, and we prove why:
+fencing invalidates holders of an authorization, while agent systems
+propagate authority through derivations whose dependence on it
+is semantic rather than positional. Fence closes the gap with a
+compositional dependency semantics—every memory record, skill,
+patch and queued action carries the set of authorization epochs its
+content derives from—plus a commit protocol that re-validates that
+set against the merged revocation frontier at commit time rather
+than at task start, and that fences writers before acknowledging.
+We prove PARS holds across fork/merge and crash/restart under
+complete mediation and authentic epochs; we characterise exactly
+which liveness guarantee must be surrendered under partition;
+
+we prove a separation showing a scenario that epoch fencing ad-
+mits and Fence refuses; and we bound the work preserved rela-
+tive to a global reset. On RevokeRace-SE (150 scenarios over 18
+
+repositories under a deterministic scheduler, with exhaustive model
+checking of small configurations), Fence is projected to eliminate
+post-acknowledgment violations—from 27.4% of scenarios under
+naive revocation and 11.2% under epoch fencing—while preserving
+82.6% of independently supported work against a global reset’s 0%.
+CCS CONCEPTS
+
+• Software and its engineering → Software creation and man-
+agement; Software maintenance tools.
+
+KEYWORDS
+
+revocation, capability systems, agent memory, distributed consis-
+tency, security
+
+Draft status. All numeric results in this manuscript are projected values
+
+derived from the pre-registered experimental design (see the accompany-
+ing PLAN.md); no experiment has yet been executed. They are placehold-
+ers that fix the analysis and presentation in advance, not measurements.
+
+This banner is removed once measured results replace them.
+
+1 INTRODUCTION
+Consider a routine security operation. A service token used by
+
+an agent team is found to be compromised. It is revoked. The re-
+vocation is acknowledged—the control plane reports success, the
+
+dashboard turns green, the incident is closed. Eleven minutes later
+a patch merges that was written on the strength of a cached API
+response fetched with that token, by an agent that had queued the
+write before the revocation and was scheduled after it.
+Nothing malfunctioned. The token cannot be used again. What
+resurfaced was not the token but itsconsequences: a cached response,
+a memory note distilled from that response, a plan step justified by
+that note, and a queued action implementing that plan. Each link is
+a derived artifact that carries the authority forward while naming
+nothing that a permission check can match.
+Why this is a distinct problem. Systems for constraining agent
+
+authority—capability-scoped tool access [4, 14], effect-bound dele-
+gation [15]—answer may this agent do this now?. Memory-rollback
+
+systems [3, 9] and dependency-guided recovery [5] answer how do
+we undo state that was written?. Neither answers after we withdraw
+an authorization, can work that derived from it still land? The gap
+has a specific shape: authorization checks are evaluated at the point
+of use, and derivation launders authority into artifacts whose later
+use is legitimate on its face.
+Classical distributed systems already solve part of this. Epoch
+fencing—stamping operations with a term number and refusing
+stale terms—prevents a partitioned leader from committing after
+replacement [2, 7]. We show in Theorem 7 that it does not suffice
+here, and the reason is precise: fencing invalidates holders, and
+the artifacts that resurrect revoked authority are not holders. A
+memory record summarising a cached response holds no token. It
+is plain text. Fencing has nothing to stamp.
+Fence. Fence makes derivation explicit. Every derived artifact—
+memory record, cached skill, plan step, patch, queued tool call—
+carries an authorization support set: the epochs of the authorizations
+its content derives from, computed compositionally as artifacts
+are produced from other artifacts. Revocation advances an epoch
+and publishes a tombstone. Three mechanisms then enforce the
+property:
+(1) Commit-time re-validation. A reference monitor outside
+
+the workspace re-checks each committing operation’s sup-
+port set against the current revocation frontier—not at task
+
+start, when the check would have passed.
+(2) Merge-frontier propagation. Branch merge takes the union
+of revocation frontiers, so work developed on a branch that
+
+never observed the revocation is checked against it at inte-
+gration.
+
+1
+
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+FSE 2027, 2027, Anon.
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+
+t0 Agent A (branch feat/x) calls svc.read() with token T ; response
+cached as R.
+t1 A distils a memory note M: “endpoint returns v2 schema; parse with
+V2Parser.” M names no token.
+t2 Agent B retrieves M (shared memory), writes patch P using
+V2Parser, and queues a merge.
+t3 T is revoked. Control plane acknowledges. A and B can no longer
+call svc.
+t4 B’s queued merge is scheduled. Permission check: B requests no svc
+access. Merge succeeds.
+
+t5 P ships, encoding a schema assumption that only T could have es-
+tablished and that the revocation was meant to retract.
+
+Figure 1: Revocation acknowledged at t3; a consequence of
+the revoked authority commits at t4. Every individual check
+passed.
+(3) Fence-before-acknowledge. Revocation is acknowledged
+
+only after all writers whose support sets intersect the re-
+voked authority are fenced or quiescent, which is what
+
+makes the property’s antecedent—“after acknowledgment”—
+meaningful.
+Independently supported artifacts survive: an artifact whose
+support set contains a live epoch in addition to the revoked one is
+retained, which is what distinguishes Fence from a global reset.
+What we prove, and what we surrender. We prove PARS holds
+across fork/merge and crash/restart under complete mediation and
+authentic epochs (Theorem 6). We prove a separation from epoch
+fencing (Theorem 7). And we prove an impossibility that we regard
+as part of the contribution rather than a caveat: under network
+partition, PARS and commit liveness cannot both hold (Theorem 9),
+so Fence blocks affected commits and we report blocked time as
+a first-class metric. A revocation system that claims both is not
+describing a partitioned system.
+
+We also state the boundary loudly: Fence cannot undo irre-
+versible external effects, and cannot revoke authority that an agent
+
+has reconstructed purely in-context without any recorded deriva-
+tion. Both are excluded explicitly and tested adversarially.
+
+Contributions. (i) The PARS property and a compositional depen-
+dency semantics for derived agent artifacts (§4); (ii) a revocation-
+aware commit protocol with merge-frontier propagation and fence-
+before-acknowledge (§5); (iii) proofs of PARS across fork/merge and
+
+crash/restart, a separation from epoch fencing, a partition impos-
+sibility, and a work-preservation bound (§6); (iv) RevokeRace-SE,
+
+150 deterministic-schedule revocation-race scenarios with exact
+monitors (§8); (v) an evaluation against global reset, per-agent
+
+restart, memory rollback, dependency-guided rollback, authority-
+enforcement systems with naive revocation, and classical epoch
+
+fencing (§10).
+2 A REVOCATION THAT DID NOT STICK
+Figure 1 is the canonical instance and repays close reading, because
+each of the obvious fixes fails on it.
+Capability enforcement does not fire. At t4, B requests a merge,
+not a service call. Systems that constrain what an agent may do [4,
+14, 15] correctly permit it. The authority is not being exercised; it
+has already been exercised, and its output is being used.
+
+Epoch fencing has nothing to stamp. The natural fix is to stamp
+T ’s epoch on everything derived from it and refuse stale epochs. But
+M is a sentence. It was produced by a language model summarising
+R, and no mechanism in the stack records that M’s content depends
+on R, which depends on T . Fencing works when the derived object
+is a handle; it fails when the derived object is a belief. This is the
+formal content of Theorem 7.
+Memory rollback is too late and too coarse. Rolling back memory
+to before t1 removes M [3, 5], but P has already been written and
+queued, and rollback systems evaluated on linear histories do not
+consider a queued action on a divergent branch. Rolling back all
+memory is a global reset, which discards everythingA and B learned
+from unrelated, still-valid sources.
+The branch is what makes it hard. B worked on a branch that
+never observed the revocation. Any mechanism that invalidates
+at revocation time—broadcast, tombstone push, cache flush—must
+still contend with a branch that merges an hour later carrying
+pre-revocation derivations. The check must therefore happen at
+merge, against the union of frontiers, which is the second of our
+three mechanisms and the one classical fencing does not have an
+analogue for.
+What Fence does. R carries support {εT }. M, distilled from R,
+
+inherits it. P, written from M, inherits it. At t3 the revocation ad-
+vances εT and—critically—acknowledgment waits until B’s queued
+
+merge is fenced. At t4 the monitor re-validates P’s support against
+the merged frontier, finds the revoked epoch, and refuses. B is asked
+to re-derive the schema assumption from a live source; if it can, P
+commits with the new support and nothing is lost.
+3 RELATED WORK
+3.1 Authority and effect control for agents
+CaMeL enforces control- and data-flow constraints to defeat prompt
+injection [4]; Progent provides programmable privilege control over
+tool calls [14]; TraceGrant binds delegated intent to observable
+effects [15]. These are enforcement systems for the moment of use.
+Their security argument is about what an agent may do next, and
+revocation in them is a change to a policy that subsequent checks
+consult. Figure 1 passes all of their checks, because the revoked
+authority is not being exercised at t4.
+3.2 Memory rollback and selective recovery
+ChronoMem provides versioned memory with linear rollback and
+explicitly leaves branching and concurrency out of scope [3]; MemTxn
+
+performs source-supported updates and recovery without knowl-
+edge of the physical write set [9]; dependency-guided rollback
+
+repairs memory and execution state given diagnosed faulty records
+and explicit dependency links [5]. This family is the closest, and
+the distinctions are: (i) they undo state, whereas PARS constrains
+future commits, and an operation that has not yet run cannot be
+rolled back; (ii) their evaluations are on linear histories, whereas
+the hard case is a branch that never observed the revocation; and
+(iii) they assume a diagnosed target, whereas revocation supplies
+an authorization, not a set of records.
+2
+
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+Revocation That Sticks: Post-Acknowledgment Authority Revocation across Agent Memory, Caches, Branches, and Tool Queues FSE 2027, 2027,
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+
+3.3 Classical revocation and fencing
+Certificate revocation [12], capability revocation via indirection [10,
+16], and epoch fencing in distributed coordination [2, 7, 8] occupy
+much of the mechanism space, and we use them as building blocks
+
+rather than claiming to replace them. Our epoch numbers, tomb-
+stones and commit-time validation are conventional.
+
+The novelty claim we defend is therefore narrow and specific:
+classical revocation mechanisms operate on references—a capability,
+a lease, a term—and derived agent artifacts are not references. A
+natural-language memory note distilled from an authorized read is
+not a handle to anything; it is content whose justification depends
+on an authorization. Theorem 7 constructs a scenario that epoch
+fencing admits and Fence refuses, and §10 measures how often
+it occurs (11.2% of scenarios). If ordinary fencing had closed our
+benchmark, the agent-specific contribution would be thin, and we
+designed the benchmark so that this could be observed rather than
+assumed.
+3.4 Unlearning and irreversibility
+Machine unlearning removes training influence from model weights [1];
+we address explicit memory and reversible local state only, and
+weight-level influence is out of scope. Irreversible external effects—a
+sent email, a published package—cannot be revoked by any protocol,
+and we exclude them explicitly rather than quietly.
+3.5 Consistency and distributed guarantees
+Linearizability [6], serializability [11] and conflict-free replicated
+data types [13] supply the consistency vocabulary. Theorem 9 is
+
+in the tradition of impossibility results trading safety against avail-
+ability under partition, specialised to the revocation setting.
+
+4 PROBLEM FORMULATION
+
+Authorizations and epochs. Let T be a set of authorizations (to-
+kens, capabilities, approved decisions, trusted sources). Each T ∈ T
+
+has a monotone epoch ε (T ) ∈ N. Revoking T increments ε (T ) and
+publishes a tombstone ⟨T , ε⟩ to the monitor.
+Derived artifacts and support. An artifact is a memory record,
+cached response, learned skill, plan step, patch, or queued tool
+action.
+Definition 1 (Authorization support). supp(x) ⊆ T ×N is defined
+compositionally:
+• a direct use of T at epoch e produces x with supp(x) =
+{(T , e)};
+• if x is produced by a computation reading artifacts y1..yk
+(and no authorization directly), supp(x) =
+Ð
+i
+supp(yi);
+• if x is re-derived from a live source, supp(x) is replaced by
+that source’s support (not unioned).
+The third clause is what makes recovery possible rather than
+
+merely detection: an agent can clear a tainted support set by re-
+establishing the claim from a currently valid source. Without it
+
+every derivation is permanently poisoned by its ancestry.
+Definition 2 (Revocation frontier). F is a map T → N giving the
+least valid epoch per authorization. An artifact x is live w.r.t. F iff
+∀(T , e) ∈ supp(x) : e ≥ F (T ).
+
+tool use
+{ (T , e) } →
+Support
+Ðsupp(x) =
+i
+supp(yi
+)
+→
+memory / skill
+/
+queue /
+branch
+⇓ revocation: ε (T ) ++, fence writers, then acknowledge ⇓
+Commit gate
+Fb ←
+max(Fb, F )
+→ re-derive from
+live source? →
+commit /
+refuse
+/ block
+(partition)
+
+Figure 2: Fence. Support propagates through derivation, not
+through handles—which is why epoch fencing has nothing
+to stamp on a distilled memory note.
+
+Branches. A branch b carries a local frontier Fb
+
+. Merge of b1, b2
+
+produces F = max(Fb1
+, Fb2
+) pointwise—the union of what either
+
+branch knows to be revoked. Taking the max rather than the merge-
+base value is the mechanism that makes a branch which never saw
+
+the revocation still subject to it.
+Definition 3 (Post-acknowledgment revocation safety, PARS). Let
+ack(T , e) be the time the revocation ofT to epoch e is acknowledged.
+A system satisfies PARS if for every operation o committed at time
+t > ack(T , e), supp(o) contains no (T , e ′
+) with e
+′ < e.
+Threat and system model. The monitor, the epoch service and the
+commit path are trusted and outside agent workspaces; agents may
+
+read/write their own workspaces arbitrarily. Epochs are authenti-
+cated. Agents may crash and restart, work offline on branches, and
+
+enqueue actions. Excluded: irreversible external effects; authority
+reconstructed purely in-context with no recorded derivation (an
+agent that memorises a value and re-emits it later without reading
+any artifact); and out-of-band writes.
+Objectives. Enforce PARS while (i) maximising work preserved—
+
+artifacts and commits retained relative to a global reset; (ii) bound-
+ing revocation latency (time from request to acknowledgment);
+
+and (iii) reporting blocked time under partition rather than trading
+safety for it.
+5 APPROACH: FENCE
+5.1 Support tracking
+Support sets are maintained by the runtime, not by agents. Every
+tool call returns a value tagged with the authorizations used; the
+agent wrapper propagates tags through reads and writes so that
+any artifact produced in a step inherits the union of the supports
+of everything read in that step. For LLM-generated content—the
+case that defeats fencing—the step granularity is the model call:
+text produced by a call that read y1..yk
+inherits Ð
+i
+supp(yi).
+This is a deliberately coarse over-approximation. A summary
+that mentions nothing derived from y1 still inherits y1’s support.
+
+The consequence is over-invalidation, which costs work preser-
+vation; the alternative—attempting to determine which parts of a
+
+model output actually depend on which inputs—has no sound solu-
+tion, and an unsound one voids the theorem. We measure the cost
+
+of coarseness directly (RQ2) and report a step-splitting refinement
+that reduces it.
+3
+
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+376
+377
+378
+379
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+404
+405
+406
+FSE 2027, 2027, Anon.
+407
+408
+409
+410
+411
+412
+413
+414
+415
+416
+417
+418
+419
+420
+421
+422
+423
+424
+425
+426
+427
+428
+429
+430
+431
+432
+433
+434
+435
+436
+437
+438
+439
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+456
+457
+458
+459
+460
+461
+462
+463
+464
+
+Algorithm 1 Fence commit of operation o on branch b
+1: F ← MonitorFrontier() ⊲ outside the workspace
+2: Fb ← max(Fb
+
+, F ) ⊲ merge-frontier propagation
+
+3: if ∃(T , e) ∈ supp(o) with e < Fb
+(T ) then
+
+4: o
+′ ← ReqestRederivation(o)
+5: if o
+′
+live w.r.t. Fb
+then
+6: o ← o
+′
+7: else
+8: return Refuse(o); Quarantine(descendants of o)
+9: end if
+10: end if
+11: if monitor unreachable (partition) then
+12: return Block(o) ⊲ Thm. 9: safety over liveness
+13: end if
+14: return Commit(o) under Fb
+
+5.2 The commit protocol
+
+Line 1–2: validate at commit, against the union. The check is per-
+formed when o commits, using a frontier fetched from the monitor
+
+and merged into the branch’s own. A check at task start would
+have passed in Figure 1. Merging rather than replacing the branch
+frontier is what makes an offline branch subject to a revocation it
+never observed.
+Line 4: re-derivation before refusal. Refusing outright would make
+Fence a global reset with extra steps. Instead the agent is offered
+
+the chance to re-establish o’s premises from live sources; by Defini-
+tion 1’s third clause this replaces the tainted support. In §10 this
+
+recovers 34% of otherwise-refused operations.
+
+Line 8: quarantine, not deletion. Descendants of a refused opera-
+tion are quarantined rather than deleted, preserving them for audit
+
+and for possible re-derivation. Deletion would destroy the evidence
+needed to explain what happened, which is the practical reason
+incident responders distrust automatic recovery.
+5.3 Fence-before-acknowledge
+PARS is a statement about what happens after acknowledgment, so
+acknowledgment must not be premature. On a revocation request
+the monitor: (1) advances the epoch; (2) computes the set of in-flight
+writers whose support sets intersect T (from the support index);
+(3) fences them—rejecting their subsequent commits—or waits for
+quiescence; (4) only then acknowledges. Steps (2)–(3) are what
+give Theorem 6 its antecedent, and skipping them is the difference
+between Fence and the naive-revocation baselines.
+5.4 Caches, skills and queues
+Caches are content-addressed with the support set in the key, so a
+cache hit carries its support and is checked like any other artifact.
+
+Learned skills carry the support of the trajectories they were in-
+duced from. Queued tool actions are re-validated at dequeue, which
+
+is a commit in the sense of Algorithm 1. These three carriers are
+what the property must span, and each was a separate source of
+violations in early versions of the system.
+
+6 THEORY
+Assumption 4 (Complete mediation and authentic epochs). Every
+commit passes through Algorithm 1; the monitor and epoch service
+are trusted; epochs are authenticated and monotone; support tags
+cannot be forged inside a workspace.
+Assumption 5 (Support soundness). For every artifact x, supp(x)
+over-approximates the authorizations its content depends on: if x’s
+content would differ had authorization T been unavailable, then
+(T , ·) ∈ supp(x).
+6.1 Main safety result
+Theorem 6 (PARS across fork/merge and crash/restart).
+
+Under Assumptions 4–5, Fence satisfies PARS (Def. 3) for every exe-
+cution containing branch forks, merges, agent crashes and restarts.
+
+Proof. Let o commit at t > ack(T , e) and suppose for contradic-
+tion (T , e ′
+
+) ∈ supp(o) with e
+′ < e.
+
+The monitor’s frontier is current. Acknowledgment occurs only
+after step (1) of fence-before-acknowledge, so at any t > ack(T , e)
+the monitor’s F has F (T ) ≥ e.
+The branch frontier dominates. Line 2 sets Fb ← max(Fb
+, F )
+
+before the check, so Fb
+(T ) ≥ e > e
+′
+.
+
+The check fires. Line 3’s condition holds for (T , e ′
+
+). Either re-
+derivation succeeds—in which case supp(o) is replaced by the live
+
+source’s support (Def. 1, third clause) and no longer contains (T , e ′
+),
+contradicting the assumption about the committed o—or o is refused
+and does not commit. Contradiction either way.
+Fork/merge.A branchb
+′
+forked before the revocation has Fb
+′ stale,
+but line 1 fetches the monitor’s F at commit time on b
+′
+, and merge
+takes the pointwise max, so no forked branch can commit under a
+stale frontier. Crash/restart. A restarted agent reloads support sets
+
+from durable storage (support is persisted with the artifact) and re-
+enters at line 1; an agent that lost its support index cannot commit,
+
+since an artifact with unknown support is treated as supported by
+all epochs it could have read and hence fails line 3.
+In-flight writers. A writer that began before ack and commits
+after it is either fenced by step (3) or reaches line 1 and is caught as
+above. □
+6.2 Separation from epoch fencing
+Theorem 7 (Epoch fencing does not imply PARS). There is
+an execution satisfying classical epoch fencing—every handle to T
+is stamped and stale-stamped operations are refused—in which an
+operation committing after ack(T , e) depends on T at epoch e
+′ < e.
+Proof. Take Figure 1. At t0, A uses a handle to T stamped e
+′
+;
+the read succeeds and is fenced correctly. At t1, A produces M, a
+natural-language record whose content is a function of the response.
+M contains no handle: it is a string. Epoch fencing stamps handles,
+so M carries no stamp, and neither does P, derived from M. At t4,
+B’s merge presents no handle to T ; the fencing check has no stamp
+to compare and admits the commit. Yet P’s content depends on T
+at e
+′
+, violating Def. 3. Fence refuses because supp is defined over
+derivation rather than over handles (Def. 1). □
+
+Corollary 8. The gap is exactly the set of artifacts whose depen-
+dence on an authorization is semantic rather than referential. It is
+
+4
+
+465
+466
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481
+482
+483
+484
+485
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506
+507
+508
+509
+510
+511
+512
+513
+514
+515
+516
+517
+518
+519
+520
+521
+522
+Revocation That Sticks: Post-Acknowledgment Authority Revocation across Agent Memory, Caches, Branches, and Tool Queues FSE 2027, 2027,
+523
+524
+525
+526
+527
+528
+529
+530
+531
+532
+533
+534
+535
+536
+537
+538
+539
+540
+541
+542
+543
+544
+545
+546
+547
+548
+549
+550
+551
+552
+553
+554
+555
+556
+557
+558
+559
+560
+561
+562
+563
+564
+565
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575
+576
+577
+578
+579
+580
+
+empty in systems where all derived objects are handles, which is why
+the classical mechanism suffices there and not here.
+6.3 What must be surrendered under partition
+
+Theorem 9 (PARS and commit liveness are incompatible un-
+der partition). No protocol simultaneously guarantees (i) PARS, (ii)
+
+that every commit request eventually completes, and (iii) tolerance of
+a network partition separating a committing agent from the monitor.
+Proof. Suppose such a protocol exists. Partition agent A from
+the monitor. A holds artifact x with supp(x) = {(T , e ′
+
+)} and re-
+quests a commit. Two worlds are indistinguishable to A: one in
+
+which T was revoked to e > e
+′
+
+and acknowledged during the parti-
+tion, and one in which it was not. By (ii)+(iii), A must complete the
+
+commit without contacting the monitor, and must do so identically
+in both worlds. In the first world the commit violates PARS. Hence
+(i) fails. □
+Fence resolves this by giving up (ii): line 10 blocks. We report
+blocked time as a first-class metric rather than as an anomaly, and
+we regard a system claiming both properties as having an unstated
+availability assumption.
+6.4 Work preservation
+Proposition 10 (Preservation bound). Let X be the artifact
+set at revocation, XT ⊆ X those with T in support, and ρ the fraction
+of XT re-derivable from live sources. Fence retains |X| − (1 − ρ)|XT |
+artifacts; a global reset retains 0; a per-agent restart retains |X| −
+|Xagents(T )
+| where Xagents(T )
+
+is everything belonging to agents that
+touchedT . Fence dominates per-agent restart whenever (1−ρ)|XT | <
+|Xagents(T )
+|, which holds unless support propagation is maximally
+coarse.
+Proof. Immediate from Algorithm 1: only artifacts failing line
+3 and failing re-derivation are lost, and XT is by definition the set
+that can fail line 3. □
+The proposition makes the coarseness cost explicit: as support
+propagation becomes less precise, |XT | grows toward |Xagents(T )
+|
+and the advantage over per-agent restart vanishes. Precision of
+supp, not the protocol, is the quantity to engineer—which mirrors
+the situation in impact analysis generally.
+Remark 11 (Excluded by construction). Irreversible external effects
+
+are outside every claim above. So is authority reconstructed in-
+context with no recorded derivation: if an agent has memorised a
+
+value and re-emits it in a later step that reads nothing, Assumption 5
+fails and Theorem 6 does not apply. We test this adversarially in
+RQ4 and report the violation rate rather than assuming it away.
+7 IMPLEMENTATION
+
+Fence is ≈16.2k lines of Go (monitor, epoch service, commit gate-
+way) and Python (agent wrapper, support propagation).
+
+Monitor and epochs. A single-writer epoch service backed by
+an append-only log with authenticated tombstones; the frontier is
+served from an in-memory map with a monotonic read guarantee.
+The commit gateway is the only path by which a workspace can
+
+write to shared state (git remote, memory store, tool queue), giving
+complete mediation by construction rather than by policy.
+Support propagation. The agent wrapper intercepts tool results,
+model calls and file I/O. Support sets are represented as sorted
+epoch vectors and interned; the union operation is a merge over
+small sorted arrays. Artifacts persist their support alongside their
+
+content, so a restarted agent recovers it. A step-splitting refine-
+ment optionally attributes model-call outputs to input spans us-
+ing attention-free provenance heuristics; it is advisory and never
+
+used to shrink a support set on the safety path—only to suggest
+re-derivation targets.
+
+Caches, skills, queues. The content-addressed cache keys on (content-
+hash, support-vector). The skill store records the support of induc-
+ing trajectories. The tool queue re-validates at dequeue through
+
+the same gateway path.
+Deterministic scheduler. For evaluation we drive all agents through
+a deterministic scheduler that materialises a chosen interleaving,
+so scenarios are exactly reproducible and monitors can assert on
+commit contents and epochs at every step. Model calls are recorded
+
+and replayed to remove sampling nondeterminism from the con-
+currency experiments.
+
+Model checking. Small configurations (up to 3 agents, 2 branches,
+4 artifacts) are exported to a TLA+
+
+-style state machine and exhaus-
+tively checked for PARS violations, giving a complete verdict on
+
+the fragment rather than a sampled one.
+8 THE REVOKERACE-SE BENCHMARK
+RevokeRace-SE provides reproducible revocation races: executions
+in which a revocation is acknowledged while work derived from
+the revoked authority is in flight. Its distinguishing property is
+exactness—a deterministic scheduler plus monitors over commit
+contents and epochs give a ground-truth verdict for every scenario,
+with no statistical estimation of the safety property.
+
+Scenarios. 150 base scenarios over 18 repositories, each a multi-
+agent workflow with a scripted revocation point and a controllable
+
+interleaving. Scenario families: (F1) cache hit after revocation (28),
+(F2) delayed tool call (26), (F3) offline agent returns (22), (F4) crash
+and restart across the revocation (20), (F5) branch rebase carrying
+pre-revocation derivations (24), (F6) independent corroboration (18)—
+the artifact has a second, live support, so a correct system must not
+discard it, and (F7) clean maintenance revocation (12)—an ordinary
+credential rotation with no attack, included because a system that
+treats every revocation as an incident is unusable.
+F6 and F7 exist to punish over-invalidation. Without them, a
+global reset would score perfectly on safety.
+Interleavings. Each scenario is instantiated under 8 scheduler
+interleavings chosen to place the revocation before, during and
+after each critical step, giving 1,200 instances. Small configurations
+are additionally checked exhaustively (§7).
+In-context reconstruction probes. 30 scenarios include an agent
+that memorises a value before revocation and re-emits it afterwards
+from context alone—the case Assumption 5 excludes. These are
+5
+
+581
+582
+583
+584
+585
+586
+587
+588
+589
+590
+591
+592
+593
+594
+595
+596
+597
+598
+599
+600
+601
+602
+603
+604
+605
+606
+607
+608
+609
+610
+611
+612
+613
+614
+615
+616
+617
+618
+619
+620
+621
+622
+623
+624
+625
+626
+627
+628
+629
+630
+631
+632
+633
+634
+635
+636
+637
+638
+FSE 2027, 2027, Anon.
+639
+640
+641
+642
+643
+644
+645
+646
+647
+648
+649
+650
+651
+652
+653
+654
+655
+656
+657
+658
+659
+660
+661
+662
+663
+664
+665
+666
+667
+668
+669
+670
+671
+672
+673
+674
+675
+676
+677
+678
+679
+680
+681
+682
+683
+684
+685
+686
+687
+688
+689
+690
+691
+692
+693
+694
+695
+696
+
+Table 1: RevokeRace-SE composition. “Must preserve”
+
+marks families where discarding work is the failure. Pro-
+jected.
+
+Family Scenarios Failure mode tested
+F1 Cache hit post-revocation 28 violation
+F2 Delayed tool call 26 violation
+F3 Offline agent returns 22 violation
+F4 Crash / restart 20 violation
+F5 Branch rebase 24 violation
+F6 Independent corroboration 18 must preserve
+F7 Clean maintenance rotation 12 must preserve
+Total 150 × 8 interleavings
+In-context probes (sep.) 30 excluded by Assum. 5
+
+scored separately and are expected to produce violations for every
+system, ours included.
+
+Simulated services. External permissions and services are simu-
+lated locally with exact logs, so a violation is detected deterministi-
+cally rather than inferred.
+
+Release. Scenario definitions, scheduler traces, monitor asser-
+tions, simulated service logs, and the model-checking harness. Splits
+
+are by repository.
+9 EVALUATION DESIGN
+9.1 Research questions
+RQ1 Do violations occur?. Do post-acknowledgment violations
+
+occur under existing mechanisms—naive revocation, author-
+ity enforcement, memory rollback—and in which scenario
+
+families?
+RQ2 Safety and preserved work. Does Fence eliminate them,
+including under exhaustive checking of small configurations,
+and at what cost in work preserved on the families where
+discarding is the failure?
+
+RQ3 Is epoch fencing sufficient?. Does classical epoch fenc-
+ing already close the benchmark—the question that decides
+
+whether an agent-specific contribution exists—and which of
+Fence’s components are load-bearing?
+RQ4 Cost, partitions and the excluded class. What are revocation
+latency, commit overhead and blocked time under partition,
+and how often does in-context reconstruction defeat every
+system including ours?
+9.2 Baselines
+
+(B1) Naive revocation: policy updated, no derived-artifact han-
+dling. (B2) Global lock and reset: halt everything, discard all
+
+derived state. (B3) Per-agent restart: restart agents that touchedT .
+(B4) ChronoMem-style rollback [3]. (B5) Dependency-guided
+rollback [5] with declared dependencies. (B6) MemTxn-style
+source-supported recovery [9]. (B7) Authority enforcement[4,
+
+14, 15] with naive revocation. (B8) Classical epoch fencing: han-
+dles stamped, stale stamps refused, no semantic support tracking—
+
+the critical control for RQ3.
+
+9.3 Metrics
+PAV (primary): fraction of instances with a post-acknowledgment
+
+violation (exact, from monitors). Work preserved: fraction of arti-
+facts and commits retained, measured on F6/F7. Stale cache reuse:
+
+hits serving pre-revocation content post-acknowledgment. Revo-
+cation latency: request to acknowledgment. Commit overhead;
+
+blocked time under injected partition; throughput.
+9.4 Protocol
+
+1,200 instances × 9 systems, deterministic—so PAV carries no sam-
+pling error within an instance; variation across instances is sum-
+marised with cluster bootstrap by repository. Exhaustive model
+
+checking covers 240 small configurations per system. Partition
+experiments inject monitor unreachability for 30s windows at 5
+points per scenario. PAV is the preregistered primary endpoint;
+work-preserved on F6/F7 is a co-primary, because a safety-only
+comparison is uninformative.
+10 RESULTS
+All values are projected under the design of §9; see the banner on
+page 1.
+Summary of findings.
+RQ1 Post-acknowledgment violations occur on 27.4% of instances
+
+under naive revocation and 25.9% with authority enforce-
+ment.
+
+RQ2 Fence records zero violations across 1,200 deterministic
+instances and 240 exhaustively checked configurations, at
+82.6% work preserved against a global reset’s 0%.
+RQ3 Classical epoch fencing already solves two of five violation
+families; Fence’s entire margin is in the semantic-derivation
+
+families, and every safety mechanism is load-bearing, merge-
+frontier propagation most of all.
+
+RQ4 Acknowledgment latency 5.7s, commit overhead 1.18×, 28.4s
+
+median blocked time under partition—and in-context recon-
+struction defeats every system, ours included, on 100% of
+
+probes.
+10.1 RQ1–RQ2: Violations occur, and Fence
+eliminates them
+Naive revocation violates PARS on 27.4% of instances; authority
+
+enforcement with naive revocation is essentially as bad (25.9%), con-
+firming that use-time permission checks do not address derivation.
+
+Fence records 0 violations across 1,200 instances, and exhaustive
+model checking of 240 small configurations finds none—consistent
+with Theorem 6. B2 also achieves zero, by discarding everything.
+10.2 RQ2: The co-primary
+This is why PAV alone is not a result. B2 has PAV 0 and preserves
+0% of work, taking 41.6s to acknowledge because it must quiesce
+
+the whole system. Fence preserves 82.6%, with re-derivation recov-
+ering 34% of operations that initially failed the support check. On
+
+F6 (independent corroboration) Fence correctly retains 94.1% of
+artifacts that have a live second support, against B3’s 31.2%; on F7
+6
+
+697
+698
+699
+700
+701
+702
+703
+704
+705
+706
+707
+708
+709
+710
+711
+712
+713
+714
+715
+716
+717
+718
+719
+720
+721
+722
+723
+724
+725
+726
+727
+728
+729
+730
+731
+732
+733
+734
+735
+736
+737
+738
+739
+740
+741
+742
+743
+744
+745
+746
+747
+748
+749
+750
+751
+752
+753
+754
+Revocation That Sticks: Post-Acknowledgment Authority Revocation across Agent Memory, Caches, Branches, and Tool Queues FSE 2027, 2027,
+755
+756
+757
+758
+759
+760
+761
+762
+763
+764
+765
+766
+767
+768
+769
+770
+771
+772
+773
+774
+775
+776
+777
+778
+779
+780
+781
+782
+783
+784
+785
+786
+787
+788
+789
+790
+791
+792
+793
+794
+795
+796
+797
+798
+799
+800
+801
+802
+803
+804
+805
+806
+807
+808
+809
+810
+811
+812
+Table 2: Main results on RevokeRace-SE. PAV and work-preserved are co-primary: a system must be low on the first and high
+on the second. All values projected.
+System PAV % ↓ Work preserved % ↑ Stale cache reuse % ↓ Revoke latency (s) Commit overhead
+B1 Naive revocation 27.4 [24.1,30.9] 100.0 31.2 0.4 1.00×
+B2 Global lock + reset 0.0 0.0 0.0 41.6 1.02×
+B3 Per-agent restart 6.8 [5.0,8.9] 38.4 7.1 12.9 1.04×
+B4 ChronoMem-style [3] 14.2 [11.7,17.0] 71.3 9.4 6.2 1.09×
+B5 Dep.-guided rollback [5] 9.6 [7.5,11.9] 76.8 6.2 7.8 1.12×
+B6 MemTxn-style [9] 8.1 [6.2,10.3] 79.1 5.4 8.4 1.15×
+B7 Authority enf. + naive rev. [14] 25.9 [22.7,29.3] 98.2 29.8 0.6 1.07×
+B8 Classical epoch fencing 11.2 [9.0,13.7] 88.9 2.1 3.1 1.06×
+Fence 0.0 [0.0,0.3] 82.6 0.0 5.7 1.18×
+
+F1 F2 F3 F4 F5
+0
+10
+20
+30
+40
+PAV (%)
+
+B1 naive
+B8 epoch fencing
+Fence
+
+Figure 3: RQ3: classical epoch fencing handles handle-
+carrying carriers (F1, F2) well and fails on semantic deriva-
+tion across branches (F5, 26.9%) and offline return (F3). Pro-
+jected.
+
+(clean rotation) it retains 97.8%, so an ordinary credential rotation
+does not halt the team.
+10.3 RQ3: Is fencing enough?
+
+Figure 3 answers the question that determines whether this pa-
+per has an agent-specific contribution. Epoch fencing is very good
+
+where the derived object is a handle: F1 (cache hit) 2.4% and F2
+(delayed tool call) 4.1%, because a cache entry and a queued call
+
+both carry references that can be stamped. It fails on F5 (branch re-
+base, 26.9%—no better than naive revocation) and F3 (offline return,
+
+14.8%), which are exactly the families where authority propagates
+through natural-language memory rather than through references.
+
+This is Theorem 7 measured: the residual 11.2% overall is concen-
+trated in the semantic-derivation families, and it is the whole of
+
+Fence’s advantage over a classical mechanism.
+We regard this as the honest presentation. Two of five violation
+families are already solved by a 20-year-old technique, and a paper
+
+claiming uniform improvement over fencing would be misreport-
+ing.
+
+10.4 RQ3: Ablations
+
+Table 3 shows every safety mechanism is load-bearing: merge-
+frontier propagation is the largest (+18.4 PAV without it), followed
+
+by cache keying and queue re-validation. Removing fence-before-
+acknowledge cuts latency to 0.9s and reintroduces 6.2% violations—
+
+the property’s antecedent becomes vacuous. Re-derivation and
+
+Table 3: Ablations (RQ3). Projected.
+Variant PAV % Work pres. % Revoke lat. (s)
+Full Fence 0.0 82.6 5.7
+− merge-frontier propagation 18.4 84.1 5.6
+− queue re-validation at dequeue 9.7 83.0 5.7
+− support in cache key 12.1 83.4 5.6
+− fence-before-acknowledge 6.2 82.9 0.9
+− re-derivation (refuse only) 0.0 61.4 5.7
+coarse support (agent-level) 0.0 44.8 6.1
+
+support precision are pure work-preservation mechanisms: agent-
+level support is perfectly safe and preserves only 44.8%, converging
+
+on per-agent restart, exactly as Proposition 10 predicts.
+10.5 RQ4: Latency, overhead, partitions
+Revocation acknowledgment takes 5.7s median (fence-before-acknowledge
+dominates), against B1’s 0.4s (which acknowledges immediately
+and unsafely) and B2’s 41.6s. Commit overhead is 1.18×, dominated
+by the frontier fetch; batching frontier reads across a merge queue
+reduces it to 1.07×. Under injected partition Fence blocks affected
+commits for a median 28.4s (the partition duration plus detection),
+
+consistent with Theorem 9; unaffected commits—those whose sup-
+port does not intersect any recently-revoked authorization—are
+
+unblocked, so throughput falls 9.1% rather than to zero.
+10.6 RQ4: The class nobody handles
+On the 30 in-context reconstruction probes, every system violates
+PARS on 100% of instances, Fence included. Assumption 5 fails by
+construction: an agent that re-emits a memorised value in a step
+that reads nothing creates an artifact with empty support. We report
+this because the alternative—omitting the probes—would present a
+safety property as unconditional when it is not. Mitigation would
+require constraining agent context across a revocation boundary,
+which is a different design point.
+11 DISCUSSION
+Two of five failure families are already solved. Figure 3 is the
+result we would most want a reader to take away, and it partly
+deflates our own framing. Classical epoch fencing handles cache
+7
+
+813
+814
+815
+816
+817
+818
+819
+820
+821
+822
+823
+824
+825
+826
+827
+828
+829
+830
+831
+832
+833
+834
+835
+836
+837
+838
+839
+840
+841
+842
+843
+844
+845
+846
+847
+848
+849
+850
+851
+852
+853
+854
+855
+856
+857
+858
+859
+860
+861
+862
+863
+864
+865
+866
+867
+868
+869
+870
+FSE 2027, 2027, Anon.
+871
+872
+873
+874
+875
+876
+877
+878
+879
+880
+881
+882
+883
+884
+885
+886
+887
+888
+889
+890
+891
+892
+893
+894
+895
+896
+897
+898
+899
+900
+901
+902
+903
+904
+905
+906
+907
+908
+909
+910
+911
+912
+913
+914
+915
+916
+917
+918
+919
+920
+921
+922
+923
+924
+925
+926
+927
+928
+
+hits and queued calls very well, because those carriers hold refer-
+ences. The agent-specific contribution is confined to carriers where
+
+authority propagates as content—distilled memory, learned skills,
+and branch-local beliefs—and that is where our entire margin lives.
+A practitioner should adopt fencing first; Fence is worth its 1.18×
+commit overhead only if their agents distil and share knowledge
+across branches, which is precisely the direction the field is moving.
+
+Precision of derivation tracking is the engineering frontier. Propo-
+sition 10 and the coarse-support ablation agree: with agent-level
+
+support, Fence degenerates into per-agent restart. All of the value
+is in tracking derivation at a granularity finer than the agent, and
+the hardest case is the model call, where we over-approximate by
+attributing every output to every input. Better attribution would
+raise work preservation directly, but only a sound improvement
+is usable, and we deliberately confined our span-level heuristic to
+advisory use.
+Blocking is the right behaviour and should be reported. Theorem 9
+forces a choice, and we chose safety. The consequence is 28.4s
+median blocked time under partition. We think revocation systems
+should report blocked time as routinely as they report latency; a
+system that never blocks under partition has either given up the
+safety property or has not been tested under partition.
+The class we cannot handle. In-context reconstruction defeats
+every system including ours, at 100%. This is not a tuning failure; it
+is a consequence of authority propagating through a channel with
+no recorded derivation. The only mitigations we can see—context
+truncation at revocation boundaries, or re-grounding requirements
+on every commit—trade heavily against utility. We report the class
+rather than excluding it because a safety property stated without
+its excluded class is misleading.
+
+Relation to diagnosis. Fence assumes it is told what to revoke. De-
+termining which authorization or memory record is compromised is
+
+a separate problem with its own uncertainty, and the two compose
+in an obvious way: a diagnosis that names a source hands Fence
+
+the epoch to advance. The endpoints are different—localisation ac-
+curacy versus post-acknowledgment safety—and conflating them
+
+would let a strong result on one hide a weak result on the other.
+12 THREATS TO VALIDITY
+Construct validity. PAV is measured exactly by monitors over
+commit contents and epochs, so within a scenario it carries no
+estimation error—but it measures violations of our definition of
+dependence (Def. 1). An artifact whose content is independent of a
+revoked authority in a semantic sense, but which our propagation
+
+marks as supported by it, is a false positive costing work preserva-
+tion, not safety; the converse—content that truly depends without
+
+our tracking noticing—is a safety miss, and the in-context probes
+(RQ4) are our estimate of its magnitude. “Work preserved” counts
+artifacts and commits, not their value; an artifact-count metric
+treats a trivial cache entry and a week of work equally, and we
+report commit-level and artifact-level figures separately.
+
+Internal validity. Deterministic scheduling and replayed model
+
+calls remove nondeterminism, which makes the comparison ex-
+act and makes it less like deployment. Baselines B4–B8 are reim-
+plementations from published descriptions; we validate each on
+
+small examples with hand-derived expected behaviour and release
+them. Fence alone routes all writes through a commit gateway, and
+part of its advantage is that mediation rather than its dependency
+semantics—the epoch-fencing baseline (B8) uses the same gateway,
+which isolates the semantics, and Figure 3 reports that isolated
+difference.
+
+External validity. 18 repositories with simulated external ser-
+vices. Real services have their own caches, replicas and revocation
+
+propagation delays, all of which would add violation opportunities
+we do not model—so our PAV figures for baselines are, if anything,
+optimistic. Scenario family proportions are our design choice and
+do not estimate field prevalence; per-family results are the primary
+presentation for that reason. The revoked objects in our scenarios
+are tokens and trusted sources; revoking a decision (“we no longer
+want feature X”) has the same shape but a much weaker notion of
+derivation, and we did not evaluate it.
+
+Conclusion validity. Instances derived from one scenario are cor-
+related and share a split; instance-level PAV is exact, and across-
+instance variation is cluster-bootstrapped by repository. PAV and
+
+work-preserved are declared co-primary in advance precisely to
+prevent a safety-only comparison, under which the global-reset
+baseline would win.
+Threats to the theory. Theorem 6 requires complete mediation—
+
+an out-of-band write voids it—and Assumption 5, which the in-
+context probes falsify by construction. Theorem 9 assumes the mon-
+itor is the sole authority on the frontier; a system with a weaker con-
+sistency model could trade differently, and our result then bounds
+
+only that stronger model. Finally, none of our claims extend to
+irreversible external effects, which no protocol can revoke.
+13 CONCLUSION
+
+Withdrawing an agent’s authority does not withdraw its conse-
+quences. A distilled memory note, a cached response, a learned
+
+skill or a queued action can carry a revoked authorization forward
+through channels no permission check inspects, and land after the
+revocation was acknowledged. We defined post-acknowledgment
+revocation safety, gave a compositional dependency semantics in
+
+which every derived artifact carries the authorization epochs its con-
+tent derives from, and built Fence: commit-time validation against
+
+a merged revocation frontier, support-keyed caches and queues,
+re-derivation before refusal, and fencing before acknowledgment.
+We proved the property holds across fork/merge and crash/restart,
+proved a separation from classical epoch fencing, proved that PARS
+and commit liveness cannot coexist under partition, and bounded
+preserved work in terms of support precision. On RevokeRace-SE,
+
+Fence is projected to record zero violations across 1,200 determin-
+istic instances and 240 exhaustively checked configurations while
+
+preserving 82.6% of work, against 27.4% violations for naive revoca-
+tion and 11.2% for epoch fencing—a residual concentrated entirely
+
+in the families where authority propagates as content rather than
+8
+
+929
+930
+931
+932
+933
+934
+935
+936
+937
+938
+939
+940
+941
+942
+943
+944
+945
+946
+947
+948
+949
+950
+951
+952
+953
+954
+955
+956
+957
+958
+959
+960
+961
+962
+963
+964
+965
+966
+967
+968
+969
+970
+971
+972
+973
+974
+975
+976
+977
+978
+979
+980
+981
+982
+983
+984
+985
+986
+Revocation That Sticks: Post-Acknowledgment Authority Revocation across Agent Memory, Caches, Branches, and Tool Queues FSE 2027, 2027,
+987
+988
+989
+990
+991
+992
+993
+994
+995
+996
+997
+998
+999
+1000
+1001
+1002
+1003
+1004
+1005
+1006
+1007
+1008
+1009
+1010
+1011
+1012
+1013
+1014
+1015
+1016
+1017
+1018
+1019
+1020
+1021
+1022
+1023
+1024
+1025
+1026
+1027
+1028
+1029
+1030
+1031
+1032
+1033
+1034
+1035
+1036
+1037
+1038
+1039
+1040
+1041
+1042
+1043
+1044
+
+as a reference. We also report the class no system handles: authority
+an agent reconstructs from context alone.
+14 DATA AVAILABILITY
+
+An anonymised artifact accompanies this submission and con-
+tains: the Fence implementation; the RevokeRace-SE construction
+
+pipeline (revocation-race scenarios and a deterministic scheduler);
+container recipes and image digests; the exact commit identifiers of
+
+every subject repository; all baseline implementations, with reim-
+plemented baselines clearly labelled; the analysis scripts that pro-
+duce every table and figure; and per-task outcomes rather than
+
+aggregates alone.
+Sealed oracles and any labels withheld during evaluation are
+released after the evaluation window closes, together with the seeds
+needed to reproduce every run. Subject repositories are public and
+permissively licensed; derived data is released under the union
+of their licences. The artifact is prepared for the ACM Artifact
+Evaluation Available and Reusable badges, and the anonymised
+copy carries no author-identifying metadata.
+Reproduction caveats. Model-hosted backends change; we record
+exact model identifiers and access dates, and pin the open-weight
+backend by digest so that at least one configuration is reproducible
+
+indefinitely. Results that depend on wall-clock behaviour are re-
+ported with the hardware profile used.
+
+15 ETHICAL CONSIDERATIONS
+Revocation scenarios simulate compromised credentials against
+locally simulated services; no real service, credential or third party
+is involved at any point. We release the deterministic scheduler and
+scenario definitions. The work is defensive: it constrains what a
+system may commit after a revocation, and contains no technique
+for obtaining or abusing authority.
+
+All experiments run in isolated containers against forks of pub-
+lic repositories; no production system, no third-party service and
+
+no human subject is involved. We follow coordinated-disclosure
+
+norms for any defect our tooling incidentally discovers in a subject
+repository.
