@@ -1,0 +1,4 @@
+langgraph==1.0.4
+langgraph-checkpoint-sqlite==3.0.1
+python-dotenv==1.2.4
+certifi==2026.11.20
