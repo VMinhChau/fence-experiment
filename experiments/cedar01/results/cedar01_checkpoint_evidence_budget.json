@@ -1,0 +1,396 @@
+{
+  "input_sha256": {
+    "paired_trace": "7cdc2bd5db95952b84fc92e0345f959e1c6971b93a3d13cde3f4bb1d29dc1519",
+    "transfer_trace": "d183f59d0014f8b0f5e509210a7fcd9447dfc10b44e0f0812c5a39bbe9f572e1",
+    "external_reference": "3e3c6d70e8dc8644ec69866f8315a0c499ebdb0f58f4001d2b5c536d70367683"
+  },
+  "local_release": {
+    "without_current_origin_links": {
+      "lookups_for_all_run_labels": 2,
+      "minimum_lookups_for_exact_contrast": 1,
+      "complete_data_contrast": 0,
+      "nonzero_weights": [
+        1
+      ],
+      "resolved_from_current_witness": 0,
+      "total_retention_before_lookups": [
+        0,
+        3
+      ],
+      "budget_curve": [
+        {
+          "budget": 0,
+          "lookups_used": 0,
+          "contrast_interval": [
+            0,
+            1
+          ],
+          "width": 1,
+          "uniform_expected_width": 1.0
+        },
+        {
+          "budget": 1,
+          "lookups_used": 1,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 0.5
+        },
+        {
+          "budget": 2,
+          "lookups_used": 1,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 0.0
+        }
+      ]
+    },
+    "with_current_origin_links": {
+      "lookups_for_all_run_labels": 1,
+      "minimum_lookups_for_exact_contrast": 1,
+      "complete_data_contrast": 0,
+      "nonzero_weights": [
+        1
+      ],
+      "resolved_from_current_witness": 1,
+      "total_retention_before_lookups": [
+        2,
+        3
+      ],
+      "budget_curve": [
+        {
+          "budget": 0,
+          "lookups_used": 0,
+          "contrast_interval": [
+            0,
+            1
+          ],
+          "width": 1,
+          "uniform_expected_width": 1.0
+        },
+        {
+          "budget": 1,
+          "lookups_used": 1,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 0.0
+        }
+      ]
+    }
+  },
+  "external_actions": {
+    "without_current_origin_links": {
+      "lookups_for_all_run_labels": 16,
+      "minimum_lookups_for_exact_contrast": 8,
+      "complete_data_contrast": 0,
+      "nonzero_weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "resolved_from_current_witness": 0,
+      "total_retention_before_lookups": [
+        0,
+        24
+      ],
+      "budget_curve": [
+        {
+          "budget": 0,
+          "lookups_used": 0,
+          "contrast_interval": [
+            0,
+            8
+          ],
+          "width": 8,
+          "uniform_expected_width": 8.0
+        },
+        {
+          "budget": 1,
+          "lookups_used": 1,
+          "contrast_interval": [
+            0,
+            7
+          ],
+          "width": 7,
+          "uniform_expected_width": 7.5
+        },
+        {
+          "budget": 2,
+          "lookups_used": 2,
+          "contrast_interval": [
+            0,
+            6
+          ],
+          "width": 6,
+          "uniform_expected_width": 7.0
+        },
+        {
+          "budget": 3,
+          "lookups_used": 3,
+          "contrast_interval": [
+            0,
+            5
+          ],
+          "width": 5,
+          "uniform_expected_width": 6.5
+        },
+        {
+          "budget": 4,
+          "lookups_used": 4,
+          "contrast_interval": [
+            0,
+            4
+          ],
+          "width": 4,
+          "uniform_expected_width": 6.0
+        },
+        {
+          "budget": 5,
+          "lookups_used": 5,
+          "contrast_interval": [
+            0,
+            3
+          ],
+          "width": 3,
+          "uniform_expected_width": 5.5
+        },
+        {
+          "budget": 6,
+          "lookups_used": 6,
+          "contrast_interval": [
+            0,
+            2
+          ],
+          "width": 2,
+          "uniform_expected_width": 5.0
+        },
+        {
+          "budget": 7,
+          "lookups_used": 7,
+          "contrast_interval": [
+            0,
+            1
+          ],
+          "width": 1,
+          "uniform_expected_width": 4.5
+        },
+        {
+          "budget": 8,
+          "lookups_used": 8,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 4.0
+        },
+        {
+          "budget": 9,
+          "lookups_used": 8,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 3.5
+        },
+        {
+          "budget": 10,
+          "lookups_used": 8,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 3.0
+        },
+        {
+          "budget": 11,
+          "lookups_used": 8,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 2.5
+        },
+        {
+          "budget": 12,
+          "lookups_used": 8,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 2.0
+        },
+        {
+          "budget": 13,
+          "lookups_used": 8,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 1.5
+        },
+        {
+          "budget": 14,
+          "lookups_used": 8,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 1.0
+        },
+        {
+          "budget": 15,
+          "lookups_used": 8,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 0.5
+        },
+        {
+          "budget": 16,
+          "lookups_used": 8,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 0.0
+        }
+      ]
+    },
+    "with_current_origin_links": {
+      "lookups_for_all_run_labels": 8,
+      "minimum_lookups_for_exact_contrast": 8,
+      "complete_data_contrast": 0,
+      "nonzero_weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "resolved_from_current_witness": 8,
+      "total_retention_before_lookups": [
+        16,
+        24
+      ],
+      "budget_curve": [
+        {
+          "budget": 0,
+          "lookups_used": 0,
+          "contrast_interval": [
+            0,
+            8
+          ],
+          "width": 8,
+          "uniform_expected_width": 8.0
+        },
+        {
+          "budget": 1,
+          "lookups_used": 1,
+          "contrast_interval": [
+            0,
+            7
+          ],
+          "width": 7,
+          "uniform_expected_width": 7.0
+        },
+        {
+          "budget": 2,
+          "lookups_used": 2,
+          "contrast_interval": [
+            0,
+            6
+          ],
+          "width": 6,
+          "uniform_expected_width": 6.0
+        },
+        {
+          "budget": 3,
+          "lookups_used": 3,
+          "contrast_interval": [
+            0,
+            5
+          ],
+          "width": 5,
+          "uniform_expected_width": 5.0
+        },
+        {
+          "budget": 4,
+          "lookups_used": 4,
+          "contrast_interval": [
+            0,
+            4
+          ],
+          "width": 4,
+          "uniform_expected_width": 4.0
+        },
+        {
+          "budget": 5,
+          "lookups_used": 5,
+          "contrast_interval": [
+            0,
+            3
+          ],
+          "width": 3,
+          "uniform_expected_width": 3.0
+        },
+        {
+          "budget": 6,
+          "lookups_used": 6,
+          "contrast_interval": [
+            0,
+            2
+          ],
+          "width": 2,
+          "uniform_expected_width": 2.0
+        },
+        {
+          "budget": 7,
+          "lookups_used": 7,
+          "contrast_interval": [
+            0,
+            1
+          ],
+          "width": 1,
+          "uniform_expected_width": 1.0
+        },
+        {
+          "budget": 8,
+          "lookups_used": 8,
+          "contrast_interval": [
+            0,
+            0
+          ],
+          "width": 0,
+          "uniform_expected_width": 0.0
+        }
+      ]
+    }
+  },
+  "exhaustive_budget_comparisons": 3125
+}

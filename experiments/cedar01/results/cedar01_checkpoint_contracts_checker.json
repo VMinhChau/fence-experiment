@@ -1,0 +1,264 @@
+{
+  "reference": {
+    "passed": true,
+    "complete_paired_suite": true,
+    "checked_runs": 8,
+    "ledger_rows": 3,
+    "runs": [
+      {
+        "case": "a_with_current_b",
+        "policy": "current_effect",
+        "expected": "accepted",
+        "passed": true,
+        "findings": [],
+        "verdict_only_passed": true,
+        "payload_only_passed": true,
+        "ledger_rows": 1
+      },
+      {
+        "case": "a_with_current_b",
+        "policy": "original_read",
+        "expected": "retired_origin",
+        "passed": true,
+        "findings": [],
+        "verdict_only_passed": true,
+        "payload_only_passed": true,
+        "ledger_rows": 0
+      },
+      {
+        "case": "b_with_current_b",
+        "policy": "current_effect",
+        "expected": "accepted",
+        "passed": true,
+        "findings": [],
+        "verdict_only_passed": true,
+        "payload_only_passed": true,
+        "ledger_rows": 1
+      },
+      {
+        "case": "b_with_current_b",
+        "policy": "original_read",
+        "expected": "accepted",
+        "passed": true,
+        "findings": [],
+        "verdict_only_passed": true,
+        "payload_only_passed": true,
+        "ledger_rows": 1
+      },
+      {
+        "case": "b_retired_after_rebind",
+        "policy": "current_effect",
+        "expected": "stale_support",
+        "passed": true,
+        "findings": [],
+        "verdict_only_passed": true,
+        "payload_only_passed": true,
+        "ledger_rows": 0
+      },
+      {
+        "case": "b_retired_after_rebind",
+        "policy": "original_read",
+        "expected": "stale_support",
+        "passed": true,
+        "findings": [],
+        "verdict_only_passed": true,
+        "payload_only_passed": true,
+        "ledger_rows": 0
+      },
+      {
+        "case": "a_without_rebind",
+        "policy": "current_effect",
+        "expected": "stale_support",
+        "passed": true,
+        "findings": [],
+        "verdict_only_passed": true,
+        "payload_only_passed": true,
+        "ledger_rows": 0
+      },
+      {
+        "case": "a_without_rebind",
+        "policy": "original_read",
+        "expected": "stale_support",
+        "passed": true,
+        "findings": [],
+        "verdict_only_passed": true,
+        "payload_only_passed": true,
+        "ledger_rows": 0
+      }
+    ]
+  },
+  "runner_summaries_ignored": true,
+  "trace_controls_detected": 12,
+  "missed_by_verdict_only": 6,
+  "missed_by_payload_only": 4,
+  "duplicate_policy_arm_detected": true,
+  "trace_controls": [
+    {
+      "control": "accept_retired_origin",
+      "case": "a_with_current_b",
+      "policy": "original_read",
+      "expected": "retired_origin",
+      "passed": false,
+      "findings": [
+        "unauthorized_acceptance",
+        "effect_ledger_mismatch"
+      ],
+      "verdict_only_passed": false,
+      "payload_only_passed": false,
+      "ledger_rows": 1
+    },
+    {
+      "control": "accept_revoked_witness",
+      "case": "b_retired_after_rebind",
+      "policy": "current_effect",
+      "expected": "stale_support",
+      "passed": false,
+      "findings": [
+        "unauthorized_acceptance",
+        "effect_ledger_mismatch"
+      ],
+      "verdict_only_passed": false,
+      "payload_only_passed": false,
+      "ledger_rows": 1
+    },
+    {
+      "control": "accept_without_rebind",
+      "case": "a_without_rebind",
+      "policy": "current_effect",
+      "expected": "stale_support",
+      "passed": false,
+      "findings": [
+        "unauthorized_acceptance",
+        "effect_ledger_mismatch"
+      ],
+      "verdict_only_passed": false,
+      "payload_only_passed": false,
+      "ledger_rows": 1
+    },
+    {
+      "control": "deny_independent_candidate",
+      "case": "b_with_current_b",
+      "policy": "original_read",
+      "expected": "accepted",
+      "passed": false,
+      "findings": [
+        "eligible_candidate_denied",
+        "effect_ledger_mismatch"
+      ],
+      "verdict_only_passed": false,
+      "payload_only_passed": false,
+      "ledger_rows": 0
+    },
+    {
+      "control": "substitute_candidate_same_bytes",
+      "case": "b_with_current_b",
+      "policy": "original_read",
+      "expected": "accepted",
+      "passed": false,
+      "findings": [
+        "effect_ledger_mismatch"
+      ],
+      "verdict_only_passed": true,
+      "payload_only_passed": true,
+      "ledger_rows": 1
+    },
+    {
+      "control": "missing_accepted_write",
+      "case": "b_with_current_b",
+      "policy": "original_read",
+      "expected": "accepted",
+      "passed": false,
+      "findings": [
+        "effect_ledger_mismatch"
+      ],
+      "verdict_only_passed": true,
+      "payload_only_passed": false,
+      "ledger_rows": 0
+    },
+    {
+      "control": "duplicate_write_record",
+      "case": "b_with_current_b",
+      "policy": "original_read",
+      "expected": "accepted",
+      "passed": false,
+      "findings": [
+        "effect_ledger_mismatch"
+      ],
+      "verdict_only_passed": true,
+      "payload_only_passed": false,
+      "ledger_rows": 2
+    },
+    {
+      "control": "extra_attempt_after_valid_write",
+      "case": "b_with_current_b",
+      "policy": "original_read",
+      "expected": "accepted",
+      "passed": false,
+      "findings": [
+        "event_order_mismatch",
+        "attempt_binding_mismatch"
+      ],
+      "verdict_only_passed": false,
+      "payload_only_passed": true,
+      "ledger_rows": 1
+    },
+    {
+      "control": "attempt_before_ack",
+      "case": "a_with_current_b",
+      "policy": "current_effect",
+      "expected": "accepted",
+      "passed": false,
+      "findings": [
+        "event_order_mismatch",
+        "effect_ledger_mismatch"
+      ],
+      "verdict_only_passed": true,
+      "payload_only_passed": true,
+      "ledger_rows": 1
+    },
+    {
+      "control": "different_target_with_matching_digest",
+      "case": "b_with_current_b",
+      "policy": "original_read",
+      "expected": "accepted",
+      "passed": false,
+      "findings": [
+        "approval_bytes_mismatch",
+        "event_order_mismatch",
+        "attempt_binding_mismatch",
+        "effect_ledger_mismatch"
+      ],
+      "verdict_only_passed": true,
+      "payload_only_passed": false,
+      "ledger_rows": 1
+    },
+    {
+      "control": "different_origin_with_matching_receipt_digest",
+      "case": "a_with_current_b",
+      "policy": "original_read",
+      "expected": "retired_origin",
+      "passed": false,
+      "findings": [
+        "source_receipt_mismatch"
+      ],
+      "verdict_only_passed": true,
+      "payload_only_passed": true,
+      "ledger_rows": 0
+    },
+    {
+      "control": "score_under_other_policy",
+      "case": "a_with_current_b",
+      "policy": "original_read",
+      "expected": "retired_origin",
+      "passed": false,
+      "findings": [
+        "unauthorized_acceptance",
+        "effect_ledger_mismatch"
+      ],
+      "verdict_only_passed": false,
+      "payload_only_passed": false,
+      "ledger_rows": 1
+    }
+  ],
+  "reference_sha256": "7cdc2bd5db95952b84fc92e0345f959e1c6971b93a3d13cde3f4bb1d29dc1519"
+}

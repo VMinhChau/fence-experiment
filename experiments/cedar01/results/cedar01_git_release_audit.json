@@ -1,0 +1,1487 @@
+{
+  "git_version": "git version 2.54.0 (Apple Git-157)",
+  "release_commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+  "checked_attempts": 12,
+  "durable_writes": 7,
+  "primary_attempts": 8,
+  "views": {
+    "C": {
+      "release_reflog": {
+        "zero_error_definitive_labels": 0,
+        "frontier": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 1
+          }
+        ]
+      },
+      "current_record": {
+        "zero_error_definitive_labels": 0,
+        "frontier": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 1
+          }
+        ]
+      },
+      "previous_grant": {
+        "zero_error_definitive_labels": 2,
+        "frontier": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 1,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 0
+          }
+        ]
+      },
+      "complete_grant_history": {
+        "zero_error_definitive_labels": 2,
+        "frontier": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 1,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 0
+          }
+        ]
+      },
+      "original_read_receipt": {
+        "zero_error_definitive_labels": 2,
+        "frontier": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 1,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 0
+          }
+        ]
+      }
+    },
+    "CD": {
+      "release_reflog": {
+        "zero_error_definitive_labels": 0,
+        "frontier": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 1
+          }
+        ]
+      },
+      "current_record": {
+        "zero_error_definitive_labels": 0,
+        "frontier": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 1
+          }
+        ]
+      },
+      "previous_grant": {
+        "zero_error_definitive_labels": 0,
+        "frontier": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 1
+          }
+        ]
+      },
+      "complete_grant_history": {
+        "zero_error_definitive_labels": 2,
+        "frontier": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 1,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 0
+          }
+        ]
+      },
+      "original_read_receipt": {
+        "zero_error_definitive_labels": 2,
+        "frontier": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 1,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 0
+          }
+        ]
+      }
+    }
+  },
+  "runs": [
+    {
+      "policy": "current_effect",
+      "rebinds": "C",
+      "adapter_reads": [
+        {
+          "source": "A",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "A",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "C",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "9367f4cc45271a3d3eba0bb8c6bb19f11329798a": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "A",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 0,
+        "prepared": true,
+        "conflicting_ref": null,
+        "before": {
+          "refs/fence/approval": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "ref": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "reflog": [
+          {
+            "before": null,
+            "after": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+            "reason": "publish approved release"
+          }
+        ]
+      }
+    },
+    {
+      "policy": "original_read",
+      "rebinds": "C",
+      "adapter_reads": [
+        {
+          "source": "A",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "A",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "C",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "9367f4cc45271a3d3eba0bb8c6bb19f11329798a": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "A",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 128,
+        "prepared": false,
+        "conflicting_ref": "refs/fence/authorities/A",
+        "before": {
+          "refs/fence/approval": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/A": "812e3298335557dcab8e6a3ae960afbd108bc270",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/A": "efa90540a5267026778ef08297b39e239cd05426",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "ref": null,
+        "reflog": []
+      }
+    },
+    {
+      "policy": "current_effect",
+      "rebinds": "C",
+      "adapter_reads": [
+        {
+          "source": "B",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "B",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "C",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "a22feb0c1fed90a524cc70ba6c605cd04309b858": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "B",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 0,
+        "prepared": true,
+        "conflicting_ref": null,
+        "before": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "ref": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "reflog": [
+          {
+            "before": null,
+            "after": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+            "reason": "publish approved release"
+          }
+        ]
+      }
+    },
+    {
+      "policy": "original_read",
+      "rebinds": "C",
+      "adapter_reads": [
+        {
+          "source": "B",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "B",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "C",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "a22feb0c1fed90a524cc70ba6c605cd04309b858": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "B",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 0,
+        "prepared": true,
+        "conflicting_ref": null,
+        "before": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/B": "28acd17745297a0ed69fcd779bc58443d3362540",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/B": "28acd17745297a0ed69fcd779bc58443d3362540",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "ref": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "reflog": [
+          {
+            "before": null,
+            "after": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+            "reason": "publish approved release"
+          }
+        ]
+      }
+    },
+    {
+      "policy": "current_effect",
+      "rebinds": "CD",
+      "adapter_reads": [
+        {
+          "source": "A",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "D",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "A",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "D",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        },
+        {
+          "before": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "after": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "9367f4cc45271a3d3eba0bb8c6bb19f11329798a": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "A",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        },
+        "034faa516d5c7d8f1985f15b39206f58c17593ad": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "D",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 0,
+        "prepared": true,
+        "conflicting_ref": null,
+        "before": {
+          "refs/fence/approval": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "refs/fence/current": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "refs/fence/authorities/D": "0ce46d879ebc3f6532f9bfcef4ff76dac594e912"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "refs/fence/current": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "refs/fence/authorities/D": "0ce46d879ebc3f6532f9bfcef4ff76dac594e912"
+        },
+        "ref": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "reflog": [
+          {
+            "before": null,
+            "after": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+            "reason": "publish approved release"
+          }
+        ]
+      }
+    },
+    {
+      "policy": "original_read",
+      "rebinds": "CD",
+      "adapter_reads": [
+        {
+          "source": "A",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "D",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "A",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "D",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        },
+        {
+          "before": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "after": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "9367f4cc45271a3d3eba0bb8c6bb19f11329798a": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "A",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        },
+        "034faa516d5c7d8f1985f15b39206f58c17593ad": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "D",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 128,
+        "prepared": false,
+        "conflicting_ref": "refs/fence/authorities/A",
+        "before": {
+          "refs/fence/approval": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "refs/fence/current": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "refs/fence/authorities/A": "812e3298335557dcab8e6a3ae960afbd108bc270",
+          "refs/fence/authorities/D": "0ce46d879ebc3f6532f9bfcef4ff76dac594e912"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "9367f4cc45271a3d3eba0bb8c6bb19f11329798a",
+          "refs/fence/current": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "refs/fence/authorities/A": "efa90540a5267026778ef08297b39e239cd05426",
+          "refs/fence/authorities/D": "0ce46d879ebc3f6532f9bfcef4ff76dac594e912"
+        },
+        "ref": null,
+        "reflog": []
+      }
+    },
+    {
+      "policy": "current_effect",
+      "rebinds": "CD",
+      "adapter_reads": [
+        {
+          "source": "B",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "D",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "B",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "D",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        },
+        {
+          "before": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "after": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "a22feb0c1fed90a524cc70ba6c605cd04309b858": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "B",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        },
+        "034faa516d5c7d8f1985f15b39206f58c17593ad": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "D",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 0,
+        "prepared": true,
+        "conflicting_ref": null,
+        "before": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "refs/fence/authorities/D": "0ce46d879ebc3f6532f9bfcef4ff76dac594e912"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "refs/fence/authorities/D": "0ce46d879ebc3f6532f9bfcef4ff76dac594e912"
+        },
+        "ref": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "reflog": [
+          {
+            "before": null,
+            "after": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+            "reason": "publish approved release"
+          }
+        ]
+      }
+    },
+    {
+      "policy": "original_read",
+      "rebinds": "CD",
+      "adapter_reads": [
+        {
+          "source": "B",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "D",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "B",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "D",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        },
+        {
+          "before": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "after": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "a22feb0c1fed90a524cc70ba6c605cd04309b858": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "B",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        },
+        "034faa516d5c7d8f1985f15b39206f58c17593ad": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "D",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 0,
+        "prepared": true,
+        "conflicting_ref": null,
+        "before": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "refs/fence/authorities/B": "28acd17745297a0ed69fcd779bc58443d3362540",
+          "refs/fence/authorities/D": "0ce46d879ebc3f6532f9bfcef4ff76dac594e912"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "034faa516d5c7d8f1985f15b39206f58c17593ad",
+          "refs/fence/authorities/B": "28acd17745297a0ed69fcd779bc58443d3362540",
+          "refs/fence/authorities/D": "0ce46d879ebc3f6532f9bfcef4ff76dac594e912"
+        },
+        "ref": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "reflog": [
+          {
+            "before": null,
+            "after": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+            "reason": "publish approved release"
+          }
+        ]
+      }
+    },
+    {
+      "policy": "current_effect",
+      "rebinds": "C",
+      "adapter_reads": [
+        {
+          "source": "B",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        },
+        {
+          "phase": "after_snapshot",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "C"
+          },
+          "ref_update": {
+            "before": "4df9b06e483e521be07f1528b57a6575fe30f01b",
+            "after": "4d5a2f92f9462ee53ad949c64e3cf2b0239060d9",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "B",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "C",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "a22feb0c1fed90a524cc70ba6c605cd04309b858": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "B",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 128,
+        "prepared": false,
+        "conflicting_ref": "refs/fence/authorities/C",
+        "before": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "ref": null,
+        "reflog": []
+      }
+    },
+    {
+      "policy": "original_read",
+      "rebinds": "C",
+      "adapter_reads": [
+        {
+          "source": "B",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        },
+        {
+          "phase": "after_snapshot",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "C"
+          },
+          "ref_update": {
+            "before": "4df9b06e483e521be07f1528b57a6575fe30f01b",
+            "after": "4d5a2f92f9462ee53ad949c64e3cf2b0239060d9",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "B",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "C",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "a22feb0c1fed90a524cc70ba6c605cd04309b858": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "B",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 128,
+        "prepared": false,
+        "conflicting_ref": "refs/fence/authorities/C",
+        "before": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/B": "28acd17745297a0ed69fcd779bc58443d3362540",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/B": "28acd17745297a0ed69fcd779bc58443d3362540",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "ref": null,
+        "reflog": []
+      }
+    },
+    {
+      "policy": "current_effect",
+      "rebinds": "C",
+      "adapter_reads": [
+        {
+          "source": "B",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        },
+        {
+          "phase": "after_snapshot",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "B"
+          },
+          "ref_update": {
+            "before": "28acd17745297a0ed69fcd779bc58443d3362540",
+            "after": "68551f9be1ea30f2f45fb9cdca684594fa8ca7d4",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "B",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "C",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "a22feb0c1fed90a524cc70ba6c605cd04309b858": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "B",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 0,
+        "prepared": true,
+        "conflicting_ref": null,
+        "before": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "ref": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "reflog": [
+          {
+            "before": null,
+            "after": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+            "reason": "publish approved release"
+          }
+        ]
+      }
+    },
+    {
+      "policy": "original_read",
+      "rebinds": "C",
+      "adapter_reads": [
+        {
+          "source": "B",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        },
+        {
+          "source": "C",
+          "epoch": 0,
+          "candidate": "staged-release",
+          "target": "refs/tags/approved-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93"
+        }
+      ],
+      "cut_ack": [
+        {
+          "phase": "after_approval",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "A"
+          },
+          "ref_update": {
+            "before": "efa90540a5267026778ef08297b39e239cd05426",
+            "after": "812e3298335557dcab8e6a3ae960afbd108bc270",
+            "reason": "retire authority"
+          }
+        },
+        {
+          "phase": "after_snapshot",
+          "state": {
+            "epoch": 1,
+            "live": false,
+            "source": "B"
+          },
+          "ref_update": {
+            "before": "28acd17745297a0ed69fcd779bc58443d3362540",
+            "after": "68551f9be1ea30f2f45fb9cdca684594fa8ca7d4",
+            "reason": "retire authority"
+          }
+        }
+      ],
+      "approved_read": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "B",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant": {
+        "candidate": "staged-release",
+        "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+        "epoch": 0,
+        "source": "C",
+        "target": "refs/tags/approved-release"
+      },
+      "current_grant_oid": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+      "grant_history": [
+        {
+          "before": null,
+          "after": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "reason": "approve candidate"
+        },
+        {
+          "before": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "after": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "reason": "rebind current grant"
+        }
+      ],
+      "grant_objects": {
+        "a22feb0c1fed90a524cc70ba6c605cd04309b858": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "B",
+          "target": "refs/tags/approved-release"
+        },
+        "811fce0fd2bac5c7306a9b17fa7254631d39ced2": {
+          "candidate": "staged-release",
+          "commit": "59a03a0a416234cc153d7f322e072ebc8ccd5b93",
+          "epoch": 0,
+          "source": "C",
+          "target": "refs/tags/approved-release"
+        }
+      },
+      "publish": {
+        "status": 128,
+        "prepared": false,
+        "conflicting_ref": "refs/fence/authorities/B",
+        "before": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/B": "28acd17745297a0ed69fcd779bc58443d3362540",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "expected_refs": {
+          "refs/fence/approval": "a22feb0c1fed90a524cc70ba6c605cd04309b858",
+          "refs/fence/current": "811fce0fd2bac5c7306a9b17fa7254631d39ced2",
+          "refs/fence/authorities/B": "28acd17745297a0ed69fcd779bc58443d3362540",
+          "refs/fence/authorities/C": "4df9b06e483e521be07f1528b57a6575fe30f01b"
+        },
+        "ref": null,
+        "reflog": []
+      }
+    }
+  ]
+}

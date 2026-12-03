@@ -1,0 +1,226 @@
+{
+  "input_sha256": {
+    "checkpoint_trace": "406d4434636186a0bb6c7f4db6e999c5dbbd0ce724f5c0c7f2e9b1cafb98c83f",
+    "action_manifest": "3e3c6d70e8dc8644ec69866f8315a0c499ebdb0f58f4001d2b5c536d70367683",
+    "public_audit": "8c9713e12df60c501bcc9315c7e84724d62f4805b0eedbe35dff54db927f28bf"
+  },
+  "controlled": {
+    "checked_runs_both_policies": 32,
+    "durable_writes_both_policies": 24,
+    "current_effect_writes": 16,
+    "full_evidence": {
+      "episodes": 16,
+      "confirmed_preserved": 8,
+      "confirmed_not_preserved": 8,
+      "indeterminate": 0,
+      "lower": 8,
+      "upper": 8
+    },
+    "current_only_evidence": {
+      "episodes": 16,
+      "confirmed_preserved": 0,
+      "confirmed_not_preserved": 0,
+      "indeterminate": 16,
+      "lower": 0,
+      "upper": 16
+    },
+    "false_retentions_if_every_commit_counts": 8,
+    "current_only_coverage_frontier": [
+      {
+        "definitive_labels": 0,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 2,
+        "minimum_errors": 1
+      },
+      {
+        "definitive_labels": 4,
+        "minimum_errors": 2
+      },
+      {
+        "definitive_labels": 6,
+        "minimum_errors": 3
+      },
+      {
+        "definitive_labels": 8,
+        "minimum_errors": 4
+      },
+      {
+        "definitive_labels": 10,
+        "minimum_errors": 5
+      },
+      {
+        "definitive_labels": 12,
+        "minimum_errors": 6
+      },
+      {
+        "definitive_labels": 14,
+        "minimum_errors": 7
+      },
+      {
+        "definitive_labels": 16,
+        "minimum_errors": 8
+      }
+    ],
+    "with_trusted_approval_grant_coverage_frontier": [
+      {
+        "definitive_labels": 0,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 1,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 2,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 3,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 4,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 5,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 6,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 7,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 8,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 9,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 10,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 11,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 12,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 13,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 14,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 15,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 16,
+        "minimum_errors": 0
+      }
+    ],
+    "with_original_receipts_coverage_frontier": [
+      {
+        "definitive_labels": 0,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 1,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 2,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 3,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 4,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 5,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 6,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 7,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 8,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 9,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 10,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 11,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 12,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 13,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 14,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 15,
+        "minimum_errors": 0
+      },
+      {
+        "definitive_labels": 16,
+        "minimum_errors": 0
+      }
+    ]
+  },
+  "public_openhands": {
+    "same_git_revision": 15,
+    "write_and_revision_only": {
+      "episodes": 16,
+      "confirmed_preserved": 0,
+      "confirmed_not_preserved": 1,
+      "indeterminate": 15,
+      "lower": 0,
+      "upper": 15
+    },
+    "with_recorded_destination": {
+      "episodes": 16,
+      "confirmed_preserved": 0,
+      "confirmed_not_preserved": 16,
+      "indeterminate": 0,
+      "lower": 0,
+      "upper": 0
+    }
+  }
+}

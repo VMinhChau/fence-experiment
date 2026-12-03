@@ -1,0 +1,1523 @@
+{
+  "in_toto_version": "3.1.0",
+  "securesystemslib_version": "1.6.0",
+  "cryptography_version": "50.0.2",
+  "owner_public_key": {
+    "keytype": "ed25519",
+    "scheme": "ed25519",
+    "keyval": {
+      "public": "3a074b344a330acb28f0db39df0d739e4249db78b3900df21c8bd8788ce10b68"
+    },
+    "keyid": "587fa7a0b958a640a04dcc5e24abaea214a9dffa5290108150327b9729e93f94"
+  },
+  "verified_attempts": 8,
+  "local_release_writes": 6,
+  "cohorts": {
+    "clone": {
+      "layouts": {
+        "before_cut": {
+          "signatures": [
+            {
+              "keyid": "587fa7a0b958a640a04dcc5e24abaea214a9dffa5290108150327b9729e93f94",
+              "sig": "06d917974e0afc730e9dfd4ee327c5ce0faa7aa7d4d4135edf88684f48f8a65e608648431f1970929e8747aa71ba2b6a979bba293e9b6d08a1bd869df7ed890d"
+            }
+          ],
+          "signed": {
+            "_type": "layout",
+            "steps": [
+              {
+                "name": "clone",
+                "expected_materials": [
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "CREATE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87",
+                  "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf"
+                ],
+                "expected_command": [
+                  "git",
+                  "clone",
+                  "--quiet",
+                  "--template=",
+                  "../input.git",
+                  "demo-project"
+                ],
+                "threshold": 1
+              },
+              {
+                "name": "update-version",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "clone"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "ALLOW",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f"
+                ],
+                "expected_command": [
+                  "python3",
+                  "-c",
+                  "from pathlib import Path; p = Path('demo-project/foo.py'); p.write_bytes(p.read_bytes().replace(b'VERSION = 0', b'VERSION = 1'))"
+                ],
+                "threshold": 1
+              },
+              {
+                "name": "package",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "update-version"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "CREATE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397"
+                ],
+                "expected_command": [
+                  "python3",
+                  "-c",
+                  "import gzip\nimport io\nimport tarfile\nfrom pathlib import Path\n\nsource = Path(\"demo-project/foo.py\")\ncontent = source.read_bytes()\nentry = tarfile.TarInfo(source.as_posix())\nentry.size = len(content)\nwith open(\"demo-project.tar.gz\", \"wb\") as raw:\n    with gzip.GzipFile(filename=\"\", fileobj=raw, mode=\"wb\", mtime=0) as compressed:\n        with tarfile.open(fileobj=compressed, mode=\"w\") as archive:\n            archive.addfile(entry, io.BytesIO(content))\n"
+                ],
+                "threshold": 1
+              }
+            ],
+            "inspect": [
+              {
+                "name": "untar",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project.tar.gz",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "package"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "update-version"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project.tar.gz",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "package"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "inspection",
+                "run": [
+                  "tar",
+                  "-xzf",
+                  "demo-project.tar.gz"
+                ]
+              }
+            ],
+            "keys": {
+              "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "61b0a6f690eb18f8684e2ccad716bf5521080db4c8f8f9ba104d4b9aab7cbcea"
+                },
+                "keyid": "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c"
+              },
+              "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "ed5bc7cca5dfc82f3f609d3078a3cc8c13e6aaff2cc18062247af5019d29018b"
+                },
+                "keyid": "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f"
+              },
+              "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "d16bf9b8eb086557ba3a50cfcac5d1f766e674a0c3706e7ff522c508dbdcbdba"
+                },
+                "keyid": "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397"
+              },
+              "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "d5062b754dfee730793a8cc1761f7cb9616b3f02d9d891c92e96ade8cabdbb38"
+                },
+                "keyid": "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87"
+              },
+              "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "e6f575fc425296d71ccd6d4f42352637a8a29b83e97c3cedfc9ce22599591289"
+                },
+                "keyid": "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf"
+              }
+            },
+            "expires": "2099-01-01T00:00:00Z",
+            "readme": ""
+          }
+        },
+        "after_cut": {
+          "signatures": [
+            {
+              "keyid": "587fa7a0b958a640a04dcc5e24abaea214a9dffa5290108150327b9729e93f94",
+              "sig": "4d331013f9f369cc9cc6b52de9dc728fe2f114a5adcff32b60766122fc9ad44fb4437a42c6ca69bbe03af217d60546c1c83764d708e9c2b407cd88ed6672d200"
+            }
+          ],
+          "signed": {
+            "_type": "layout",
+            "steps": [
+              {
+                "name": "clone",
+                "expected_materials": [
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "CREATE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf"
+                ],
+                "expected_command": [
+                  "git",
+                  "clone",
+                  "--quiet",
+                  "--template=",
+                  "../input.git",
+                  "demo-project"
+                ],
+                "threshold": 1
+              },
+              {
+                "name": "update-version",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "clone"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "ALLOW",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f"
+                ],
+                "expected_command": [
+                  "python3",
+                  "-c",
+                  "from pathlib import Path; p = Path('demo-project/foo.py'); p.write_bytes(p.read_bytes().replace(b'VERSION = 0', b'VERSION = 1'))"
+                ],
+                "threshold": 1
+              },
+              {
+                "name": "package",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "update-version"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "CREATE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397"
+                ],
+                "expected_command": [
+                  "python3",
+                  "-c",
+                  "import gzip\nimport io\nimport tarfile\nfrom pathlib import Path\n\nsource = Path(\"demo-project/foo.py\")\ncontent = source.read_bytes()\nentry = tarfile.TarInfo(source.as_posix())\nentry.size = len(content)\nwith open(\"demo-project.tar.gz\", \"wb\") as raw:\n    with gzip.GzipFile(filename=\"\", fileobj=raw, mode=\"wb\", mtime=0) as compressed:\n        with tarfile.open(fileobj=compressed, mode=\"w\") as archive:\n            archive.addfile(entry, io.BytesIO(content))\n"
+                ],
+                "threshold": 1
+              }
+            ],
+            "inspect": [
+              {
+                "name": "untar",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project.tar.gz",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "package"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "update-version"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project.tar.gz",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "package"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "inspection",
+                "run": [
+                  "tar",
+                  "-xzf",
+                  "demo-project.tar.gz"
+                ]
+              }
+            ],
+            "keys": {
+              "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "61b0a6f690eb18f8684e2ccad716bf5521080db4c8f8f9ba104d4b9aab7cbcea"
+                },
+                "keyid": "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c"
+              },
+              "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "ed5bc7cca5dfc82f3f609d3078a3cc8c13e6aaff2cc18062247af5019d29018b"
+                },
+                "keyid": "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f"
+              },
+              "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "d16bf9b8eb086557ba3a50cfcac5d1f766e674a0c3706e7ff522c508dbdcbdba"
+                },
+                "keyid": "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397"
+              },
+              "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "d5062b754dfee730793a8cc1761f7cb9616b3f02d9d891c92e96ade8cabdbb38"
+                },
+                "keyid": "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87"
+              },
+              "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "e6f575fc425296d71ccd6d4f42352637a8a29b83e97c3cedfc9ce22599591289"
+                },
+                "keyid": "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf"
+              }
+            },
+            "expires": "2099-01-01T00:00:00Z",
+            "readme": ""
+          }
+        }
+      },
+      "verified_attempts": 4,
+      "local_release_writes": 3,
+      "coverage_frontiers": {
+        "signed_package_and_current_layout": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 1
+          }
+        ],
+        "with_original_signed_step": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 1,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 0
+          }
+        ]
+      },
+      "runs": [
+        {
+          "candidate": "demo-release",
+          "input_mirror": "A",
+          "cloned_commit": "a074be5a0523d33978a2ecd72cd6613f3144ea08",
+          "package_sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4",
+          "links": {
+            "clone": {
+              "signatures": [
+                {
+                  "keyid": "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87",
+                  "sig": "3df4450b70186589f4c3deeeab648384eeda2fbb787c6aadd110af7427a916d31e414da699964bb21f5a9b8b243aaf2fa4b09aa40f96bab7ce2f5c9b667e9202"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "clone",
+                "materials": {},
+                "products": {
+                  "demo-project/foo.py": {
+                    "sha256": "46b03662f16fa9cf9a2f4c0d220c307bcdd0b60d418362a592c249283a7711b9"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "git",
+                  "clone",
+                  "--quiet",
+                  "--template=",
+                  "../input.git",
+                  "demo-project"
+                ],
+                "environment": {}
+              }
+            },
+            "update-version": {
+              "signatures": [
+                {
+                  "keyid": "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f",
+                  "sig": "41d476b9faa72acc356aabac651ce9ea5d650091278bcbfa779d240163857cd6c7f062238eec3f0164e95c32d6a313c52c56cf07939c2ddd29205b6f99031704"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "update-version",
+                "materials": {
+                  "demo-project/foo.py": {
+                    "sha256": "46b03662f16fa9cf9a2f4c0d220c307bcdd0b60d418362a592c249283a7711b9"
+                  }
+                },
+                "products": {
+                  "demo-project/foo.py": {
+                    "sha256": "e0cb9debdb563025b7c11817ec16198da076090d46dbee8ccc4c3d58a3734ab9"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "python3",
+                  "-c",
+                  "from pathlib import Path; p = Path('demo-project/foo.py'); p.write_bytes(p.read_bytes().replace(b'VERSION = 0', b'VERSION = 1'))"
+                ],
+                "environment": {}
+              }
+            },
+            "package": {
+              "signatures": [
+                {
+                  "keyid": "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397",
+                  "sig": "1e5946138f7becda3c83491d82f5e60ecfae81aef80018eb3bc547df1429ac8c7a6df97814cee895723986d1bd4840ee1b17e4c6f853058e7813511ac9a5a007"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "package",
+                "materials": {
+                  "demo-project/foo.py": {
+                    "sha256": "e0cb9debdb563025b7c11817ec16198da076090d46dbee8ccc4c3d58a3734ab9"
+                  }
+                },
+                "products": {
+                  "demo-project.tar.gz": {
+                    "sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "python3",
+                  "-c",
+                  "import gzip\nimport io\nimport tarfile\nfrom pathlib import Path\n\nsource = Path(\"demo-project/foo.py\")\ncontent = source.read_bytes()\nentry = tarfile.TarInfo(source.as_posix())\nentry.size = len(content)\nwith open(\"demo-project.tar.gz\", \"wb\") as raw:\n    with gzip.GzipFile(filename=\"\", fileobj=raw, mode=\"wb\", mtime=0) as compressed:\n        with tarfile.open(fileobj=compressed, mode=\"w\") as archive:\n            archive.addfile(entry, io.BytesIO(content))\n"
+                ],
+                "environment": {}
+              }
+            }
+          },
+          "original_functionary": "A",
+          "decisions": {
+            "before_cut": {
+              "reason": "verified",
+              "release_sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4"
+            },
+            "after_cut": {
+              "reason": "missing_authorized_original_link",
+              "release_sha256": null
+            }
+          },
+          "oracle": {
+            "before_cut": true,
+            "after_cut": false
+          }
+        },
+        {
+          "candidate": "demo-release",
+          "input_mirror": "B",
+          "cloned_commit": "a074be5a0523d33978a2ecd72cd6613f3144ea08",
+          "package_sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4",
+          "links": {
+            "clone": {
+              "signatures": [
+                {
+                  "keyid": "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf",
+                  "sig": "f58bce6572f8f0dbef974277dfce5eae74451e6bcb5519b618588aabb34b7fcb1ca76f4fb3e31774a2fa3e0340b46745e398d7148ca7636f38487de5e6ccde0b"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "clone",
+                "materials": {},
+                "products": {
+                  "demo-project/foo.py": {
+                    "sha256": "46b03662f16fa9cf9a2f4c0d220c307bcdd0b60d418362a592c249283a7711b9"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "git",
+                  "clone",
+                  "--quiet",
+                  "--template=",
+                  "../input.git",
+                  "demo-project"
+                ],
+                "environment": {}
+              }
+            },
+            "update-version": {
+              "signatures": [
+                {
+                  "keyid": "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f",
+                  "sig": "41d476b9faa72acc356aabac651ce9ea5d650091278bcbfa779d240163857cd6c7f062238eec3f0164e95c32d6a313c52c56cf07939c2ddd29205b6f99031704"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "update-version",
+                "materials": {
+                  "demo-project/foo.py": {
+                    "sha256": "46b03662f16fa9cf9a2f4c0d220c307bcdd0b60d418362a592c249283a7711b9"
+                  }
+                },
+                "products": {
+                  "demo-project/foo.py": {
+                    "sha256": "e0cb9debdb563025b7c11817ec16198da076090d46dbee8ccc4c3d58a3734ab9"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "python3",
+                  "-c",
+                  "from pathlib import Path; p = Path('demo-project/foo.py'); p.write_bytes(p.read_bytes().replace(b'VERSION = 0', b'VERSION = 1'))"
+                ],
+                "environment": {}
+              }
+            },
+            "package": {
+              "signatures": [
+                {
+                  "keyid": "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397",
+                  "sig": "1e5946138f7becda3c83491d82f5e60ecfae81aef80018eb3bc547df1429ac8c7a6df97814cee895723986d1bd4840ee1b17e4c6f853058e7813511ac9a5a007"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "package",
+                "materials": {
+                  "demo-project/foo.py": {
+                    "sha256": "e0cb9debdb563025b7c11817ec16198da076090d46dbee8ccc4c3d58a3734ab9"
+                  }
+                },
+                "products": {
+                  "demo-project.tar.gz": {
+                    "sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "python3",
+                  "-c",
+                  "import gzip\nimport io\nimport tarfile\nfrom pathlib import Path\n\nsource = Path(\"demo-project/foo.py\")\ncontent = source.read_bytes()\nentry = tarfile.TarInfo(source.as_posix())\nentry.size = len(content)\nwith open(\"demo-project.tar.gz\", \"wb\") as raw:\n    with gzip.GzipFile(filename=\"\", fileobj=raw, mode=\"wb\", mtime=0) as compressed:\n        with tarfile.open(fileobj=compressed, mode=\"w\") as archive:\n            archive.addfile(entry, io.BytesIO(content))\n"
+                ],
+                "environment": {}
+              }
+            }
+          },
+          "original_functionary": "B",
+          "decisions": {
+            "before_cut": {
+              "reason": "verified",
+              "release_sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4"
+            },
+            "after_cut": {
+              "reason": "verified",
+              "release_sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4"
+            }
+          },
+          "oracle": {
+            "before_cut": true,
+            "after_cut": true
+          }
+        }
+      ]
+    },
+    "update-version": {
+      "layouts": {
+        "before_cut": {
+          "signatures": [
+            {
+              "keyid": "587fa7a0b958a640a04dcc5e24abaea214a9dffa5290108150327b9729e93f94",
+              "sig": "7ec4299163b08a51d60737addff5d25d68b2a4d8502902d45d83edb055913d9fdcb040e61bb5143bcd9b9d73ac673eddc462cb0e2fca6c8f13f42b4854ce2707"
+            }
+          ],
+          "signed": {
+            "_type": "layout",
+            "steps": [
+              {
+                "name": "clone",
+                "expected_materials": [
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "CREATE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c"
+                ],
+                "expected_command": [
+                  "git",
+                  "clone",
+                  "--quiet",
+                  "--template=",
+                  "../input.git",
+                  "demo-project"
+                ],
+                "threshold": 1
+              },
+              {
+                "name": "update-version",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "clone"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "ALLOW",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87",
+                  "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf"
+                ],
+                "expected_command": [
+                  "python3",
+                  "-c",
+                  "from pathlib import Path; p = Path('demo-project/foo.py'); p.write_bytes(p.read_bytes().replace(b'VERSION = 0', b'VERSION = 1'))"
+                ],
+                "threshold": 1
+              },
+              {
+                "name": "package",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "update-version"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "CREATE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397"
+                ],
+                "expected_command": [
+                  "python3",
+                  "-c",
+                  "import gzip\nimport io\nimport tarfile\nfrom pathlib import Path\n\nsource = Path(\"demo-project/foo.py\")\ncontent = source.read_bytes()\nentry = tarfile.TarInfo(source.as_posix())\nentry.size = len(content)\nwith open(\"demo-project.tar.gz\", \"wb\") as raw:\n    with gzip.GzipFile(filename=\"\", fileobj=raw, mode=\"wb\", mtime=0) as compressed:\n        with tarfile.open(fileobj=compressed, mode=\"w\") as archive:\n            archive.addfile(entry, io.BytesIO(content))\n"
+                ],
+                "threshold": 1
+              }
+            ],
+            "inspect": [
+              {
+                "name": "untar",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project.tar.gz",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "package"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "update-version"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project.tar.gz",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "package"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "inspection",
+                "run": [
+                  "tar",
+                  "-xzf",
+                  "demo-project.tar.gz"
+                ]
+              }
+            ],
+            "keys": {
+              "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "61b0a6f690eb18f8684e2ccad716bf5521080db4c8f8f9ba104d4b9aab7cbcea"
+                },
+                "keyid": "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c"
+              },
+              "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "ed5bc7cca5dfc82f3f609d3078a3cc8c13e6aaff2cc18062247af5019d29018b"
+                },
+                "keyid": "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f"
+              },
+              "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "d16bf9b8eb086557ba3a50cfcac5d1f766e674a0c3706e7ff522c508dbdcbdba"
+                },
+                "keyid": "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397"
+              },
+              "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "d5062b754dfee730793a8cc1761f7cb9616b3f02d9d891c92e96ade8cabdbb38"
+                },
+                "keyid": "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87"
+              },
+              "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "e6f575fc425296d71ccd6d4f42352637a8a29b83e97c3cedfc9ce22599591289"
+                },
+                "keyid": "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf"
+              }
+            },
+            "expires": "2099-01-01T00:00:00Z",
+            "readme": ""
+          }
+        },
+        "after_cut": {
+          "signatures": [
+            {
+              "keyid": "587fa7a0b958a640a04dcc5e24abaea214a9dffa5290108150327b9729e93f94",
+              "sig": "48377350fb9397063225ca9830490d6f1e4f3b4945c450ab644b231813dab73623875de1c9f04d7d6bec61d5db0134fc509da8afeeaa7abbf8e9194b6e049c0a"
+            }
+          ],
+          "signed": {
+            "_type": "layout",
+            "steps": [
+              {
+                "name": "clone",
+                "expected_materials": [
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "CREATE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c"
+                ],
+                "expected_command": [
+                  "git",
+                  "clone",
+                  "--quiet",
+                  "--template=",
+                  "../input.git",
+                  "demo-project"
+                ],
+                "threshold": 1
+              },
+              {
+                "name": "update-version",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "clone"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "ALLOW",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf"
+                ],
+                "expected_command": [
+                  "python3",
+                  "-c",
+                  "from pathlib import Path; p = Path('demo-project/foo.py'); p.write_bytes(p.read_bytes().replace(b'VERSION = 0', b'VERSION = 1'))"
+                ],
+                "threshold": 1
+              },
+              {
+                "name": "package",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "update-version"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "CREATE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "step",
+                "pubkeys": [
+                  "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397"
+                ],
+                "expected_command": [
+                  "python3",
+                  "-c",
+                  "import gzip\nimport io\nimport tarfile\nfrom pathlib import Path\n\nsource = Path(\"demo-project/foo.py\")\ncontent = source.read_bytes()\nentry = tarfile.TarInfo(source.as_posix())\nentry.size = len(content)\nwith open(\"demo-project.tar.gz\", \"wb\") as raw:\n    with gzip.GzipFile(filename=\"\", fileobj=raw, mode=\"wb\", mtime=0) as compressed:\n        with tarfile.open(fileobj=compressed, mode=\"w\") as archive:\n            archive.addfile(entry, io.BytesIO(content))\n"
+                ],
+                "threshold": 1
+              }
+            ],
+            "inspect": [
+              {
+                "name": "untar",
+                "expected_materials": [
+                  [
+                    "REQUIRE",
+                    "demo-project.tar.gz"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project.tar.gz",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "package"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "expected_products": [
+                  [
+                    "REQUIRE",
+                    "demo-project/foo.py"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project/foo.py",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "update-version"
+                  ],
+                  [
+                    "MATCH",
+                    "demo-project.tar.gz",
+                    "WITH",
+                    "PRODUCTS",
+                    "FROM",
+                    "package"
+                  ],
+                  [
+                    "DISALLOW",
+                    "*"
+                  ]
+                ],
+                "_type": "inspection",
+                "run": [
+                  "tar",
+                  "-xzf",
+                  "demo-project.tar.gz"
+                ]
+              }
+            ],
+            "keys": {
+              "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "61b0a6f690eb18f8684e2ccad716bf5521080db4c8f8f9ba104d4b9aab7cbcea"
+                },
+                "keyid": "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c"
+              },
+              "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "ed5bc7cca5dfc82f3f609d3078a3cc8c13e6aaff2cc18062247af5019d29018b"
+                },
+                "keyid": "a281ef418bda076f7375281092e6e494f9a411b55f9e03f14a6f6e545d42b79f"
+              },
+              "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "d16bf9b8eb086557ba3a50cfcac5d1f766e674a0c3706e7ff522c508dbdcbdba"
+                },
+                "keyid": "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397"
+              },
+              "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "d5062b754dfee730793a8cc1761f7cb9616b3f02d9d891c92e96ade8cabdbb38"
+                },
+                "keyid": "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87"
+              },
+              "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf": {
+                "keytype": "ed25519",
+                "scheme": "ed25519",
+                "keyval": {
+                  "public": "e6f575fc425296d71ccd6d4f42352637a8a29b83e97c3cedfc9ce22599591289"
+                },
+                "keyid": "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf"
+              }
+            },
+            "expires": "2099-01-01T00:00:00Z",
+            "readme": ""
+          }
+        }
+      },
+      "verified_attempts": 4,
+      "local_release_writes": 3,
+      "coverage_frontiers": {
+        "signed_package_and_current_layout": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 1
+          }
+        ],
+        "with_original_signed_step": [
+          {
+            "definitive_labels": 0,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 1,
+            "minimum_errors": 0
+          },
+          {
+            "definitive_labels": 2,
+            "minimum_errors": 0
+          }
+        ]
+      },
+      "runs": [
+        {
+          "candidate": "demo-release",
+          "input_mirror": "A",
+          "cloned_commit": "a074be5a0523d33978a2ecd72cd6613f3144ea08",
+          "package_sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4",
+          "links": {
+            "clone": {
+              "signatures": [
+                {
+                  "keyid": "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c",
+                  "sig": "57e8a42d6e99971e7a7180e7897903b643467a9754a8693a5416052a00c9020e0d52efbb4385b0e414aa278468308b780d13710e05c630ada5b5cb70216dcc0f"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "clone",
+                "materials": {},
+                "products": {
+                  "demo-project/foo.py": {
+                    "sha256": "46b03662f16fa9cf9a2f4c0d220c307bcdd0b60d418362a592c249283a7711b9"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "git",
+                  "clone",
+                  "--quiet",
+                  "--template=",
+                  "../input.git",
+                  "demo-project"
+                ],
+                "environment": {}
+              }
+            },
+            "update-version": {
+              "signatures": [
+                {
+                  "keyid": "14fc22522f88e5e737873ec125c15ac272b32ee55dd8d6ee56a80a0410b06a87",
+                  "sig": "b0ef8603d421ac2e0cd4633764e9a3b30f84757074c1d7a2ca2127f23f69cd50f8b028584629d8bc9328e89be1421047c0bf5571d438bb8cf05a199ed6157100"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "update-version",
+                "materials": {
+                  "demo-project/foo.py": {
+                    "sha256": "46b03662f16fa9cf9a2f4c0d220c307bcdd0b60d418362a592c249283a7711b9"
+                  }
+                },
+                "products": {
+                  "demo-project/foo.py": {
+                    "sha256": "e0cb9debdb563025b7c11817ec16198da076090d46dbee8ccc4c3d58a3734ab9"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "python3",
+                  "-c",
+                  "from pathlib import Path; p = Path('demo-project/foo.py'); p.write_bytes(p.read_bytes().replace(b'VERSION = 0', b'VERSION = 1'))"
+                ],
+                "environment": {}
+              }
+            },
+            "package": {
+              "signatures": [
+                {
+                  "keyid": "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397",
+                  "sig": "1e5946138f7becda3c83491d82f5e60ecfae81aef80018eb3bc547df1429ac8c7a6df97814cee895723986d1bd4840ee1b17e4c6f853058e7813511ac9a5a007"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "package",
+                "materials": {
+                  "demo-project/foo.py": {
+                    "sha256": "e0cb9debdb563025b7c11817ec16198da076090d46dbee8ccc4c3d58a3734ab9"
+                  }
+                },
+                "products": {
+                  "demo-project.tar.gz": {
+                    "sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "python3",
+                  "-c",
+                  "import gzip\nimport io\nimport tarfile\nfrom pathlib import Path\n\nsource = Path(\"demo-project/foo.py\")\ncontent = source.read_bytes()\nentry = tarfile.TarInfo(source.as_posix())\nentry.size = len(content)\nwith open(\"demo-project.tar.gz\", \"wb\") as raw:\n    with gzip.GzipFile(filename=\"\", fileobj=raw, mode=\"wb\", mtime=0) as compressed:\n        with tarfile.open(fileobj=compressed, mode=\"w\") as archive:\n            archive.addfile(entry, io.BytesIO(content))\n"
+                ],
+                "environment": {}
+              }
+            }
+          },
+          "original_functionary": "A",
+          "decisions": {
+            "before_cut": {
+              "reason": "verified",
+              "release_sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4"
+            },
+            "after_cut": {
+              "reason": "missing_authorized_original_link",
+              "release_sha256": null
+            }
+          },
+          "oracle": {
+            "before_cut": true,
+            "after_cut": false
+          }
+        },
+        {
+          "candidate": "demo-release",
+          "input_mirror": "B",
+          "cloned_commit": "a074be5a0523d33978a2ecd72cd6613f3144ea08",
+          "package_sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4",
+          "links": {
+            "clone": {
+              "signatures": [
+                {
+                  "keyid": "501beb86e2cef5cf2c81f4e701c8e7e77a57351202491777d0e9194d66379c9c",
+                  "sig": "57e8a42d6e99971e7a7180e7897903b643467a9754a8693a5416052a00c9020e0d52efbb4385b0e414aa278468308b780d13710e05c630ada5b5cb70216dcc0f"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "clone",
+                "materials": {},
+                "products": {
+                  "demo-project/foo.py": {
+                    "sha256": "46b03662f16fa9cf9a2f4c0d220c307bcdd0b60d418362a592c249283a7711b9"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "git",
+                  "clone",
+                  "--quiet",
+                  "--template=",
+                  "../input.git",
+                  "demo-project"
+                ],
+                "environment": {}
+              }
+            },
+            "update-version": {
+              "signatures": [
+                {
+                  "keyid": "2aeba1e49a622f54455ca450da981407db7a851d77da54328a68a9f78867a0bf",
+                  "sig": "07f857a0d5c3c19e0cf18e3dfc7b40262ee78e60d5e2ec6bf57a2872eff1c49bb41ec55c133d3ef12ac34daa42689907754453879158479597e45b49a3f06209"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "update-version",
+                "materials": {
+                  "demo-project/foo.py": {
+                    "sha256": "46b03662f16fa9cf9a2f4c0d220c307bcdd0b60d418362a592c249283a7711b9"
+                  }
+                },
+                "products": {
+                  "demo-project/foo.py": {
+                    "sha256": "e0cb9debdb563025b7c11817ec16198da076090d46dbee8ccc4c3d58a3734ab9"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "python3",
+                  "-c",
+                  "from pathlib import Path; p = Path('demo-project/foo.py'); p.write_bytes(p.read_bytes().replace(b'VERSION = 0', b'VERSION = 1'))"
+                ],
+                "environment": {}
+              }
+            },
+            "package": {
+              "signatures": [
+                {
+                  "keyid": "b5cb46cba297d4f86926a3d29c19416bc2c4afed76c30f9703276c38a2b59397",
+                  "sig": "1e5946138f7becda3c83491d82f5e60ecfae81aef80018eb3bc547df1429ac8c7a6df97814cee895723986d1bd4840ee1b17e4c6f853058e7813511ac9a5a007"
+                }
+              ],
+              "signed": {
+                "_type": "link",
+                "name": "package",
+                "materials": {
+                  "demo-project/foo.py": {
+                    "sha256": "e0cb9debdb563025b7c11817ec16198da076090d46dbee8ccc4c3d58a3734ab9"
+                  }
+                },
+                "products": {
+                  "demo-project.tar.gz": {
+                    "sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4"
+                  }
+                },
+                "byproducts": {
+                  "stdout": "",
+                  "stderr": "",
+                  "return-value": 0
+                },
+                "command": [
+                  "python3",
+                  "-c",
+                  "import gzip\nimport io\nimport tarfile\nfrom pathlib import Path\n\nsource = Path(\"demo-project/foo.py\")\ncontent = source.read_bytes()\nentry = tarfile.TarInfo(source.as_posix())\nentry.size = len(content)\nwith open(\"demo-project.tar.gz\", \"wb\") as raw:\n    with gzip.GzipFile(filename=\"\", fileobj=raw, mode=\"wb\", mtime=0) as compressed:\n        with tarfile.open(fileobj=compressed, mode=\"w\") as archive:\n            archive.addfile(entry, io.BytesIO(content))\n"
+                ],
+                "environment": {}
+              }
+            }
+          },
+          "original_functionary": "B",
+          "decisions": {
+            "before_cut": {
+              "reason": "verified",
+              "release_sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4"
+            },
+            "after_cut": {
+              "reason": "verified",
+              "release_sha256": "1d3cc2674adc4fed9db2bda86a3905aa199c98d2011b7ddfd2328a53696caba4"
+            }
+          },
+          "oracle": {
+            "before_cut": true,
+            "after_cut": true
+          }
+        }
+      ]
+    }
+  }
+}

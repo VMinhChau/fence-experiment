@@ -1,0 +1,109 @@
+{
+  "release": "Kubernetes Security Profiles Operator v1.1.2",
+  "observed_on": "2026-11-27",
+  "registry": "registry.k8s.io/security-profiles-operator",
+  "selection": "The Linux AMD64 image within the published operator index, and the separately published operator bundle.",
+  "method": "Read native SLSA provenance OCI referrers and their bundles by sha256. Verify OCI subject and in-toto statement subject. Compare declared buildDefinition.resolvedDependencies and check membership in the inputAttestations of the previously verified, digest-pinned VSA.",
+  "subjects": [
+    {
+      "repository": "security-profiles-operator-amd64",
+      "subject": "sha256:c25d84253f89d11f59a18d6aca44faaaf6d176bc5f9e9eebdd913b18ed9cc0cf",
+      "summary_subject": "sha256:f6ee4402e841e7d5a37d4888b612cf333528820d3a2b1e08101557123d7c5e87",
+      "summary_blob": "sha256:61c77e37a73c4f50a6fb5d9cc2af77511e9a2da5a921bd44b97fcf96338d519a",
+      "provenance_views": [
+        {
+          "referrer": "sha256:14c73b7a52667d8d2089b4bd19eefeffb9f824425a859e151e77fa54ab3a1ad4",
+          "provenance_bundle": "sha256:ea6ccd7469c4fff564919f4d6ace96ddc6ff1a15cae42069437fcfbef4e07245",
+          "builder": "https://github.com/kubernetes-sigs/security-profiles-operator/.github/workflows/provenance.yml@refs/tags/v1.1.2",
+          "build_type": "https://actions.github.io/buildtypes/workflow/v1",
+          "declared_dependencies": [
+            {
+              "uri": "git+https://github.com/kubernetes-sigs/security-profiles-operator@refs/tags/v1.1.2",
+              "digest": {
+                "gitCommit": "62d0e5b818e461e1c9772f4938501699be5d3cb6"
+              }
+            }
+          ],
+          "listed_in_pinned_vsa_inputs": true
+        },
+        {
+          "referrer": "sha256:931e13370d8c7d3cfa05066af1bc016109bbee0c5ce96289304fd4df058ab24c",
+          "provenance_bundle": "sha256:0ed638f6fd47d7e1f2f61cf78643dc2aed86548ed0cb0ccdbe4d93c31321483f",
+          "builder": "https://cloudbuild.googleapis.com/projects/k8s-staging-images/serviceAccounts/sp-operator-sa@k8s-staging-images.iam.gserviceaccount.com/cloudbuild.yaml",
+          "build_type": "https://github.com/kubernetes-sigs/security-profiles-operator/blob/62d0e5b818e461e1c9772f4938501699be5d3cb6/doc/release.md#staging-attestations",
+          "declared_dependencies": [
+            {
+              "uri": "git+https://github.com/kubernetes-sigs/security-profiles-operator@refs/heads/main",
+              "digest": {
+                "gitCommit": "62d0e5b818e461e1c9772f4938501699be5d3cb6"
+              }
+            },
+            {
+              "uri": "oci://quay.io/security-profiles-operator/build",
+              "digest": {
+                "sha256": "dc669ccf589a45079e01d3b7d0ed58a68e60492f62a2caf7acb25a7ca5cf412f"
+              }
+            },
+            {
+              "uri": "git+https://github.com/nixos/nixpkgs",
+              "digest": {
+                "gitCommit": "5adc50831c259f87faeb09ddf930d43597197473"
+              }
+            },
+            {
+              "uri": "oci://docker.io/moby/buildkit",
+              "digest": {
+                "sha256": "b059f8d7226d0b326bc871af489a5dddf65e36af4d20d14251b072974d9ee87c"
+              }
+            }
+          ],
+          "listed_in_pinned_vsa_inputs": false
+        }
+      ]
+    },
+    {
+      "repository": "security-profiles-operator-bundle",
+      "subject": "sha256:65d7a744b02d0c019adda35eaf4915a356b2c6a340e14d54081d75bc9da604b6",
+      "summary_subject": "sha256:65d7a744b02d0c019adda35eaf4915a356b2c6a340e14d54081d75bc9da604b6",
+      "summary_blob": "sha256:3480bdd9dd1a3523f77a3687db397cc986f6bc86934ba2be93dcd686883e55f3",
+      "provenance_views": [
+        {
+          "referrer": "sha256:0eaaf267f8500ffce9dd5aece5d1563a4aeaa74fde29c201ba861fd8d8f4ac5f",
+          "provenance_bundle": "sha256:c8221da571d3babca37d8f5d5c38a4c0d40dbcba8a80609bbc8e36191d4e65dd",
+          "builder": "https://cloudbuild.googleapis.com/projects/k8s-staging-images/serviceAccounts/sp-operator-sa@k8s-staging-images.iam.gserviceaccount.com/cloudbuild.yaml",
+          "build_type": "https://github.com/kubernetes-sigs/security-profiles-operator/blob/62d0e5b818e461e1c9772f4938501699be5d3cb6/doc/release.md#staging-attestations",
+          "declared_dependencies": [
+            {
+              "uri": "git+https://github.com/kubernetes-sigs/security-profiles-operator@refs/heads/main",
+              "digest": {
+                "gitCommit": "62d0e5b818e461e1c9772f4938501699be5d3cb6"
+              }
+            },
+            {
+              "uri": "oci://docker.io/moby/buildkit",
+              "digest": {
+                "sha256": "b059f8d7226d0b326bc871af489a5dddf65e36af4d20d14251b072974d9ee87c"
+              }
+            }
+          ],
+          "listed_in_pinned_vsa_inputs": true
+        },
+        {
+          "referrer": "sha256:58a33303dbcf850697869ed5ec505b719a681e3f214081cff43f1232230343ac",
+          "provenance_bundle": "sha256:ea6ccd7469c4fff564919f4d6ace96ddc6ff1a15cae42069437fcfbef4e07245",
+          "builder": "https://github.com/kubernetes-sigs/security-profiles-operator/.github/workflows/provenance.yml@refs/tags/v1.1.2",
+          "build_type": "https://actions.github.io/buildtypes/workflow/v1",
+          "declared_dependencies": [
+            {
+              "uri": "git+https://github.com/kubernetes-sigs/security-profiles-operator@refs/tags/v1.1.2",
+              "digest": {
+                "gitCommit": "62d0e5b818e461e1c9772f4938501699be5d3cb6"
+              }
+            }
+          ],
+          "listed_in_pinned_vsa_inputs": true
+        }
+      ]
+    }
+  ]
+}

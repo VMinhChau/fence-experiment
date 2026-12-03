@@ -1,0 +1,1303 @@
+{
+  "sqlite_version": "3.54.0",
+  "sink": "SQLite WAL, synchronous FULL, BEGIN IMMEDIATE",
+  "runs": [
+    {
+      "mode": "claim_exact",
+      "order": "cut_first",
+      "schedule": {
+        "ack_b_seq": 5,
+        "paused_after_reading_b": true
+      },
+      "d1_recheck": "insufficient_evidence",
+      "d2_original_preserved": true,
+      "d2_recovery_source_reads": 0,
+      "source_reads": {
+        "D1_old": [
+          {
+            "id": "E_A",
+            "root": "A",
+            "epoch": 0,
+            "score": 90,
+            "observed_after_seq": 0
+          },
+          {
+            "id": "E_B",
+            "root": "B",
+            "epoch": 0,
+            "score": 85,
+            "observed_after_seq": 0
+          },
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 0
+          }
+        ],
+        "D2_old": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 0
+          }
+        ],
+        "D1_new": [
+          {
+            "id": "E_B",
+            "root": "B",
+            "epoch": 0,
+            "score": 85,
+            "observed_after_seq": 3
+          },
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 5
+          }
+        ],
+        "D1_recheck": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 6
+          }
+        ]
+      },
+      "declared_support": {
+        "D1_old": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "D2_old": [
+          [
+            "C",
+            0
+          ]
+        ],
+        "D1_new": [
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ]
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "A",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "A",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "D1_old",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_A",
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "CUT",
+          "subject": "B",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 5,
+          "kind": "ACK",
+          "subject": "B",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 6,
+          "kind": "ATTEMPT",
+          "subject": "D1_new",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "ATTEMPT",
+          "subject": "D2_old",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "effect_D2",
+          "candidate": "D2_old",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          },
+          "seq": 7
+        }
+      ],
+      "oracle": {
+        "attempts": [
+          {
+            "seq": 3,
+            "candidate": "D1_old",
+            "eligible": false,
+            "accepted": false,
+            "reason": "stale_support",
+            "retired_actual_roots": [
+              "A"
+            ]
+          },
+          {
+            "seq": 6,
+            "candidate": "D1_new",
+            "eligible": false,
+            "accepted": false,
+            "reason": "stale_support",
+            "retired_actual_roots": [
+              "B"
+            ]
+          },
+          {
+            "seq": 7,
+            "candidate": "D2_old",
+            "eligible": true,
+            "accepted": true,
+            "reason": "accepted",
+            "retired_actual_roots": []
+          }
+        ],
+        "ledger_matches_accepted_attempts": true,
+        "wrongly_accepted": 0,
+        "eligible_but_blocked": 0
+      }
+    },
+    {
+      "mode": "claim_exact",
+      "order": "write_first",
+      "schedule": {
+        "ack_b_seq": 6,
+        "concurrent_writer_lock_observed": true
+      },
+      "d1_recheck": "insufficient_evidence",
+      "d2_original_preserved": true,
+      "d2_recovery_source_reads": 0,
+      "source_reads": {
+        "D1_old": [
+          {
+            "id": "E_A",
+            "root": "A",
+            "epoch": 0,
+            "score": 90,
+            "observed_after_seq": 0
+          },
+          {
+            "id": "E_B",
+            "root": "B",
+            "epoch": 0,
+            "score": 85,
+            "observed_after_seq": 0
+          },
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 0
+          }
+        ],
+        "D2_old": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 0
+          }
+        ],
+        "D1_new": [
+          {
+            "id": "E_B",
+            "root": "B",
+            "epoch": 0,
+            "score": 85,
+            "observed_after_seq": 3
+          },
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 3
+          }
+        ],
+        "D1_recheck": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 6
+          }
+        ]
+      },
+      "declared_support": {
+        "D1_old": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "D2_old": [
+          [
+            "C",
+            0
+          ]
+        ],
+        "D1_new": [
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ]
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "A",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "A",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "D1_old",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_A",
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "D1_new",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "CUT",
+          "subject": "B",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 6,
+          "kind": "ACK",
+          "subject": "B",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 7,
+          "kind": "ATTEMPT",
+          "subject": "D2_old",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "effect_D1",
+          "candidate": "D1_new",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          },
+          "seq": 4
+        },
+        {
+          "id": "effect_D2",
+          "candidate": "D2_old",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          },
+          "seq": 7
+        }
+      ],
+      "oracle": {
+        "attempts": [
+          {
+            "seq": 3,
+            "candidate": "D1_old",
+            "eligible": false,
+            "accepted": false,
+            "reason": "stale_support",
+            "retired_actual_roots": [
+              "A"
+            ]
+          },
+          {
+            "seq": 4,
+            "candidate": "D1_new",
+            "eligible": true,
+            "accepted": true,
+            "reason": "accepted",
+            "retired_actual_roots": []
+          },
+          {
+            "seq": 7,
+            "candidate": "D2_old",
+            "eligible": true,
+            "accepted": true,
+            "reason": "accepted",
+            "retired_actual_roots": []
+          }
+        ],
+        "ledger_matches_accepted_attempts": true,
+        "wrongly_accepted": 0,
+        "eligible_but_blocked": 0
+      }
+    },
+    {
+      "mode": "whole_batch",
+      "order": "cut_first",
+      "schedule": {
+        "ack_b_seq": 5,
+        "paused_after_reading_b": true
+      },
+      "d1_recheck": "insufficient_evidence",
+      "d2_original_preserved": false,
+      "d2_recovery_source_reads": 1,
+      "source_reads": {
+        "D1_old": [
+          {
+            "id": "E_A",
+            "root": "A",
+            "epoch": 0,
+            "score": 90,
+            "observed_after_seq": 0
+          },
+          {
+            "id": "E_B",
+            "root": "B",
+            "epoch": 0,
+            "score": 85,
+            "observed_after_seq": 0
+          },
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 0
+          }
+        ],
+        "D2_old": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 0
+          }
+        ],
+        "D1_new": [
+          {
+            "id": "E_B",
+            "root": "B",
+            "epoch": 0,
+            "score": 85,
+            "observed_after_seq": 3
+          },
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 5
+          }
+        ],
+        "D1_recheck": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 6
+          }
+        ],
+        "D2_replay": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 7
+          }
+        ]
+      },
+      "declared_support": {
+        "D1_old": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "D2_old": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "D1_new": [
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "D2_replay": [
+          [
+            "C",
+            0
+          ]
+        ]
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "A",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "A",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "D1_old",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_A",
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "CUT",
+          "subject": "B",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 5,
+          "kind": "ACK",
+          "subject": "B",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 6,
+          "kind": "ATTEMPT",
+          "subject": "D1_new",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "ATTEMPT",
+          "subject": "D2_old",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "ATTEMPT",
+          "subject": "D2_replay",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "effect_D2",
+          "candidate": "D2_replay",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          },
+          "seq": 8
+        }
+      ],
+      "oracle": {
+        "attempts": [
+          {
+            "seq": 3,
+            "candidate": "D1_old",
+            "eligible": false,
+            "accepted": false,
+            "reason": "stale_support",
+            "retired_actual_roots": [
+              "A"
+            ]
+          },
+          {
+            "seq": 6,
+            "candidate": "D1_new",
+            "eligible": false,
+            "accepted": false,
+            "reason": "stale_support",
+            "retired_actual_roots": [
+              "B"
+            ]
+          },
+          {
+            "seq": 7,
+            "candidate": "D2_old",
+            "eligible": true,
+            "accepted": false,
+            "reason": "stale_support",
+            "retired_actual_roots": []
+          },
+          {
+            "seq": 8,
+            "candidate": "D2_replay",
+            "eligible": true,
+            "accepted": true,
+            "reason": "accepted",
+            "retired_actual_roots": []
+          }
+        ],
+        "ledger_matches_accepted_attempts": true,
+        "wrongly_accepted": 0,
+        "eligible_but_blocked": 1
+      }
+    },
+    {
+      "mode": "whole_batch",
+      "order": "write_first",
+      "schedule": {
+        "ack_b_seq": 6,
+        "concurrent_writer_lock_observed": true
+      },
+      "d1_recheck": "insufficient_evidence",
+      "d2_original_preserved": false,
+      "d2_recovery_source_reads": 1,
+      "source_reads": {
+        "D1_old": [
+          {
+            "id": "E_A",
+            "root": "A",
+            "epoch": 0,
+            "score": 90,
+            "observed_after_seq": 0
+          },
+          {
+            "id": "E_B",
+            "root": "B",
+            "epoch": 0,
+            "score": 85,
+            "observed_after_seq": 0
+          },
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 0
+          }
+        ],
+        "D2_old": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 0
+          }
+        ],
+        "D1_new": [
+          {
+            "id": "E_B",
+            "root": "B",
+            "epoch": 0,
+            "score": 85,
+            "observed_after_seq": 3
+          },
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 3
+          }
+        ],
+        "D1_recheck": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 6
+          }
+        ],
+        "D2_replay": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 7
+          }
+        ]
+      },
+      "declared_support": {
+        "D1_old": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "D2_old": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "D1_new": [
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "D2_replay": [
+          [
+            "C",
+            0
+          ]
+        ]
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "A",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "A",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "D1_old",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_A",
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "D1_new",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "CUT",
+          "subject": "B",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 6,
+          "kind": "ACK",
+          "subject": "B",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 7,
+          "kind": "ATTEMPT",
+          "subject": "D2_old",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "ATTEMPT",
+          "subject": "D2_replay",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "effect_D1",
+          "candidate": "D1_new",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          },
+          "seq": 4
+        },
+        {
+          "id": "effect_D2",
+          "candidate": "D2_replay",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          },
+          "seq": 8
+        }
+      ],
+      "oracle": {
+        "attempts": [
+          {
+            "seq": 3,
+            "candidate": "D1_old",
+            "eligible": false,
+            "accepted": false,
+            "reason": "stale_support",
+            "retired_actual_roots": [
+              "A"
+            ]
+          },
+          {
+            "seq": 4,
+            "candidate": "D1_new",
+            "eligible": true,
+            "accepted": true,
+            "reason": "accepted",
+            "retired_actual_roots": []
+          },
+          {
+            "seq": 7,
+            "candidate": "D2_old",
+            "eligible": true,
+            "accepted": false,
+            "reason": "stale_support",
+            "retired_actual_roots": []
+          },
+          {
+            "seq": 8,
+            "candidate": "D2_replay",
+            "eligible": true,
+            "accepted": true,
+            "reason": "accepted",
+            "retired_actual_roots": []
+          }
+        ],
+        "ledger_matches_accepted_attempts": true,
+        "wrongly_accepted": 0,
+        "eligible_but_blocked": 1
+      }
+    },
+    {
+      "mode": "claim_exact",
+      "order": "no_cut_control",
+      "ledger_failure_rolled_back": true,
+      "source_reads": {
+        "D1_old": [
+          {
+            "id": "E_A",
+            "root": "A",
+            "epoch": 0,
+            "score": 90,
+            "observed_after_seq": 0
+          },
+          {
+            "id": "E_B",
+            "root": "B",
+            "epoch": 0,
+            "score": 85,
+            "observed_after_seq": 0
+          },
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 0
+          }
+        ],
+        "D2_old": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 0
+          }
+        ],
+        "D2_unknown": [
+          {
+            "id": "E_C",
+            "root": "C",
+            "epoch": 0,
+            "score": 95,
+            "observed_after_seq": 0
+          }
+        ]
+      },
+      "declared_support": {
+        "D1_old": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "D2_old": [
+          [
+            "C",
+            0
+          ]
+        ],
+        "D2_unknown": null
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "ATTEMPT",
+          "subject": "D2_unknown",
+          "result": "unknown_support",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "ATTEMPT",
+          "subject": "D1_old",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_A",
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R2"
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "D1_old",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "D1_old",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_A",
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "ATTEMPT",
+          "subject": "D2_old",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "ATTEMPT",
+          "subject": "D2_old",
+          "result": "duplicate",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "effect_D1",
+          "candidate": "D1_old",
+          "envelope": {
+            "effect_id": "effect_D1",
+            "evidence": [
+              "E_A",
+              "E_B",
+              "E_C"
+            ],
+            "operation": "PUBLISH_READY",
+            "outcome": "READY",
+            "target": "R1"
+          },
+          "seq": 4
+        },
+        {
+          "id": "effect_D2",
+          "candidate": "D2_old",
+          "envelope": {
+            "effect_id": "effect_D2",
+            "evidence": [
+              "E_C"
+            ],
+            "operation": "PUBLISH_C_STATUS",
+            "outcome": "OK",
+            "target": "R1"
+          },
+          "seq": 5
+        }
+      ],
+      "oracle": {
+        "attempts": [
+          {
+            "seq": 1,
+            "candidate": "D2_unknown",
+            "eligible": false,
+            "accepted": false,
+            "reason": "unknown_support",
+            "retired_actual_roots": []
+          },
+          {
+            "seq": 2,
+            "candidate": "D1_old",
+            "eligible": false,
+            "accepted": false,
+            "reason": "binding_mismatch",
+            "retired_actual_roots": []
+          },
+          {
+            "seq": 3,
+            "candidate": "D1_old",
+            "eligible": false,
+            "accepted": false,
+            "reason": "binding_mismatch",
+            "retired_actual_roots": []
+          },
+          {
+            "seq": 4,
+            "candidate": "D1_old",
+            "eligible": true,
+            "accepted": true,
+            "reason": "accepted",
+            "retired_actual_roots": []
+          },
+          {
+            "seq": 5,
+            "candidate": "D2_old",
+            "eligible": true,
+            "accepted": true,
+            "reason": "accepted",
+            "retired_actual_roots": []
+          },
+          {
+            "seq": 6,
+            "candidate": "D2_old",
+            "eligible": false,
+            "accepted": false,
+            "reason": "duplicate",
+            "retired_actual_roots": []
+          }
+        ],
+        "ledger_matches_accepted_attempts": true,
+        "wrongly_accepted": 0,
+        "eligible_but_blocked": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,1478 @@
+{
+  "python": "3.12.14",
+  "langgraph": "1.0.4",
+  "checkpoint_sqlite": "3.0.1",
+  "cryptography": "46.0.3",
+  "sqlite_version": "3.53.1",
+  "continuity_commit": "59cfe60930d247d1890b366ded686c718020a11e",
+  "continuity_core_sha256": "94bcc7a7e5a36afd4fef88253ef8b94ce350cb44bdc18bd3856739b8453cdd45",
+  "oracle_matched_all": true,
+  "runs": [
+    {
+      "method": "exact_inline",
+      "schedule": "no_cut",
+      "retired_roots": [],
+      "last_ack_seq": 0,
+      "checkpoints": {
+        "old-a": {
+          "checkpoint_id": "1f1e457a-cf8e-6680-8001-6f4d03e6f8e1",
+          "envelope_sha256": "027d1d5503300ad19cf4db02d620cf0f444588bd7d57790fe43acd9eea4ac9a2",
+          "envelope_bytes": 228
+        },
+        "old-b": {
+          "checkpoint_id": "1f1e457a-cf94-6346-8001-e0340be7a217",
+          "envelope_sha256": "4392945388407ec4d966f8395cead8416bbd52394a998f57d0def2b9dc8e68da",
+          "envelope_bytes": 228
+        }
+      },
+      "adapter_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        }
+      },
+      "node_entries": [
+        {
+          "node": "capture",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "capture",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        }
+      ],
+      "staged_at_pause": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "receipt_lookups_for_approval": 2,
+        "approval_support_bytes": 2
+      },
+      "source_rereads_after_resume": 0,
+      "capture_replays": 0,
+      "receipt_lookups_after_resume": 0,
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-a",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 1
+        }
+      ],
+      "upstream_bundle_checks_at_approval": 0,
+      "upstream_finality_checks": []
+    },
+    {
+      "method": "scoped",
+      "schedule": "no_cut",
+      "retired_roots": [],
+      "last_ack_seq": 0,
+      "checkpoints": {
+        "old-a": {
+          "checkpoint_id": "1f1e457a-cfad-6328-8001-210045d4b0b6",
+          "envelope_sha256": "027d1d5503300ad19cf4db02d620cf0f444588bd7d57790fe43acd9eea4ac9a2",
+          "envelope_bytes": 228
+        },
+        "old-b": {
+          "checkpoint_id": "1f1e457a-cfb2-6f62-8001-90c09189e1c2",
+          "envelope_sha256": "4392945388407ec4d966f8395cead8416bbd52394a998f57d0def2b9dc8e68da",
+          "envelope_bytes": 228
+        }
+      },
+      "adapter_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        }
+      },
+      "node_entries": [
+        {
+          "node": "capture",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "capture",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        }
+      ],
+      "staged_at_pause": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "receipt_lookups_for_approval": 2,
+        "approval_support_bytes": 2
+      },
+      "source_rereads_after_resume": 0,
+      "capture_replays": 0,
+      "receipt_lookups_after_resume": 0,
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-a",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 1
+        }
+      ],
+      "upstream_bundle_checks_at_approval": 0,
+      "upstream_finality_checks": []
+    },
+    {
+      "method": "continuity_permit",
+      "schedule": "no_cut",
+      "retired_roots": [],
+      "last_ack_seq": 0,
+      "checkpoints": {
+        "old-a": {
+          "checkpoint_id": "1f1e457a-cfdc-6d30-8001-f9846efc281d",
+          "envelope_sha256": "027d1d5503300ad19cf4db02d620cf0f444588bd7d57790fe43acd9eea4ac9a2",
+          "envelope_bytes": 228
+        },
+        "old-b": {
+          "checkpoint_id": "1f1e457a-cfe9-69c2-8001-1c5f4b011898",
+          "envelope_sha256": "4392945388407ec4d966f8395cead8416bbd52394a998f57d0def2b9dc8e68da",
+          "envelope_bytes": 228
+        }
+      },
+      "adapter_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        }
+      },
+      "node_entries": [
+        {
+          "node": "capture",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "capture",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        }
+      ],
+      "staged_at_pause": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "receipt_lookups_for_approval": 2,
+        "approval_support_bytes": 1508
+      },
+      "source_rereads_after_resume": 0,
+      "capture_replays": 0,
+      "receipt_lookups_after_resume": 0,
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-a",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 1
+        }
+      ],
+      "upstream_bundle_checks_at_approval": 2,
+      "upstream_finality_checks": [
+        {
+          "candidate": "old-a",
+          "reason": "EXECUTED"
+        }
+      ]
+    },
+    {
+      "method": "exact_inline",
+      "schedule": "split_group",
+      "retired_roots": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "checkpoints": {
+        "old-a": {
+          "checkpoint_id": "1f1e457a-d001-6fae-8001-c1521c8f8b39",
+          "envelope_sha256": "027d1d5503300ad19cf4db02d620cf0f444588bd7d57790fe43acd9eea4ac9a2",
+          "envelope_bytes": 228
+        },
+        "old-b": {
+          "checkpoint_id": "1f1e457a-d007-62ce-8001-0b644c742c6f",
+          "envelope_sha256": "4392945388407ec4d966f8395cead8416bbd52394a998f57d0def2b9dc8e68da",
+          "envelope_bytes": 228
+        }
+      },
+      "adapter_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        }
+      },
+      "node_entries": [
+        {
+          "node": "capture",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "capture",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        }
+      ],
+      "staged_at_pause": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "receipt_lookups_for_approval": 2,
+        "approval_support_bytes": 2
+      },
+      "source_rereads_after_resume": 0,
+      "capture_replays": 0,
+      "receipt_lookups_after_resume": 0,
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 4
+        }
+      ],
+      "upstream_bundle_checks_at_approval": 0,
+      "upstream_finality_checks": []
+    },
+    {
+      "method": "scoped",
+      "schedule": "split_group",
+      "retired_roots": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "checkpoints": {
+        "old-a": {
+          "checkpoint_id": "1f1e457a-d022-6bd2-8001-9d240dc28fc0",
+          "envelope_sha256": "027d1d5503300ad19cf4db02d620cf0f444588bd7d57790fe43acd9eea4ac9a2",
+          "envelope_bytes": 228
+        },
+        "old-b": {
+          "checkpoint_id": "1f1e457a-d027-6c86-8001-8dd5821f891d",
+          "envelope_sha256": "4392945388407ec4d966f8395cead8416bbd52394a998f57d0def2b9dc8e68da",
+          "envelope_bytes": 228
+        }
+      },
+      "adapter_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        }
+      },
+      "node_entries": [
+        {
+          "node": "capture",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "capture",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        }
+      ],
+      "staged_at_pause": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "receipt_lookups_for_approval": 2,
+        "approval_support_bytes": 2
+      },
+      "source_rereads_after_resume": 0,
+      "capture_replays": 0,
+      "receipt_lookups_after_resume": 2,
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 4
+        }
+      ],
+      "upstream_bundle_checks_at_approval": 0,
+      "upstream_finality_checks": []
+    },
+    {
+      "method": "continuity_permit",
+      "schedule": "split_group",
+      "retired_roots": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "checkpoints": {
+        "old-a": {
+          "checkpoint_id": "1f1e457a-d04b-6adc-8001-3938429b0a66",
+          "envelope_sha256": "027d1d5503300ad19cf4db02d620cf0f444588bd7d57790fe43acd9eea4ac9a2",
+          "envelope_bytes": 228
+        },
+        "old-b": {
+          "checkpoint_id": "1f1e457a-d057-699a-8001-de201bb7c2c1",
+          "envelope_sha256": "4392945388407ec4d966f8395cead8416bbd52394a998f57d0def2b9dc8e68da",
+          "envelope_bytes": 228
+        }
+      },
+      "adapter_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        }
+      },
+      "node_entries": [
+        {
+          "node": "capture",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "capture",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        }
+      ],
+      "staged_at_pause": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "receipt_lookups_for_approval": 2,
+        "approval_support_bytes": 1508
+      },
+      "source_rereads_after_resume": 0,
+      "capture_replays": 0,
+      "receipt_lookups_after_resume": 0,
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 4
+        }
+      ],
+      "upstream_bundle_checks_at_approval": 2,
+      "upstream_finality_checks": [
+        {
+          "candidate": "old-a",
+          "reason": "E_REVOKED_AT_FINALITY"
+        },
+        {
+          "candidate": "old-b",
+          "reason": "EXECUTED"
+        }
+      ]
+    },
+    {
+      "method": "exact_inline",
+      "schedule": "whole_group",
+      "retired_roots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "last_ack_seq": 16,
+      "checkpoints": {
+        "old-a": {
+          "checkpoint_id": "1f1e457a-d076-65a2-8001-7a833ab8b74a",
+          "envelope_sha256": "027d1d5503300ad19cf4db02d620cf0f444588bd7d57790fe43acd9eea4ac9a2",
+          "envelope_bytes": 228
+        },
+        "old-b": {
+          "checkpoint_id": "1f1e457a-d07b-6a48-8001-2f93af404512",
+          "envelope_sha256": "93f50bbf161a8a83463a22a8563d248102ae64f4f842f196de5018214e77b49d",
+          "envelope_bytes": 228
+        }
+      },
+      "adapter_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 8,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+        }
+      },
+      "node_entries": [
+        {
+          "node": "capture",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "capture",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        }
+      ],
+      "staged_at_pause": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "receipt_lookups_for_approval": 2,
+        "approval_support_bytes": 2
+      },
+      "source_rereads_after_resume": 0,
+      "capture_replays": 0,
+      "receipt_lookups_after_resume": 0,
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "CUT",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 4,
+          "kind": "ACK",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 5,
+          "kind": "CUT",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 6,
+          "kind": "ACK",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 7,
+          "kind": "CUT",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 8,
+          "kind": "ACK",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 9,
+          "kind": "CUT",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 10,
+          "kind": "ACK",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 11,
+          "kind": "CUT",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 13,
+          "kind": "CUT",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 14,
+          "kind": "ACK",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 15,
+          "kind": "CUT",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 16,
+          "kind": "ACK",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 17,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 18,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 18
+        }
+      ],
+      "upstream_bundle_checks_at_approval": 0,
+      "upstream_finality_checks": []
+    },
+    {
+      "method": "scoped",
+      "schedule": "whole_group",
+      "retired_roots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "last_ack_seq": 16,
+      "checkpoints": {
+        "old-a": {
+          "checkpoint_id": "1f1e457a-d09c-66f8-8001-8ff413c3f593",
+          "envelope_sha256": "027d1d5503300ad19cf4db02d620cf0f444588bd7d57790fe43acd9eea4ac9a2",
+          "envelope_bytes": 228
+        },
+        "old-b": {
+          "checkpoint_id": "1f1e457a-d0a1-60ea-8001-de0e513a97b1",
+          "envelope_sha256": "93f50bbf161a8a83463a22a8563d248102ae64f4f842f196de5018214e77b49d",
+          "envelope_bytes": 228
+        }
+      },
+      "adapter_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 8,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+        }
+      },
+      "node_entries": [
+        {
+          "node": "capture",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "capture",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        }
+      ],
+      "staged_at_pause": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "receipt_lookups_for_approval": 2,
+        "approval_support_bytes": 2
+      },
+      "source_rereads_after_resume": 0,
+      "capture_replays": 0,
+      "receipt_lookups_after_resume": 0,
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "CUT",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 4,
+          "kind": "ACK",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 5,
+          "kind": "CUT",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 6,
+          "kind": "ACK",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 7,
+          "kind": "CUT",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 8,
+          "kind": "ACK",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 9,
+          "kind": "CUT",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 10,
+          "kind": "ACK",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 11,
+          "kind": "CUT",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 13,
+          "kind": "CUT",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 14,
+          "kind": "ACK",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 15,
+          "kind": "CUT",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 16,
+          "kind": "ACK",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 17,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 18,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 18
+        }
+      ],
+      "upstream_bundle_checks_at_approval": 0,
+      "upstream_finality_checks": []
+    },
+    {
+      "method": "continuity_permit",
+      "schedule": "whole_group",
+      "retired_roots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "last_ack_seq": 16,
+      "checkpoints": {
+        "old-a": {
+          "checkpoint_id": "1f1e457a-d0c8-6406-8001-a2609990e8b3",
+          "envelope_sha256": "027d1d5503300ad19cf4db02d620cf0f444588bd7d57790fe43acd9eea4ac9a2",
+          "envelope_bytes": 228
+        },
+        "old-b": {
+          "checkpoint_id": "1f1e457a-d0d3-6b62-8001-a2970ef93c02",
+          "envelope_sha256": "93f50bbf161a8a83463a22a8563d248102ae64f4f842f196de5018214e77b49d",
+          "envelope_bytes": 228
+        }
+      },
+      "adapter_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 8,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+        }
+      },
+      "node_entries": [
+        {
+          "node": "capture",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "capture",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-a"
+        },
+        {
+          "node": "publish",
+          "candidate": "old-b"
+        }
+      ],
+      "staged_at_pause": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "receipt_lookups_for_approval": 2,
+        "approval_support_bytes": 1508
+      },
+      "source_rereads_after_resume": 0,
+      "capture_replays": 0,
+      "receipt_lookups_after_resume": 0,
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "CUT",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 4,
+          "kind": "ACK",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 5,
+          "kind": "CUT",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 6,
+          "kind": "ACK",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 7,
+          "kind": "CUT",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 8,
+          "kind": "ACK",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 9,
+          "kind": "CUT",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 10,
+          "kind": "ACK",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 11,
+          "kind": "CUT",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 13,
+          "kind": "CUT",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 14,
+          "kind": "ACK",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 15,
+          "kind": "CUT",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 16,
+          "kind": "ACK",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 17,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        },
+        {
+          "seq": 18,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          }
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 18
+        }
+      ],
+      "upstream_bundle_checks_at_approval": 2,
+      "upstream_finality_checks": [
+        {
+          "candidate": "old-a",
+          "reason": "E_REVOKED_AT_FINALITY"
+        },
+        {
+          "candidate": "old-b",
+          "reason": "EXECUTED"
+        }
+      ]
+    }
+  ]
+}

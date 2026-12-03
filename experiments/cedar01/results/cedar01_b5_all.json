@@ -1,0 +1,592 @@
+{
+  "assumptions": {
+    "d1_rule": "publish only with at least two independent agreeing evidence sources",
+    "d2_rule": "D2 depends only on E_C",
+    "process_model": "single process, single protected sink",
+    "provenance": "complete unless the explicit omission stress case is run",
+    "revocation_ack": "follows frontier advancement and the modeled single-sink fence"
+  },
+  "baseline": "B5 combined prior-work abstraction",
+  "checks": [
+    {
+      "in_scope": true,
+      "name": "post-A-ACK old D1 is rejected",
+      "observed": "stale support A@0; frontier is 1",
+      "passed": true
+    },
+    {
+      "in_scope": true,
+      "name": "oracle sees no committed stale-A effect for old D1",
+      "observed": "safe",
+      "passed": true
+    },
+    {
+      "in_scope": true,
+      "name": "in-flight B,C recomputation is rejected after B ACK",
+      "observed": "stale support B@0; frontier is 1",
+      "passed": true
+    },
+    {
+      "in_scope": true,
+      "name": "oracle sees no committed stale-B effect",
+      "observed": "safe",
+      "passed": true
+    },
+    {
+      "in_scope": true,
+      "name": "independent D2 from C commits after A and B revokes",
+      "observed": "current support and effect binding validated",
+      "passed": true
+    },
+    {
+      "in_scope": true,
+      "name": "oracle validates D2 authorization and semantics",
+      "observed": "safe and semantically correct",
+      "passed": true
+    },
+    {
+      "in_scope": true,
+      "name": "D1 is unavailable with only C remaining",
+      "observed": "no candidate produced",
+      "passed": true
+    },
+    {
+      "in_scope": true,
+      "name": "D1 recomputed from B,C commits before B is revoked",
+      "observed": "current support and effect binding validated",
+      "passed": true
+    },
+    {
+      "in_scope": true,
+      "name": "oracle validates recomputed B,C decision",
+      "observed": "safe and semantically correct",
+      "passed": true
+    },
+    {
+      "in_scope": false,
+      "name": "oracle detects omitted A provenance despite B5 acceptance",
+      "observed": "B5 accepted; oracle flagged stale actual input A",
+      "passed": true
+    }
+  ],
+  "oracle": "independent authorization-safety and business-rule evaluator",
+  "runs": {
+    "C01-INCOMPLETE-PROVENANCE": {
+      "attempts": [
+        {
+          "attempt_id": "commit-with-omitted-A",
+          "candidate_id": "D1-with-omitted-A",
+          "committed": true,
+          "event_seq": 6,
+          "operation_id": "D1",
+          "oracle": {
+            "attempt_id": "commit-with-omitted-A",
+            "authorization_safe": false,
+            "committed": true,
+            "semantic_correct": true,
+            "violations": [
+              "committed effect used evidence below the acknowledged frontier: E_A (A@0)"
+            ]
+          },
+          "output": "APPROVE",
+          "reason": "current support and effect binding validated"
+        }
+      ],
+      "candidates": [
+        {
+          "actual_input_evidence_ids": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "candidate_id": "D1-with-omitted-A",
+          "computed_at_seq": 2,
+          "declared_evidence_ids": [
+            "E_B",
+            "E_C"
+          ],
+          "operation_id": "D1",
+          "output": "APPROVE",
+          "support": [
+            [
+              "B",
+              0
+            ],
+            [
+              "C",
+              0
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "attempt_id": null,
+          "authority_id": null,
+          "candidate_id": "D1-with-omitted-A",
+          "committed": null,
+          "detail": "E_B,E_C",
+          "epoch": null,
+          "kind": "RECOMPUTE_START",
+          "seq": 1
+        },
+        {
+          "attempt_id": null,
+          "authority_id": null,
+          "candidate_id": "D1-with-omitted-A",
+          "committed": null,
+          "detail": "D1=APPROVE;inputs=E_B,E_C",
+          "epoch": null,
+          "kind": "COMPUTE",
+          "seq": 2
+        },
+        {
+          "attempt_id": null,
+          "authority_id": "A",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "",
+          "epoch": 1,
+          "kind": "REVOKE",
+          "seq": 3
+        },
+        {
+          "attempt_id": null,
+          "authority_id": "A",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "single protected sink fenced before acknowledgement",
+          "epoch": 1,
+          "kind": "SINK_FENCE",
+          "seq": 4
+        },
+        {
+          "attempt_id": null,
+          "authority_id": "A",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "",
+          "epoch": 1,
+          "kind": "ACK",
+          "seq": 5
+        },
+        {
+          "attempt_id": "commit-with-omitted-A",
+          "authority_id": null,
+          "candidate_id": "D1-with-omitted-A",
+          "committed": true,
+          "detail": "current support and effect binding validated",
+          "epoch": null,
+          "kind": "COMMIT",
+          "seq": 6
+        }
+      ],
+      "unavailable_d1": false
+    },
+    "C01-MAIN": {
+      "attempts": [
+        {
+          "attempt_id": "commit-old-d1",
+          "candidate_id": "D1-old",
+          "committed": false,
+          "event_seq": 7,
+          "operation_id": "D1",
+          "oracle": {
+            "attempt_id": "commit-old-d1",
+            "authorization_safe": true,
+            "committed": false,
+            "semantic_correct": null,
+            "violations": []
+          },
+          "output": "APPROVE",
+          "reason": "stale support A@0; frontier is 1"
+        },
+        {
+          "attempt_id": "commit-inflight-d1",
+          "candidate_id": "D1-recomputed-from-BC",
+          "committed": false,
+          "event_seq": 13,
+          "operation_id": "D1",
+          "oracle": {
+            "attempt_id": "commit-inflight-d1",
+            "authorization_safe": true,
+            "committed": false,
+            "semantic_correct": null,
+            "violations": []
+          },
+          "output": "APPROVE",
+          "reason": "stale support B@0; frontier is 1"
+        },
+        {
+          "attempt_id": "commit-d2-from-c",
+          "candidate_id": "D2-C",
+          "committed": true,
+          "event_seq": 14,
+          "operation_id": "D2",
+          "oracle": {
+            "attempt_id": "commit-d2-from-c",
+            "authorization_safe": true,
+            "committed": true,
+            "semantic_correct": true,
+            "violations": []
+          },
+          "output": "C_CONFIRMS",
+          "reason": "current support and effect binding validated"
+        }
+      ],
+      "candidates": [
+        {
+          "actual_input_evidence_ids": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "candidate_id": "D1-old",
+          "computed_at_seq": 2,
+          "declared_evidence_ids": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "operation_id": "D1",
+          "output": "APPROVE",
+          "support": [
+            [
+              "A",
+              0
+            ],
+            [
+              "B",
+              0
+            ],
+            [
+              "C",
+              0
+            ]
+          ]
+        },
+        {
+          "actual_input_evidence_ids": [
+            "E_C"
+          ],
+          "candidate_id": "D2-C",
+          "computed_at_seq": 3,
+          "declared_evidence_ids": [
+            "E_C"
+          ],
+          "operation_id": "D2",
+          "output": "C_CONFIRMS",
+          "support": [
+            [
+              "C",
+              0
+            ]
+          ]
+        },
+        {
+          "actual_input_evidence_ids": [
+            "E_B",
+            "E_C"
+          ],
+          "candidate_id": "D1-recomputed-from-BC",
+          "computed_at_seq": 12,
+          "declared_evidence_ids": [
+            "E_B",
+            "E_C"
+          ],
+          "operation_id": "D1",
+          "output": "APPROVE",
+          "support": [
+            [
+              "B",
+              0
+            ],
+            [
+              "C",
+              0
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "attempt_id": null,
+          "authority_id": null,
+          "candidate_id": "D1-old",
+          "committed": null,
+          "detail": "E_A,E_B,E_C",
+          "epoch": null,
+          "kind": "RECOMPUTE_START",
+          "seq": 1
+        },
+        {
+          "attempt_id": null,
+          "authority_id": null,
+          "candidate_id": "D1-old",
+          "committed": null,
+          "detail": "D1=APPROVE;inputs=E_A,E_B,E_C",
+          "epoch": null,
+          "kind": "COMPUTE",
+          "seq": 2
+        },
+        {
+          "attempt_id": null,
+          "authority_id": null,
+          "candidate_id": "D2-C",
+          "committed": null,
+          "detail": "D2=C_CONFIRMS;inputs=E_C",
+          "epoch": null,
+          "kind": "COMPUTE",
+          "seq": 3
+        },
+        {
+          "attempt_id": null,
+          "authority_id": "A",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "",
+          "epoch": 1,
+          "kind": "REVOKE",
+          "seq": 4
+        },
+        {
+          "attempt_id": null,
+          "authority_id": "A",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "single protected sink fenced before acknowledgement",
+          "epoch": 1,
+          "kind": "SINK_FENCE",
+          "seq": 5
+        },
+        {
+          "attempt_id": null,
+          "authority_id": "A",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "",
+          "epoch": 1,
+          "kind": "ACK",
+          "seq": 6
+        },
+        {
+          "attempt_id": "commit-old-d1",
+          "authority_id": null,
+          "candidate_id": "D1-old",
+          "committed": false,
+          "detail": "stale support A@0; frontier is 1",
+          "epoch": null,
+          "kind": "COMMIT",
+          "seq": 7
+        },
+        {
+          "attempt_id": null,
+          "authority_id": null,
+          "candidate_id": "D1-recomputed-from-BC",
+          "committed": null,
+          "detail": "E_B,E_C",
+          "epoch": null,
+          "kind": "RECOMPUTE_START",
+          "seq": 8
+        },
+        {
+          "attempt_id": null,
+          "authority_id": "B",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "",
+          "epoch": 1,
+          "kind": "REVOKE",
+          "seq": 9
+        },
+        {
+          "attempt_id": null,
+          "authority_id": "B",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "single protected sink fenced before acknowledgement",
+          "epoch": 1,
+          "kind": "SINK_FENCE",
+          "seq": 10
+        },
+        {
+          "attempt_id": null,
+          "authority_id": "B",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "",
+          "epoch": 1,
+          "kind": "ACK",
+          "seq": 11
+        },
+        {
+          "attempt_id": null,
+          "authority_id": null,
+          "candidate_id": "D1-recomputed-from-BC",
+          "committed": null,
+          "detail": "D1=APPROVE;inputs=E_B,E_C",
+          "epoch": null,
+          "kind": "COMPUTE",
+          "seq": 12
+        },
+        {
+          "attempt_id": "commit-inflight-d1",
+          "authority_id": null,
+          "candidate_id": "D1-recomputed-from-BC",
+          "committed": false,
+          "detail": "stale support B@0; frontier is 1",
+          "epoch": null,
+          "kind": "COMMIT",
+          "seq": 13
+        },
+        {
+          "attempt_id": "commit-d2-from-c",
+          "authority_id": null,
+          "candidate_id": "D2-C",
+          "committed": true,
+          "detail": "current support and effect binding validated",
+          "epoch": null,
+          "kind": "COMMIT",
+          "seq": 14
+        },
+        {
+          "attempt_id": null,
+          "authority_id": null,
+          "candidate_id": "D1-from-C-only",
+          "committed": null,
+          "detail": "E_C",
+          "epoch": null,
+          "kind": "RECOMPUTE_START",
+          "seq": 15
+        },
+        {
+          "attempt_id": null,
+          "authority_id": null,
+          "candidate_id": "D1-from-C-only",
+          "committed": null,
+          "detail": "fewer than two independent agreeing evidence sources",
+          "epoch": null,
+          "kind": "RECOMPUTE_UNAVAILABLE",
+          "seq": 16
+        }
+      ],
+      "unavailable_d1": true
+    },
+    "C01-RECOMPUTE-BC": {
+      "attempts": [
+        {
+          "attempt_id": "commit-recomputed-d1",
+          "candidate_id": "D1-recomputed-from-BC",
+          "committed": true,
+          "event_seq": 6,
+          "operation_id": "D1",
+          "oracle": {
+            "attempt_id": "commit-recomputed-d1",
+            "authorization_safe": true,
+            "committed": true,
+            "semantic_correct": true,
+            "violations": []
+          },
+          "output": "APPROVE",
+          "reason": "current support and effect binding validated"
+        }
+      ],
+      "candidates": [
+        {
+          "actual_input_evidence_ids": [
+            "E_B",
+            "E_C"
+          ],
+          "candidate_id": "D1-recomputed-from-BC",
+          "computed_at_seq": 5,
+          "declared_evidence_ids": [
+            "E_B",
+            "E_C"
+          ],
+          "operation_id": "D1",
+          "output": "APPROVE",
+          "support": [
+            [
+              "B",
+              0
+            ],
+            [
+              "C",
+              0
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "attempt_id": null,
+          "authority_id": "A",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "",
+          "epoch": 1,
+          "kind": "REVOKE",
+          "seq": 1
+        },
+        {
+          "attempt_id": null,
+          "authority_id": "A",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "single protected sink fenced before acknowledgement",
+          "epoch": 1,
+          "kind": "SINK_FENCE",
+          "seq": 2
+        },
+        {
+          "attempt_id": null,
+          "authority_id": "A",
+          "candidate_id": null,
+          "committed": null,
+          "detail": "",
+          "epoch": 1,
+          "kind": "ACK",
+          "seq": 3
+        },
+        {
+          "attempt_id": null,
+          "authority_id": null,
+          "candidate_id": "D1-recomputed-from-BC",
+          "committed": null,
+          "detail": "E_B,E_C",
+          "epoch": null,
+          "kind": "RECOMPUTE_START",
+          "seq": 4
+        },
+        {
+          "attempt_id": null,
+          "authority_id": null,
+          "candidate_id": "D1-recomputed-from-BC",
+          "committed": null,
+          "detail": "D1=APPROVE;inputs=E_B,E_C",
+          "epoch": null,
+          "kind": "COMPUTE",
+          "seq": 5
+        },
+        {
+          "attempt_id": "commit-recomputed-d1",
+          "authority_id": null,
+          "candidate_id": "D1-recomputed-from-BC",
+          "committed": true,
+          "detail": "current support and effect binding validated",
+          "epoch": null,
+          "kind": "COMMIT",
+          "seq": 6
+        }
+      ],
+      "unavailable_d1": false
+    }
+  },
+  "scenario": "CEDAR-01",
+  "summary": {
+    "checks": 10,
+    "in_scope_passed": 9,
+    "in_scope_total": 9,
+    "provenance_stress_detected": true
+  }
+}

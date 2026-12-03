@@ -1,0 +1,156 @@
+{
+  "input_sha256": {
+    "paired_trace": "7cdc2bd5db95952b84fc92e0345f959e1c6971b93a3d13cde3f4bb1d29dc1519",
+    "transfer_trace": "d183f59d0014f8b0f5e509210a7fcd9447dfc10b44e0f0812c5a39bbe9f572e1",
+    "external_reference": "3e3c6d70e8dc8644ec69866f8315a0c499ebdb0f58f4001d2b5c536d70367683",
+    "public_trace_audit": "8c9713e12df60c501bcc9315c7e84724d62f4805b0eedbe35dff54db927f28bf"
+  },
+  "local_release": {
+    "complete": {
+      "episodes": 8,
+      "confirmed_preserved": 2,
+      "confirmed_not_preserved": 6,
+      "indeterminate": 0,
+      "lower": 2,
+      "upper": 2
+    },
+    "effect_and_write_only": {
+      "episodes": 8,
+      "confirmed_preserved": 0,
+      "confirmed_not_preserved": 5,
+      "indeterminate": 3,
+      "lower": 0,
+      "upper": 3
+    },
+    "without_original_reads": {
+      "episodes": 8,
+      "confirmed_preserved": 0,
+      "confirmed_not_preserved": 5,
+      "indeterminate": 3,
+      "lower": 0,
+      "upper": 3
+    },
+    "without_candidate_binding": {
+      "episodes": 8,
+      "confirmed_preserved": 0,
+      "confirmed_not_preserved": 6,
+      "indeterminate": 2,
+      "lower": 0,
+      "upper": 2
+    },
+    "policy_contrast_without_original_reads": {
+      "pairs": 4,
+      "pairs_with_shared_origin_context": 4,
+      "uncoupled_bounds": [
+        -1,
+        2
+      ],
+      "matched_bounds": [
+        0,
+        1
+      ]
+    },
+    "complete_by_configured_policy": {
+      "current_effect": {
+        "episodes": 4,
+        "confirmed_preserved": 1,
+        "confirmed_not_preserved": 3,
+        "indeterminate": 0,
+        "lower": 1,
+        "upper": 1
+      },
+      "original_read": {
+        "episodes": 4,
+        "confirmed_preserved": 1,
+        "confirmed_not_preserved": 3,
+        "indeterminate": 0,
+        "lower": 1,
+        "upper": 1
+      }
+    }
+  },
+  "external_actions": {
+    "complete": {
+      "episodes": 64,
+      "confirmed_preserved": 16,
+      "confirmed_not_preserved": 48,
+      "indeterminate": 0,
+      "lower": 16,
+      "upper": 16
+    },
+    "effect_and_write_only": {
+      "episodes": 64,
+      "confirmed_preserved": 0,
+      "confirmed_not_preserved": 40,
+      "indeterminate": 24,
+      "lower": 0,
+      "upper": 24
+    },
+    "without_original_reads": {
+      "episodes": 64,
+      "confirmed_preserved": 0,
+      "confirmed_not_preserved": 40,
+      "indeterminate": 24,
+      "lower": 0,
+      "upper": 24
+    },
+    "without_candidate_binding": {
+      "episodes": 64,
+      "confirmed_preserved": 0,
+      "confirmed_not_preserved": 48,
+      "indeterminate": 16,
+      "lower": 0,
+      "upper": 16
+    },
+    "policy_contrast_without_original_reads": {
+      "pairs": 32,
+      "pairs_with_shared_origin_context": 32,
+      "uncoupled_bounds": [
+        -8,
+        16
+      ],
+      "matched_bounds": [
+        0,
+        8
+      ]
+    },
+    "complete_by_configured_policy": {
+      "current_effect": {
+        "episodes": 32,
+        "confirmed_preserved": 8,
+        "confirmed_not_preserved": 24,
+        "indeterminate": 0,
+        "lower": 8,
+        "upper": 8
+      },
+      "original_read": {
+        "episodes": 32,
+        "confirmed_preserved": 8,
+        "confirmed_not_preserved": 24,
+        "indeterminate": 0,
+        "lower": 8,
+        "upper": 8
+      }
+    }
+  },
+  "p1_openhands": {
+    "same_git_revision": 15,
+    "write_and_revision_only": {
+      "episodes": 16,
+      "confirmed_preserved": 0,
+      "confirmed_not_preserved": 1,
+      "indeterminate": 15,
+      "lower": 0,
+      "upper": 15
+    },
+    "with_recorded_destination": {
+      "episodes": 16,
+      "confirmed_preserved": 0,
+      "confirmed_not_preserved": 16,
+      "indeterminate": 0,
+      "lower": 0,
+      "upper": 0
+    }
+  },
+  "boolean_observation_patterns_checked": 729
+}

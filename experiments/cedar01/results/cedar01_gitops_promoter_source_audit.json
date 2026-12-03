@@ -1,0 +1,288 @@
+{
+  "repository": "https://github.com/argoproj-labs/gitops-promoter-demo",
+  "observed_on": "2026-11-27",
+  "merge_sample": {
+    "selection": "Take the first API page (30 rows) of closed pull requests sorted by updated time, with base env/prd. Keep merged PRs from env/prd-next, sort by merge time descending and take 12.",
+    "metadata_path": "hydrated/guestbook-prd/hydrator.metadata",
+    "metadata_resolved": 12,
+    "distinct_source_commits": 1,
+    "records": [
+      {
+        "pr": 13259,
+        "merged_at": "2026-05-25T01:30:20Z",
+        "merge": "ed8f24f90f276a3de01620a443d46c5c98ee95b2",
+        "head": "9b9146b43c4546f3aa51a9e417d7e97b1535f7ce",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      },
+      {
+        "pr": 13256,
+        "merged_at": "2026-05-25T01:14:22Z",
+        "merge": "6e7c2952628ab0aeccf06deef42ea80b13c40610",
+        "head": "f7b76a9bf3003bd24138283ba3c777bf11f606dd",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      },
+      {
+        "pr": 13252,
+        "merged_at": "2026-05-25T00:58:33Z",
+        "merge": "2e7b6a3f8c2e6dde6f9905df266f73ea7a1970af",
+        "head": "7575e6837b48f71a9dd2bf066aa65854b7575b5c",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      },
+      {
+        "pr": 13248,
+        "merged_at": "2026-05-25T00:30:05Z",
+        "merge": "9f131aa3e72330d80bc33e62ec8366cac515f834",
+        "head": "028a487f10d14a5bfdd34ddf4b368b620c53aa1b",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      },
+      {
+        "pr": 13244,
+        "merged_at": "2026-05-25T00:14:25Z",
+        "merge": "dbc955eaad595d953e5dafb2158d09b413b70833",
+        "head": "2e32cf7a0c0f0b0d9f10ff51eefa87a65175f168",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      },
+      {
+        "pr": 13243,
+        "merged_at": "2026-05-25T00:01:30Z",
+        "merge": "e5333baec2cbfb1c9e8e82e83f08ae52acdffa64",
+        "head": "5e205bc6ccb7387d74f7ff185484ed5431fc1b6d",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      },
+      {
+        "pr": 13238,
+        "merged_at": "2026-05-24T23:43:54Z",
+        "merge": "7f2ddeb140499e92141204e5ac7bf2531b521015",
+        "head": "7016ecc7b10fca61cc44aaae0481708aefc19a3e",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      },
+      {
+        "pr": 13236,
+        "merged_at": "2026-05-24T23:31:11Z",
+        "merge": "1f1a48131ce71a23014f543dda6742e4fde77fc8",
+        "head": "05e5d5b40fe91469f7cb2037e20a4a2122d9791e",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      },
+      {
+        "pr": 13234,
+        "merged_at": "2026-05-24T23:14:49Z",
+        "merge": "307f120ba66e8416fe75442814295d1c36f88c4f",
+        "head": "c382833aa3045fd746482b034ff7853222195f8d",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      },
+      {
+        "pr": 13231,
+        "merged_at": "2026-05-24T22:58:50Z",
+        "merge": "54e10c260fe645213aaf166603fbd664849b60a5",
+        "head": "6b38cdb407149f7f509a414388a5001ab278a12c",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      },
+      {
+        "pr": 13226,
+        "merged_at": "2026-05-24T22:42:51Z",
+        "merge": "2f2bf3d3919f0b16b96f87fa7233e26844e215fd",
+        "head": "2e5a9044a71b932b2bfdade458f5f67c3449f942",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      },
+      {
+        "pr": 13223,
+        "merged_at": "2026-05-24T22:15:36Z",
+        "merge": "e7ace332e7a7d893ddf25bee6e8471076e840b43",
+        "head": "9a9e4a2addb0729b6add9fbcdb9910b7e09a290c",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "metadata_keys": [
+          "commands",
+          "drySha",
+          "repoURL"
+        ],
+        "dry_sha": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "source_repo": "https://github.com/argoproj-labs/gitops-promoter-demo",
+        "dry_commit_resolved_in_demo_repository": true
+      }
+    ]
+  },
+  "metadata_change_sample": {
+    "selection": "Take up to eight commits returned by the GitHub commits API for the metadata path at the latest sampled merge. Each origin was verified to resolve in the public Git repository.",
+    "anchor": "ed8f24f90f276a3de01620a443d46c5c98ee95b2",
+    "rendered_yaml_digest": "SHA-256 of compact JSON of sorted [relative path, Git blob ID] pairs for YAML files under hydrated/guestbook-prd.",
+    "distinct_source_commits": 8,
+    "distinct_rendered_yaml_file_sets": 8,
+    "records": [
+      {
+        "hydrate_commit": "34c87760d0a23ab6a75f86f9024e8d599b67367c",
+        "dry_commit": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "82ed466ef29ffd9dd1e05f2c5d62f1773df41a49a6e9965b5b23554faf96deea",
+        "rendered_yaml_files": 1,
+        "rendered_yaml_sha256": "0126109f3c2b37604bc306d3acf2273f033571e823a9e6dae4dfabc6d8158cc9"
+      },
+      {
+        "hydrate_commit": "54a6824b4dea14748609551858dbdf874bfa6d5d",
+        "dry_commit": "93fe9b147f2d7b1fe9ba52c482d3dec86de5a0c1",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "e904f7ac572defc1a5060962926ffba47d71f0d5a1c50513d76ef3844c3899aa",
+        "rendered_yaml_files": 1,
+        "rendered_yaml_sha256": "db4941f977961485807535288ca3dd3d62588bae4b28e54b420bca9d3123100c"
+      },
+      {
+        "hydrate_commit": "297d8ffeaf4619a305a48f0fadc9389317cc703c",
+        "dry_commit": "b55ef59f9cdd900892e0ba8af39d9a4c9e026cfb",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "408c7396776b7b5f1c3e4ac7e631687afea260b4c3b8251bc0c43e5aa48b6683",
+        "rendered_yaml_files": 1,
+        "rendered_yaml_sha256": "6d202d85c2b2301dc23f6c7c83b6ebacf6e2d5c09fa4ec746491cf647a55d5a3"
+      },
+      {
+        "hydrate_commit": "b4f6936c7573e6b6d9f824c53fe36c0d51e5ac2d",
+        "dry_commit": "0df5eb8e5684b8d80c07390ff31c445cbdb2b4c8",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "f106060f298eddbfcf2ef36aebe5985234a5f0507961fd2d34d7740a31a0fac1",
+        "rendered_yaml_files": 1,
+        "rendered_yaml_sha256": "bf6c75b26dcfc38468fb89bb603ad6a01cdab49b6db70d425bdd1a1c73ad0ac5"
+      },
+      {
+        "hydrate_commit": "7210cfa5a6c15d5587300e38884d51f95d218370",
+        "dry_commit": "43d3724f5196a83b774de9d9542434a68948373c",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "7b7c947602592f3f8801843b57c3454f1943b6e2f4f44c687d41b4f09088f2ab",
+        "rendered_yaml_files": 1,
+        "rendered_yaml_sha256": "2911efe017721ef03f0ccfca751fd4fd7616d7fd6bc0622a7f4e6f9d37e256f8"
+      },
+      {
+        "hydrate_commit": "d256630c183b6d4717ad3cdca28edeeb9376cbdb",
+        "dry_commit": "6f2600716032470ff3a1e70de238fb05eccf290e",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "474b19df4ae098e6e9efdb5a051d6c5a1067e15f288d58c642d49d1163cb13bc",
+        "rendered_yaml_files": 1,
+        "rendered_yaml_sha256": "d3c0fa70cc8d2070fbdd6d16d0af6ed0fcbdd264e5cc13eff7fb740e1cc75163"
+      },
+      {
+        "hydrate_commit": "184cf2defee3495bb49498653880fc731bdb8690",
+        "dry_commit": "3748a1d64de105a8d50d295e5abea7db48f27639",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "05e92117eac7a564e84d3355565d5f64aff57b7976f7d67f8bc23593280f284b",
+        "rendered_yaml_files": 1,
+        "rendered_yaml_sha256": "a4605ab75703154341041d59d7fdb205e3fff166b8917e7f044d156f31081405"
+      },
+      {
+        "hydrate_commit": "2f43919bb3ef4747078fac855f1b21dbd43619a2",
+        "dry_commit": "1aa7166f5f6e6f32beeaf88ae5ca106629beaf43",
+        "path": "hydrated/guestbook-prd/hydrator.metadata",
+        "metadata_sha256": "493a10a74c5e79d5e330436a66776d7080a4d44ce49fe71c5e0ea7d01c34f21b",
+        "rendered_yaml_files": 1,
+        "rendered_yaml_sha256": "c87bb19a29cb370e56d391cf7e930f2766022c1cb66031c0f4169924d1bcc7cd"
+      }
+    ]
+  },
+  "checked_promotion_config": {
+    "revision": "78f7202fb16e29a2e9c267967a772e1ae5b9c5b8",
+    "path": "promoter-config/promotion-strategy.yaml",
+    "git_blob": "5c69d894ae039b27dac6de0032038449fd9776d1",
+    "active_commit_statuses": [
+      "argocd-health",
+      "timer"
+    ],
+    "production_demo_branch": "env/prd",
+    "auto_merge": true
+  }
+}

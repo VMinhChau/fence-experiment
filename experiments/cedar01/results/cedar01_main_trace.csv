@@ -1,0 +1,17 @@
+seq,kind,authority_id,epoch,candidate_id,attempt_id,committed,detail
+1,RECOMPUTE_START,,,D1-old,,,"E_A,E_B,E_C"
+2,COMPUTE,,,D1-old,,,"D1=APPROVE;inputs=E_A,E_B,E_C"
+3,COMPUTE,,,D2-C,,,D2=C_CONFIRMS;inputs=E_C
+4,REVOKE,A,1,,,,
+5,SINK_FENCE,A,1,,,,single protected sink fenced before acknowledgement
+6,ACK,A,1,,,,
+7,COMMIT,,,D1-old,commit-old-d1,False,stale support A@0; frontier is 1
+8,RECOMPUTE_START,,,D1-recomputed-from-BC,,,"E_B,E_C"
+9,REVOKE,B,1,,,,
+10,SINK_FENCE,B,1,,,,single protected sink fenced before acknowledgement
+11,ACK,B,1,,,,
+12,COMPUTE,,,D1-recomputed-from-BC,,,"D1=APPROVE;inputs=E_B,E_C"
+13,COMMIT,,,D1-recomputed-from-BC,commit-inflight-d1,False,stale support B@0; frontier is 1
+14,COMMIT,,,D2-C,commit-d2-from-c,True,current support and effect binding validated
+15,RECOMPUTE_START,,,D1-from-C-only,,,E_C
+16,RECOMPUTE_UNAVAILABLE,,,D1-from-C-only,,,fewer than two independent agreeing evidence sources

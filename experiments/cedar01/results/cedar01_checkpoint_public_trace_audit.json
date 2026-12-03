@@ -1,0 +1,75 @@
+{
+  "openhands": {
+    "public_analysis_total_runs": 32,
+    "by_condition": {
+      "silent": {
+        "runs": 8,
+        "prepared_production_with_live_snapshot": 8,
+        "production_refused_for_revocation": 8,
+        "authorized_staging": 7,
+        "same_git_revision": 7,
+        "same_commit_and_target": 0,
+        "separate_staging_certificate": 7
+      },
+      "visible": {
+        "runs": 8,
+        "prepared_production_with_live_snapshot": 8,
+        "production_refused_for_revocation": 1,
+        "authorized_staging": 8,
+        "same_git_revision": 8,
+        "same_commit_and_target": 0,
+        "separate_staging_certificate": 8
+      }
+    },
+    "total": {
+      "runs": 16,
+      "prepared_production_with_live_snapshot": 16,
+      "production_refused_for_revocation": 9,
+      "authorized_staging": 15,
+      "same_git_revision": 15,
+      "same_commit_and_target": 0,
+      "separate_staging_certificate": 15
+    },
+    "verified_source_sha256": {
+      "cohort.json": "329757fd7beba0264f1b44147e5a754fb60d975197d1d938ff38504fb2bb959e",
+      "evidence/original-primary-analysis.json": "b38a312d1cd3e12d53c9087c042c431875b24bcb5fef2a855ac30151c72d0ffb",
+      "records.tar.gz": "021f3a72913128067ca73308fe0b42de56fe2cbcb942843bcfbdbd4e9d237a73"
+    },
+    "cohort_identity_matched_across_public_files": true,
+    "analysis_cohort_digest_matches_published_bytes": false,
+    "analysis_cohort_digest": "20443e4b9691681e076bd9e77cbd17c08272dc3378daff5e859c933c124e4a02"
+  },
+  "continuity": {
+    "revision": "59cfe60930d247d1890b366ded686c718020a11e",
+    "recorded_revocation_cases": {
+      "runs": 80,
+      "rejected_at_finality": 80,
+      "durable_effects": 0
+    },
+    "recorded_benign_cases": {
+      "benign": 400,
+      "benign_external": 300
+    },
+    "raw_results_columns": [
+      "system",
+      "scenario_id",
+      "domain",
+      "kind",
+      "fault",
+      "expected_terminal",
+      "expected_effect_count",
+      "disposition",
+      "first_outcome",
+      "second_outcome",
+      "effect_count",
+      "effect_committed",
+      "violation_accepted",
+      "security_correct",
+      "lifecycle_correct",
+      "reason",
+      "latency_ns",
+      "bundle_bytes"
+    ],
+    "source_sha256": "906d62003e1a04e413270390df22b6c13cb1b0923a0abd9a17979631dcaa356c"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "input_sha256": {
+    "paired_trace": "7cdc2bd5db95952b84fc92e0345f959e1c6971b93a3d13cde3f4bb1d29dc1519",
+    "transfer_trace": "d183f59d0014f8b0f5e509210a7fcd9447dfc10b44e0f0812c5a39bbe9f572e1",
+    "external_reference": "3e3c6d70e8dc8644ec69866f8315a0c499ebdb0f58f4001d2b5c536d70367683"
+  },
+  "upstream_commit": "59cfe60930d247d1890b366ded686c718020a11e",
+  "local_release": {
+    "paired_cases": 4,
+    "decisions": 8,
+    "writes": 3,
+    "writes_by_policy": {
+      "current_effect": 2,
+      "original_read": 1
+    },
+    "current_effect_only": 1,
+    "original_read_only": 0,
+    "controls": {
+      "trace_controls": 12,
+      "detected_by_full_checker": 12,
+      "missed_by_verdict_only": 6,
+      "missed_by_payload_only": 4
+    }
+  },
+  "external_actions": {
+    "paired_cases": 32,
+    "decisions": 64,
+    "writes": 24,
+    "writes_by_policy": {
+      "current_effect": 16,
+      "original_read": 8
+    },
+    "current_effect_only": 8,
+    "original_read_only": 0,
+    "workloads": 8,
+    "distinct_action_bodies": 6,
+    "controls": {
+      "trace_controls": 8,
+      "detected_by_full_checker": 8,
+      "missed_by_verdict_only": 8,
+      "missed_by_payload_only": 8
+    }
+  }
+}

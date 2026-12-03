@@ -1,0 +1,1857 @@
+{
+  "sqlite_version": "3.54.0",
+  "oracle_matched_all": true,
+  "runs": [
+    {
+      "case": "split_group",
+      "method": "exact_inline",
+      "cut": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 2,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 5,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 5
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 0,
+      "receipt_lookups_for_reapproval_after_ack": 0
+    },
+    {
+      "case": "split_group",
+      "method": "scoped",
+      "cut": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 2,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 5,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 5
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 2,
+      "receipt_lookups_for_reapproval_after_ack": 0
+    },
+    {
+      "case": "split_group",
+      "method": "receipt_lookup",
+      "cut": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 0,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 5,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 5
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 2,
+      "receipt_lookups_for_reapproval_after_ack": 0
+    },
+    {
+      "case": "separate_group",
+      "method": "exact_inline",
+      "cut": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 8,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 2,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 5,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 5
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 0,
+      "receipt_lookups_for_reapproval_after_ack": 0
+    },
+    {
+      "case": "separate_group",
+      "method": "scoped",
+      "cut": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 8,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 2,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 5,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 5
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 1,
+      "receipt_lookups_for_reapproval_after_ack": 0
+    },
+    {
+      "case": "separate_group",
+      "method": "receipt_lookup",
+      "cut": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 8,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 0,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 5,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 5
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 2,
+      "receipt_lookups_for_reapproval_after_ack": 0
+    },
+    {
+      "case": "whole_group",
+      "method": "exact_inline",
+      "cut": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "last_ack_seq": 16,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 8,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 2,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "CUT",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 4,
+          "kind": "ACK",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 5,
+          "kind": "CUT",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 6,
+          "kind": "ACK",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 7,
+          "kind": "CUT",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 8,
+          "kind": "ACK",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 9,
+          "kind": "CUT",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 10,
+          "kind": "ACK",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 11,
+          "kind": "CUT",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 13,
+          "kind": "CUT",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 14,
+          "kind": "ACK",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 15,
+          "kind": "CUT",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 16,
+          "kind": "ACK",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 17,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 18,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 19,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 19
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 0,
+      "receipt_lookups_for_reapproval_after_ack": 0
+    },
+    {
+      "case": "whole_group",
+      "method": "scoped",
+      "cut": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "last_ack_seq": 16,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 8,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 2,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "CUT",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 4,
+          "kind": "ACK",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 5,
+          "kind": "CUT",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 6,
+          "kind": "ACK",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 7,
+          "kind": "CUT",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 8,
+          "kind": "ACK",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 9,
+          "kind": "CUT",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 10,
+          "kind": "ACK",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 11,
+          "kind": "CUT",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 13,
+          "kind": "CUT",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 14,
+          "kind": "ACK",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 15,
+          "kind": "CUT",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 16,
+          "kind": "ACK",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 17,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 18,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 19,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 19
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 0,
+      "receipt_lookups_for_reapproval_after_ack": 0
+    },
+    {
+      "case": "whole_group",
+      "method": "receipt_lookup",
+      "cut": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "last_ack_seq": 16,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 8,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 0,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "CUT",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 4,
+          "kind": "ACK",
+          "subject": "1",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 5,
+          "kind": "CUT",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 6,
+          "kind": "ACK",
+          "subject": "2",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 7,
+          "kind": "CUT",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 8,
+          "kind": "ACK",
+          "subject": "3",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 9,
+          "kind": "CUT",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 10,
+          "kind": "ACK",
+          "subject": "4",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 11,
+          "kind": "CUT",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "subject": "5",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 13,
+          "kind": "CUT",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 14,
+          "kind": "ACK",
+          "subject": "6",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 15,
+          "kind": "CUT",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 16,
+          "kind": "ACK",
+          "subject": "7",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 17,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        },
+        {
+          "seq": 18,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 19,
+          "kind": "ATTEMPT",
+          "subject": "old-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "old-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "fedca5287753f8c6a8d284f954e481b8bdecb4cb170a579f59b235997f0f24cd"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 19
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 2,
+      "receipt_lookups_for_reapproval_after_ack": 0
+    },
+    {
+      "case": "fresh_approval",
+      "method": "exact_inline",
+      "cut": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        },
+        "fresh-b": {
+          "candidate": "fresh-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0,
+        "fresh-b": 5
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 2,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 5,
+          "kind": "ATTEMPT",
+          "subject": "fresh-b",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 6,
+          "kind": "ATTEMPT",
+          "subject": "fresh-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 7,
+          "kind": "ATTEMPT",
+          "subject": "fresh-b",
+          "result": "duplicate",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "fresh-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 6
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 0,
+      "receipt_lookups_for_reapproval_after_ack": 1
+    },
+    {
+      "case": "fresh_approval",
+      "method": "scoped",
+      "cut": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        },
+        "fresh-b": {
+          "candidate": "fresh-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0,
+        "fresh-b": 5
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 2,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 5,
+          "kind": "ATTEMPT",
+          "subject": "fresh-b",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 6,
+          "kind": "ATTEMPT",
+          "subject": "fresh-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        },
+        {
+          "seq": 7,
+          "kind": "ATTEMPT",
+          "subject": "fresh-b",
+          "result": "duplicate",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "fresh-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 6
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 2,
+      "receipt_lookups_for_reapproval_after_ack": 1
+    },
+    {
+      "case": "fresh_approval",
+      "method": "receipt_lookup",
+      "cut": [
+        0
+      ],
+      "last_ack_seq": 2,
+      "observed_reads": {
+        "old-a": {
+          "candidate": "old-a",
+          "root": 0,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+        },
+        "old-b": {
+          "candidate": "old-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+        },
+        "fresh-b": {
+          "candidate": "fresh-b",
+          "root": 1,
+          "epoch": 0,
+          "content_sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+          "receipt_sha256": "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+        }
+      },
+      "approved_after_seq": {
+        "old-a": 0,
+        "old-b": 0,
+        "fresh-b": 5
+      },
+      "before_ack": {
+        "approval_rows": 2,
+        "receipt_rows": 2,
+        "approval_envelope_bytes": 456,
+        "receipt_bytes_including_key": 376,
+        "inline_lineage_bytes": 0,
+        "receipt_lookups_for_approval": 2
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "kind": "CUT",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 2,
+          "kind": "ACK",
+          "subject": "0",
+          "result": null,
+          "envelope": null
+        },
+        {
+          "seq": 3,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "stale_support",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "b439b9217a4a95cb140519a1c725a07536077b9e304b5cf30d02e89054e423dc"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        },
+        {
+          "seq": 4,
+          "kind": "ATTEMPT",
+          "subject": "old-a",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "120fc7fcc2ed81e39edb805c4586f1bc2544d4414967b69c87d21707755d4436"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 5,
+          "kind": "ATTEMPT",
+          "subject": "fresh-b",
+          "result": "binding_mismatch",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        },
+        {
+          "seq": 6,
+          "kind": "ATTEMPT",
+          "subject": "fresh-b",
+          "result": "accepted",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 1
+        },
+        {
+          "seq": 7,
+          "kind": "ATTEMPT",
+          "subject": "fresh-b",
+          "result": "duplicate",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "receipt_lookups": 0
+        }
+      ],
+      "durable_effects": [
+        {
+          "id": "release-R1",
+          "candidate": "fresh-b",
+          "envelope": {
+            "effect_id": "release-R1",
+            "evidence": [
+              "4f775edfadefa6f3b8bdc86da03ba3c9e22db20a5c93d940c1f9ba1ab7f4a29c"
+            ],
+            "operation": "PUBLISH_ARTIFACT",
+            "outcome": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6",
+            "target": "R1"
+          },
+          "seq": 6
+        }
+      ],
+      "receipt_lookups_for_commit_after_ack": 2,
+      "receipt_lookups_for_reapproval_after_ack": 1
+    }
+  ]
+}
