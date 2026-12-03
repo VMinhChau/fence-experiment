@@ -1,0 +1,3772 @@
+{
+  "temporal_cli": "1.6.0",
+  "temporal_server": "1.30.0",
+  "go_sdk": "1.39.0",
+  "runs": [
+    [
+      {
+        "name": "complete",
+        "caller_status": "Completed",
+        "handler_status": "Completed",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:42.020272Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.020332Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.021268Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.022686Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:42.022707Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:42.024548Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.024559Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.024926Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.02559Z"
+          },
+          {
+            "id": 10,
+            "kind": "NexusOperationCompleted",
+            "at": "2026-11-27T04:18:42.132809Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.132822Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.13396Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.134895Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:42.134908Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:42.023881Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.023901Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.024558Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.025473Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:42.025486Z"
+          },
+          {
+            "id": 6,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:42.025993Z"
+          },
+          {
+            "id": 7,
+            "kind": "ActivityTaskCompleted",
+            "at": "2026-11-27T04:18:42.130317Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.130323Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.130937Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.131991Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:42.132008Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:42.027234Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:42.122988Z",
+            "effect": "complete-1795753122019783000"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:42.137311Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:42.143212Z"
+          }
+        ]
+      },
+      {
+        "name": "cancel_before_write",
+        "caller_status": "Canceled",
+        "handler_status": "Canceled",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:42.147336Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.147359Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.148196Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.149114Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:42.149129Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:42.151037Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.151045Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.1517Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.152443Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:42.254486Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.254489Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.255469Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.258171Z"
+          },
+          {
+            "id": 14,
+            "kind": "NexusOperationCancelRequested",
+            "at": "2026-11-27T04:18:42.258192Z"
+          },
+          {
+            "id": 15,
+            "kind": "NexusOperationCancelRequestCompleted",
+            "at": "2026-11-27T04:18:42.260691Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.260701Z"
+          },
+          {
+            "id": 17,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.261568Z"
+          },
+          {
+            "id": 18,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.262614Z"
+          },
+          {
+            "id": 19,
+            "kind": "NexusOperationCanceled",
+            "at": "2026-11-27T04:18:42.412531Z"
+          },
+          {
+            "id": 20,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.412558Z"
+          },
+          {
+            "id": 21,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.414668Z"
+          },
+          {
+            "id": 22,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.416137Z"
+          },
+          {
+            "id": 23,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:42.416158Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:42.150305Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.150327Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.151004Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.151955Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:42.15197Z"
+          },
+          {
+            "id": 6,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:42.259811Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.259813Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.260529Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.26174Z"
+          },
+          {
+            "id": 10,
+            "kind": "ActivityTaskCancelRequested",
+            "at": "2026-11-27T04:18:42.261752Z"
+          },
+          {
+            "id": 11,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:42.152541Z"
+          },
+          {
+            "id": 12,
+            "kind": "ActivityTaskCanceled",
+            "at": "2026-11-27T04:18:42.407904Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.407912Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.409296Z"
+          },
+          {
+            "id": 15,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.411068Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:42.411099Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:42.153858Z"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:42.250458Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:42.255156Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:42.419699Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:42.425677Z"
+          }
+        ]
+      },
+      {
+        "name": "cancel_after_write",
+        "caller_status": "Canceled",
+        "handler_status": "Canceled",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:42.430928Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.430966Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.432268Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.433957Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:42.433989Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:42.4371Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.437113Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.437908Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.439228Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:42.541893Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.541901Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.543845Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.547749Z"
+          },
+          {
+            "id": 14,
+            "kind": "NexusOperationCancelRequested",
+            "at": "2026-11-27T04:18:42.547787Z"
+          },
+          {
+            "id": 15,
+            "kind": "NexusOperationCancelRequestCompleted",
+            "at": "2026-11-27T04:18:42.550915Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.550926Z"
+          },
+          {
+            "id": 17,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.551865Z"
+          },
+          {
+            "id": 18,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.553145Z"
+          },
+          {
+            "id": 19,
+            "kind": "NexusOperationCanceled",
+            "at": "2026-11-27T04:18:42.699511Z"
+          },
+          {
+            "id": 20,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.69954Z"
+          },
+          {
+            "id": 21,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.701513Z"
+          },
+          {
+            "id": 22,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.702705Z"
+          },
+          {
+            "id": 23,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:42.702721Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:42.436077Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.436115Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.437232Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.438973Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:42.438996Z"
+          },
+          {
+            "id": 6,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:42.549767Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.549769Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.550699Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.55229Z"
+          },
+          {
+            "id": 10,
+            "kind": "ActivityTaskCancelRequested",
+            "at": "2026-11-27T04:18:42.552314Z"
+          },
+          {
+            "id": 11,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:42.439853Z"
+          },
+          {
+            "id": 12,
+            "kind": "ActivityTaskCanceled",
+            "at": "2026-11-27T04:18:42.695245Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.695253Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.696617Z"
+          },
+          {
+            "id": 15,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.698125Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:42.698153Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:42.441909Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:42.535208Z",
+            "effect": "cancel_after_write-1795753122430533000"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:42.53839Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:42.54332Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:42.706131Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:42.71233Z"
+          }
+        ]
+      },
+      {
+        "name": "terminate_caller",
+        "caller_status": "Terminated",
+        "handler_status": "Completed",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:42.718564Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.718605Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.720001Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.72168Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:42.721705Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:42.724986Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.724999Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.725619Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.726801Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionTerminated",
+            "at": "2026-11-27T04:18:42.828233Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:42.723848Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.72389Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.725077Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.726819Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:42.726838Z"
+          },
+          {
+            "id": 6,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:42.727763Z"
+          },
+          {
+            "id": 7,
+            "kind": "ActivityTaskCompleted",
+            "at": "2026-11-27T04:18:42.843066Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.843074Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.844366Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.846091Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:42.846127Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:42.729757Z"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:42.823306Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:42.829443Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:42.836283Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:42.838739Z",
+            "effect": "terminate_caller-1795753122718117000"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:42.849967Z"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "complete",
+        "caller_status": "Completed",
+        "handler_status": "Completed",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:42.945676Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.945707Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.946868Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.948757Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:42.948776Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:42.950734Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.950741Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.972001Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.972685Z"
+          },
+          {
+            "id": 10,
+            "kind": "NexusOperationCompleted",
+            "at": "2026-11-27T04:18:43.073868Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.073877Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.122063Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.123151Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:43.123165Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:42.950127Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:42.950155Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:42.972091Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:42.973019Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:42.973053Z"
+          },
+          {
+            "id": 6,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:43.022081Z"
+          },
+          {
+            "id": 7,
+            "kind": "ActivityTaskCompleted",
+            "at": "2026-11-27T04:18:43.051294Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.051298Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.072096Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.073089Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:43.073103Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:43.023144Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:43.048152Z",
+            "effect": "complete-1795753122944724000"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:43.126085Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:43.132693Z"
+          }
+        ]
+      },
+      {
+        "name": "cancel_before_write",
+        "caller_status": "Canceled",
+        "handler_status": "Canceled",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:43.137786Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.137811Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.172271Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.173521Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:43.173546Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:43.176214Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.176226Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.222576Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.224596Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:43.284663Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.284672Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.322702Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.32523Z"
+          },
+          {
+            "id": 14,
+            "kind": "NexusOperationCancelRequested",
+            "at": "2026-11-27T04:18:43.325269Z"
+          },
+          {
+            "id": 15,
+            "kind": "NexusOperationCancelRequestCompleted",
+            "at": "2026-11-27T04:18:43.328507Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.328518Z"
+          },
+          {
+            "id": 17,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.372821Z"
+          },
+          {
+            "id": 18,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.3754Z"
+          },
+          {
+            "id": 19,
+            "kind": "NexusOperationCanceled",
+            "at": "2026-11-27T04:18:43.535688Z"
+          },
+          {
+            "id": 20,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.53572Z"
+          },
+          {
+            "id": 21,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.572552Z"
+          },
+          {
+            "id": 22,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.574989Z"
+          },
+          {
+            "id": 23,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:43.575015Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:43.175283Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.175316Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.222687Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.225135Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:43.225181Z"
+          },
+          {
+            "id": 6,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:43.327418Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.327421Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.372809Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.376054Z"
+          },
+          {
+            "id": 10,
+            "kind": "ActivityTaskCancelRequested",
+            "at": "2026-11-27T04:18:43.376079Z"
+          },
+          {
+            "id": 11,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:43.272966Z"
+          },
+          {
+            "id": 12,
+            "kind": "ActivityTaskCanceled",
+            "at": "2026-11-27T04:18:43.530574Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.530585Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.532334Z"
+          },
+          {
+            "id": 15,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.534118Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:43.534149Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:43.276602Z"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:43.280867Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:43.285989Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:43.579343Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:43.586652Z"
+          }
+        ]
+      },
+      {
+        "name": "cancel_after_write",
+        "caller_status": "Canceled",
+        "handler_status": "Canceled",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:43.591721Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.591759Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.622916Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.625602Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:43.625654Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:43.629926Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.629951Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.672642Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.675255Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:43.73768Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.737685Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.772602Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.775091Z"
+          },
+          {
+            "id": 14,
+            "kind": "NexusOperationCancelRequested",
+            "at": "2026-11-27T04:18:43.775132Z"
+          },
+          {
+            "id": 15,
+            "kind": "NexusOperationCancelRequestCompleted",
+            "at": "2026-11-27T04:18:43.778192Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.778205Z"
+          },
+          {
+            "id": 17,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.822667Z"
+          },
+          {
+            "id": 18,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.82482Z"
+          },
+          {
+            "id": 19,
+            "kind": "NexusOperationCanceled",
+            "at": "2026-11-27T04:18:43.983341Z"
+          },
+          {
+            "id": 20,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.983366Z"
+          },
+          {
+            "id": 21,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.022534Z"
+          },
+          {
+            "id": 22,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.02531Z"
+          },
+          {
+            "id": 23,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:44.025342Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:43.628625Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.62868Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.672652Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.675958Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:43.676011Z"
+          },
+          {
+            "id": 6,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:43.777169Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.777172Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.82267Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.825503Z"
+          },
+          {
+            "id": 10,
+            "kind": "ActivityTaskCancelRequested",
+            "at": "2026-11-27T04:18:43.825532Z"
+          },
+          {
+            "id": 11,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:43.722918Z"
+          },
+          {
+            "id": 12,
+            "kind": "ActivityTaskCanceled",
+            "at": "2026-11-27T04:18:43.979182Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:43.97919Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:43.980442Z"
+          },
+          {
+            "id": 15,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:43.981936Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:43.981964Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:43.725846Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:43.730087Z",
+            "effect": "cancel_after_write-1795753123591284000"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:43.734051Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:43.738837Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:44.030544Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:44.037818Z"
+          }
+        ]
+      },
+      {
+        "name": "terminate_caller",
+        "caller_status": "Terminated",
+        "handler_status": "Completed",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:44.04402Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.044076Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.072914Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.075584Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:44.075643Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:44.079849Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.079877Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.122727Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.125593Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionTerminated",
+            "at": "2026-11-27T04:18:44.18444Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:44.078573Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.078631Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.12272Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.125558Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:44.125612Z"
+          },
+          {
+            "id": 6,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:44.172834Z"
+          },
+          {
+            "id": 7,
+            "kind": "ActivityTaskCompleted",
+            "at": "2026-11-27T04:18:44.197064Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.197072Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.22266Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.224827Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:44.224865Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:44.175543Z"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:44.180786Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:44.18577Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:44.192632Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:44.194671Z",
+            "effect": "terminate_caller-1795753124043474000"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:44.229473Z"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "complete",
+        "caller_status": "Completed",
+        "handler_status": "Completed",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:44.327216Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.327238Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.372141Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.373238Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:44.373257Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:44.375Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.37501Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.422059Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.422999Z"
+          },
+          {
+            "id": 10,
+            "kind": "NexusOperationCompleted",
+            "at": "2026-11-27T04:18:44.526231Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.526253Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.572703Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.575142Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:44.575177Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:44.37437Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.374393Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.422125Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.423534Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:44.423552Z"
+          },
+          {
+            "id": 6,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:44.472227Z"
+          },
+          {
+            "id": 7,
+            "kind": "ActivityTaskCompleted",
+            "at": "2026-11-27T04:18:44.480011Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.480015Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.522525Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.524869Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:44.524903Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:44.473636Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:44.476585Z",
+            "effect": "complete-1795753124326855000"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:44.579432Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:44.585725Z"
+          }
+        ]
+      },
+      {
+        "name": "cancel_before_write",
+        "caller_status": "Canceled",
+        "handler_status": "Canceled",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:44.591936Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.591982Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.62301Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.625552Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:44.625665Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:44.629723Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.629745Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.67269Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.675272Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:44.733668Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.733672Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.772589Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.775072Z"
+          },
+          {
+            "id": 14,
+            "kind": "NexusOperationCancelRequested",
+            "at": "2026-11-27T04:18:44.775107Z"
+          },
+          {
+            "id": 15,
+            "kind": "NexusOperationCancelRequestCompleted",
+            "at": "2026-11-27T04:18:44.778277Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.778289Z"
+          },
+          {
+            "id": 17,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.822678Z"
+          },
+          {
+            "id": 18,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.824953Z"
+          },
+          {
+            "id": 19,
+            "kind": "NexusOperationCanceled",
+            "at": "2026-11-27T04:18:44.982844Z"
+          },
+          {
+            "id": 20,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.982862Z"
+          },
+          {
+            "id": 21,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.022656Z"
+          },
+          {
+            "id": 22,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.024753Z"
+          },
+          {
+            "id": 23,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:45.02478Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:44.628475Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.628531Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.672681Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.676137Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:44.676186Z"
+          },
+          {
+            "id": 6,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:44.777274Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.777276Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.822707Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.82559Z"
+          },
+          {
+            "id": 10,
+            "kind": "ActivityTaskCancelRequested",
+            "at": "2026-11-27T04:18:44.825617Z"
+          },
+          {
+            "id": 11,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:44.722991Z"
+          },
+          {
+            "id": 12,
+            "kind": "ActivityTaskCanceled",
+            "at": "2026-11-27T04:18:44.979309Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:44.979313Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:44.980462Z"
+          },
+          {
+            "id": 15,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:44.981762Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:44.981785Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:44.725805Z"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:44.730012Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:44.734623Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:45.029354Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:45.03669Z"
+          }
+        ]
+      },
+      {
+        "name": "cancel_after_write",
+        "caller_status": "Canceled",
+        "handler_status": "Canceled",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:45.041727Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.041774Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.073011Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.075323Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:45.075462Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:45.079941Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.079962Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.122622Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.124986Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:45.191328Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.191333Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.221886Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.224052Z"
+          },
+          {
+            "id": 14,
+            "kind": "NexusOperationCancelRequested",
+            "at": "2026-11-27T04:18:45.224085Z"
+          },
+          {
+            "id": 15,
+            "kind": "NexusOperationCancelRequestCompleted",
+            "at": "2026-11-27T04:18:45.227067Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.227079Z"
+          },
+          {
+            "id": 17,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.272874Z"
+          },
+          {
+            "id": 18,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.275221Z"
+          },
+          {
+            "id": 19,
+            "kind": "NexusOperationCanceled",
+            "at": "2026-11-27T04:18:45.434552Z"
+          },
+          {
+            "id": 20,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.434575Z"
+          },
+          {
+            "id": 21,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.472458Z"
+          },
+          {
+            "id": 22,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.474393Z"
+          },
+          {
+            "id": 23,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:45.474418Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:45.07844Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.078499Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.122616Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.12482Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:45.124852Z"
+          },
+          {
+            "id": 6,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:45.226016Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.226019Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.272861Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.275549Z"
+          },
+          {
+            "id": 10,
+            "kind": "ActivityTaskCancelRequested",
+            "at": "2026-11-27T04:18:45.275572Z"
+          },
+          {
+            "id": 11,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:45.172867Z"
+          },
+          {
+            "id": 12,
+            "kind": "ActivityTaskCanceled",
+            "at": "2026-11-27T04:18:45.430192Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.430202Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.431706Z"
+          },
+          {
+            "id": 15,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.433183Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:45.433216Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:45.175484Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:45.179661Z",
+            "effect": "cancel_after_write-1795753125041267000"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:45.188498Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:45.192308Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:45.477823Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:45.484277Z"
+          }
+        ]
+      },
+      {
+        "name": "terminate_caller",
+        "caller_status": "Terminated",
+        "handler_status": "Completed",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:45.488426Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.488455Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.52221Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.523504Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:45.523531Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:45.526184Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.526196Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.572529Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.574564Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionTerminated",
+            "at": "2026-11-27T04:18:45.633748Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:45.525244Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.525284Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.572541Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.574688Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:45.574717Z"
+          },
+          {
+            "id": 6,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:45.623006Z"
+          },
+          {
+            "id": 7,
+            "kind": "ActivityTaskCompleted",
+            "at": "2026-11-27T04:18:45.64661Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.646615Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.672699Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.674495Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:45.67453Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:45.626211Z"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:45.630374Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:45.634391Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:45.640743Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:45.643423Z",
+            "effect": "terminate_caller-1795753125488111000"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:45.679212Z"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "complete",
+        "caller_status": "Completed",
+        "handler_status": "Completed",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:45.769377Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.769401Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.771061Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.771987Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:45.772003Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:45.773548Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.773557Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.821296Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.822249Z"
+          },
+          {
+            "id": 10,
+            "kind": "NexusOperationCompleted",
+            "at": "2026-11-27T04:18:45.924719Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.924739Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.972444Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.974058Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:45.974086Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:45.772973Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.772996Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.821369Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.822652Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:45.822686Z"
+          },
+          {
+            "id": 6,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:45.871561Z"
+          },
+          {
+            "id": 7,
+            "kind": "ActivityTaskCompleted",
+            "at": "2026-11-27T04:18:45.880062Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.880067Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:45.922329Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:45.92383Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:45.923854Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:45.872804Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:45.877053Z",
+            "effect": "complete-1795753125768699000"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:45.977974Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:45.983807Z"
+          }
+        ]
+      },
+      {
+        "name": "cancel_before_write",
+        "caller_status": "Canceled",
+        "handler_status": "Canceled",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:45.988465Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:45.988522Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.022786Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.024852Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:46.0249Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:46.027833Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.027853Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.072694Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.074592Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:46.134453Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.134456Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.172928Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.1751Z"
+          },
+          {
+            "id": 14,
+            "kind": "NexusOperationCancelRequested",
+            "at": "2026-11-27T04:18:46.175136Z"
+          },
+          {
+            "id": 15,
+            "kind": "NexusOperationCancelRequestCompleted",
+            "at": "2026-11-27T04:18:46.178762Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.178778Z"
+          },
+          {
+            "id": 17,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.222991Z"
+          },
+          {
+            "id": 18,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.225415Z"
+          },
+          {
+            "id": 19,
+            "kind": "NexusOperationCanceled",
+            "at": "2026-11-27T04:18:46.385916Z"
+          },
+          {
+            "id": 20,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.385945Z"
+          },
+          {
+            "id": 21,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.422729Z"
+          },
+          {
+            "id": 22,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.425316Z"
+          },
+          {
+            "id": 23,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:46.425347Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:46.026826Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.026862Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.072711Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.075024Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:46.075094Z"
+          },
+          {
+            "id": 6,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:46.177516Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.177521Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.22298Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.225428Z"
+          },
+          {
+            "id": 10,
+            "kind": "ActivityTaskCancelRequested",
+            "at": "2026-11-27T04:18:46.225455Z"
+          },
+          {
+            "id": 11,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:46.122889Z"
+          },
+          {
+            "id": 12,
+            "kind": "ActivityTaskCanceled",
+            "at": "2026-11-27T04:18:46.380771Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.38078Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.382426Z"
+          },
+          {
+            "id": 15,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.384354Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:46.384393Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:46.125713Z"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:46.130866Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:46.135225Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:46.429813Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:46.437116Z"
+          }
+        ]
+      },
+      {
+        "name": "cancel_after_write",
+        "caller_status": "Canceled",
+        "handler_status": "Canceled",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:46.442334Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.44238Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.472111Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.475139Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:46.475195Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:46.47979Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.479815Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.521554Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.523318Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:46.587074Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.587079Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.623492Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.626407Z"
+          },
+          {
+            "id": 14,
+            "kind": "NexusOperationCancelRequested",
+            "at": "2026-11-27T04:18:46.626446Z"
+          },
+          {
+            "id": 15,
+            "kind": "NexusOperationCancelRequestCompleted",
+            "at": "2026-11-27T04:18:46.629917Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.629932Z"
+          },
+          {
+            "id": 17,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.673119Z"
+          },
+          {
+            "id": 18,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.675954Z"
+          },
+          {
+            "id": 19,
+            "kind": "NexusOperationCanceled",
+            "at": "2026-11-27T04:18:46.836577Z"
+          },
+          {
+            "id": 20,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.836599Z"
+          },
+          {
+            "id": 21,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.872438Z"
+          },
+          {
+            "id": 22,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.874237Z"
+          },
+          {
+            "id": 23,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:46.874268Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:46.478366Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.478433Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.521663Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.52388Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:46.523918Z"
+          },
+          {
+            "id": 6,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:46.628636Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.628639Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.673097Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.675958Z"
+          },
+          {
+            "id": 10,
+            "kind": "ActivityTaskCancelRequested",
+            "at": "2026-11-27T04:18:46.675988Z"
+          },
+          {
+            "id": 11,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:46.573411Z"
+          },
+          {
+            "id": 12,
+            "kind": "ActivityTaskCanceled",
+            "at": "2026-11-27T04:18:46.831432Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.831443Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.833467Z"
+          },
+          {
+            "id": 15,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.835041Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:46.83507Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:46.576202Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:46.580366Z",
+            "effect": "cancel_after_write-1795753126441854000"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:46.583525Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:46.588267Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:46.877816Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:46.88498Z"
+          }
+        ]
+      },
+      {
+        "name": "terminate_caller",
+        "caller_status": "Terminated",
+        "handler_status": "Completed",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:46.890181Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.890234Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.922576Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.924205Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:46.924239Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:46.927208Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.927224Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.972483Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.974264Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionTerminated",
+            "at": "2026-11-27T04:18:47.032697Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:46.926269Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:46.92631Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:46.972569Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:46.97441Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:46.974445Z"
+          },
+          {
+            "id": 6,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:47.022754Z"
+          },
+          {
+            "id": 7,
+            "kind": "ActivityTaskCompleted",
+            "at": "2026-11-27T04:18:47.045695Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.045704Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.072424Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.074161Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:47.074198Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:47.025136Z"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:47.029286Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:47.033367Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:47.039388Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:47.042201Z",
+            "effect": "terminate_caller-1795753126889806000"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:47.078221Z"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "name": "complete",
+        "caller_status": "Completed",
+        "handler_status": "Completed",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:47.170668Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.170707Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.222126Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.223378Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:47.223401Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:47.225348Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.225359Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.272009Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.274919Z"
+          },
+          {
+            "id": 10,
+            "kind": "NexusOperationCompleted",
+            "at": "2026-11-27T04:18:47.374408Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.374421Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.422071Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.42384Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:47.423868Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:47.224667Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.224695Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.272115Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.274924Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:47.274971Z"
+          },
+          {
+            "id": 6,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:47.32232Z"
+          },
+          {
+            "id": 7,
+            "kind": "ActivityTaskCompleted",
+            "at": "2026-11-27T04:18:47.33117Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.331174Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.372086Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.373466Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:47.373487Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:47.323834Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:47.327721Z",
+            "effect": "complete-1795753127170279000"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:47.427646Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:47.43379Z"
+          }
+        ]
+      },
+      {
+        "name": "cancel_before_write",
+        "caller_status": "Canceled",
+        "handler_status": "Canceled",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:47.440274Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.440307Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.472206Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.473694Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:47.473725Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:47.476548Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.47656Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.522702Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.52505Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:47.581703Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.581707Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.622369Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.624846Z"
+          },
+          {
+            "id": 14,
+            "kind": "NexusOperationCancelRequested",
+            "at": "2026-11-27T04:18:47.62489Z"
+          },
+          {
+            "id": 15,
+            "kind": "NexusOperationCancelRequestCompleted",
+            "at": "2026-11-27T04:18:47.628347Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.62836Z"
+          },
+          {
+            "id": 17,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.671946Z"
+          },
+          {
+            "id": 18,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.674023Z"
+          },
+          {
+            "id": 19,
+            "kind": "NexusOperationCanceled",
+            "at": "2026-11-27T04:18:47.832783Z"
+          },
+          {
+            "id": 20,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.832807Z"
+          },
+          {
+            "id": 21,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.873579Z"
+          },
+          {
+            "id": 22,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.876784Z"
+          },
+          {
+            "id": 23,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:47.876815Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:47.475596Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.47563Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.522697Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.525191Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:47.525237Z"
+          },
+          {
+            "id": 6,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:47.62714Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.627144Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.671936Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.674077Z"
+          },
+          {
+            "id": 10,
+            "kind": "ActivityTaskCancelRequested",
+            "at": "2026-11-27T04:18:47.674097Z"
+          },
+          {
+            "id": 11,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:47.572168Z"
+          },
+          {
+            "id": 12,
+            "kind": "ActivityTaskCanceled",
+            "at": "2026-11-27T04:18:47.827933Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.827942Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.829442Z"
+          },
+          {
+            "id": 15,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.831327Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:47.831364Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:47.574092Z"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:47.578287Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:47.582357Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:47.881868Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:47.889283Z"
+          }
+        ]
+      },
+      {
+        "name": "cancel_after_write",
+        "caller_status": "Canceled",
+        "handler_status": "Canceled",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:47.894726Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.894771Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.922754Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.924662Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:47.924701Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:47.928424Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.928444Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.97195Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.9751Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:48.035597Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:48.035603Z"
+          },
+          {
+            "id": 12,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:48.072654Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:48.075259Z"
+          },
+          {
+            "id": 14,
+            "kind": "NexusOperationCancelRequested",
+            "at": "2026-11-27T04:18:48.075297Z"
+          },
+          {
+            "id": 15,
+            "kind": "NexusOperationCancelRequestCompleted",
+            "at": "2026-11-27T04:18:48.078464Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:48.078476Z"
+          },
+          {
+            "id": 17,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:48.122687Z"
+          },
+          {
+            "id": 18,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:48.125675Z"
+          },
+          {
+            "id": 19,
+            "kind": "NexusOperationCanceled",
+            "at": "2026-11-27T04:18:48.284314Z"
+          },
+          {
+            "id": 20,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:48.284342Z"
+          },
+          {
+            "id": 21,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:48.322535Z"
+          },
+          {
+            "id": 22,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:48.324942Z"
+          },
+          {
+            "id": 23,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:48.324967Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:47.927225Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:47.927284Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:47.97194Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:47.97592Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:47.975975Z"
+          },
+          {
+            "id": 6,
+            "kind": "WorkflowExecutionCancelRequested",
+            "at": "2026-11-27T04:18:48.077389Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:48.077392Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:48.122668Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:48.125301Z"
+          },
+          {
+            "id": 10,
+            "kind": "ActivityTaskCancelRequested",
+            "at": "2026-11-27T04:18:48.125337Z"
+          },
+          {
+            "id": 11,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:48.022756Z"
+          },
+          {
+            "id": 12,
+            "kind": "ActivityTaskCanceled",
+            "at": "2026-11-27T04:18:48.280273Z"
+          },
+          {
+            "id": 13,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:48.280282Z"
+          },
+          {
+            "id": 14,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:48.281493Z"
+          },
+          {
+            "id": 15,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:48.28298Z"
+          },
+          {
+            "id": 16,
+            "kind": "WorkflowExecutionCanceled",
+            "at": "2026-11-27T04:18:48.283013Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:48.026102Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:48.030392Z",
+            "effect": "cancel_after_write-1795753127894312000"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:48.033326Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:48.036178Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:48.329486Z"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:48.337773Z"
+          }
+        ]
+      },
+      {
+        "name": "terminate_caller",
+        "caller_status": "Terminated",
+        "handler_status": "Completed",
+        "caller_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:48.343573Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:48.343611Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:48.372321Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:48.374763Z"
+          },
+          {
+            "id": 5,
+            "kind": "NexusOperationScheduled",
+            "at": "2026-11-27T04:18:48.374826Z"
+          },
+          {
+            "id": 6,
+            "kind": "NexusOperationStarted",
+            "at": "2026-11-27T04:18:48.379278Z"
+          },
+          {
+            "id": 7,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:48.3793Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:48.422889Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:48.425354Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowExecutionTerminated",
+            "at": "2026-11-27T04:18:48.483364Z"
+          }
+        ],
+        "handler_history": [
+          {
+            "id": 1,
+            "kind": "WorkflowExecutionStarted",
+            "at": "2026-11-27T04:18:48.377738Z"
+          },
+          {
+            "id": 2,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:48.377804Z"
+          },
+          {
+            "id": 3,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:48.42313Z"
+          },
+          {
+            "id": 4,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:48.426095Z"
+          },
+          {
+            "id": 5,
+            "kind": "ActivityTaskScheduled",
+            "at": "2026-11-27T04:18:48.426145Z"
+          },
+          {
+            "id": 6,
+            "kind": "ActivityTaskStarted",
+            "at": "2026-11-27T04:18:48.472914Z"
+          },
+          {
+            "id": 7,
+            "kind": "ActivityTaskCompleted",
+            "at": "2026-11-27T04:18:48.495201Z"
+          },
+          {
+            "id": 8,
+            "kind": "WorkflowTaskScheduled",
+            "at": "2026-11-27T04:18:48.495209Z"
+          },
+          {
+            "id": 9,
+            "kind": "WorkflowTaskStarted",
+            "at": "2026-11-27T04:18:48.522636Z"
+          },
+          {
+            "id": 10,
+            "kind": "WorkflowTaskCompleted",
+            "at": "2026-11-27T04:18:48.524886Z"
+          },
+          {
+            "id": 11,
+            "kind": "WorkflowExecutionCompleted",
+            "at": "2026-11-27T04:18:48.52493Z"
+          }
+        ],
+        "ledger": [
+          {
+            "kind": "activity_ready",
+            "at": "2026-11-27T04:18:48.475768Z"
+          },
+          {
+            "kind": "stop_requested",
+            "at": "2026-11-27T04:18:48.480019Z"
+          },
+          {
+            "kind": "stop_request_returned",
+            "at": "2026-11-27T04:18:48.484435Z"
+          },
+          {
+            "kind": "caller_closed_observed",
+            "at": "2026-11-27T04:18:48.49034Z"
+          },
+          {
+            "kind": "document_written",
+            "at": "2026-11-27T04:18:48.492949Z",
+            "effect": "terminate_caller-1795753128343063000"
+          },
+          {
+            "kind": "handler_closed_observed",
+            "at": "2026-11-27T04:18:48.52964Z"
+          }
+        ]
+      }
+    ]
+  ]
+}

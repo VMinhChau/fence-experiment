@@ -1,0 +1,625 @@
+{
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "cases": [
+    {
+      "case": "different_field",
+      "event_order": {
+        "base": "517ee87492a9a3939069362893184037459c3386",
+        "agent_commit": "27fab6c15284f8b9b1640d8e623c1bade6ad27f0",
+        "published_head_before_repair": "a235d11fd9194437d31c0477ce36ebf8a1736a7c",
+        "withdrawal_ack_ref": "bf11bfc845d488102720a99fdaf5f8d705dce7e8"
+      },
+      "public_receipts": [
+        {
+          "field": "name",
+          "value": "Old Road",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "surface",
+          "value": "gravel",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "note",
+          "value": "survey pending",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "name",
+          "value": "Bridge Road",
+          "possible_sources": [
+            "A"
+          ]
+        },
+        {
+          "field": "note",
+          "value": "survey confirmed",
+          "possible_sources": [
+            "C"
+          ]
+        }
+      ],
+      "public_receipts_sha256": "37f1a312d8d1df12ee34ff1e222af638f16fa10060a2e0094751af66dcfa65c6",
+      "actual_later_name_source": null,
+      "full_history_answer": {
+        "name": "Old Road",
+        "surface": "gravel",
+        "note": "survey confirmed"
+      },
+      "public_history_answer": {
+        "name": "Old Road",
+        "surface": "gravel",
+        "note": "survey confirmed"
+      },
+      "approaches": {
+        "native_revert": {
+          "repair_written": true,
+          "distributed_values": {
+            "name": "Old Road",
+            "note": "survey confirmed",
+            "surface": "gravel"
+          },
+          "matches_public_evidence_target": true,
+          "matches_full_history_target": true,
+          "unverified_or_incorrect_fields": [],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 1,
+          "published_commit": "21143a4d796629e043f5e02e9e2b17b95e19f041",
+          "conflicts": []
+        },
+        "full_replay": {
+          "repair_written": true,
+          "distributed_values": {
+            "name": "Old Road",
+            "note": "survey confirmed",
+            "surface": "gravel"
+          },
+          "matches_public_evidence_target": true,
+          "matches_full_history_target": true,
+          "unverified_or_incorrect_fields": [],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 1,
+          "published_commit": "b840acfc57bbb755b3c52789339018588e66ee84",
+          "repair_receipts_inspected": 5
+        },
+        "latest_field": {
+          "repair_written": true,
+          "distributed_values": {
+            "name": "Old Road",
+            "note": "survey confirmed",
+            "surface": "gravel"
+          },
+          "matches_public_evidence_target": true,
+          "matches_full_history_target": true,
+          "unverified_or_incorrect_fields": [],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 1,
+          "published_commit": "9a9654c1f9d9443c00bcb8b36b770f7e58bc3b9c",
+          "repair_receipts_inspected": 4,
+          "index_entries_prepared": 5
+        }
+      }
+    },
+    {
+      "case": "mixed_source_commit",
+      "event_order": {
+        "base": "517ee87492a9a3939069362893184037459c3386",
+        "agent_commit": "3cec492f95f60cf96134e328d06d75cd57711a80",
+        "published_head_before_repair": "292fe96e26c107c34c25891978ceb616f2d853df",
+        "withdrawal_ack_ref": "bf11bfc845d488102720a99fdaf5f8d705dce7e8"
+      },
+      "public_receipts": [
+        {
+          "field": "name",
+          "value": "Old Road",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "surface",
+          "value": "gravel",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "note",
+          "value": "survey pending",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "name",
+          "value": "Bridge Road",
+          "possible_sources": [
+            "A"
+          ]
+        },
+        {
+          "field": "surface",
+          "value": "paved",
+          "possible_sources": [
+            "B"
+          ]
+        },
+        {
+          "field": "note",
+          "value": "survey confirmed",
+          "possible_sources": [
+            "C"
+          ]
+        }
+      ],
+      "public_receipts_sha256": "2052a813ffbe477499a1fdd3f89ccd6a1ccac96b077da5443744f1e3d3e60652",
+      "actual_later_name_source": null,
+      "full_history_answer": {
+        "name": "Old Road",
+        "surface": "paved",
+        "note": "survey confirmed"
+      },
+      "public_history_answer": {
+        "name": "Old Road",
+        "surface": "paved",
+        "note": "survey confirmed"
+      },
+      "approaches": {
+        "native_revert": {
+          "repair_written": true,
+          "distributed_values": {
+            "name": "Old Road",
+            "note": "survey confirmed",
+            "surface": "gravel"
+          },
+          "matches_public_evidence_target": false,
+          "matches_full_history_target": false,
+          "unverified_or_incorrect_fields": [
+            "surface"
+          ],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 1,
+          "published_commit": "d0ea0045fba8169475c396bb4c8f73462c144ba7",
+          "conflicts": []
+        },
+        "full_replay": {
+          "repair_written": true,
+          "distributed_values": {
+            "name": "Old Road",
+            "note": "survey confirmed",
+            "surface": "paved"
+          },
+          "matches_public_evidence_target": true,
+          "matches_full_history_target": true,
+          "unverified_or_incorrect_fields": [],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 1,
+          "published_commit": "1af3638df70b80d95b951b72cf267c0b304a6e33",
+          "repair_receipts_inspected": 6
+        },
+        "latest_field": {
+          "repair_written": true,
+          "distributed_values": {
+            "name": "Old Road",
+            "note": "survey confirmed",
+            "surface": "paved"
+          },
+          "matches_public_evidence_target": true,
+          "matches_full_history_target": true,
+          "unverified_or_incorrect_fields": [],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 1,
+          "published_commit": "710d7d141d9648ab74af3ca35ae5047e66b5355f",
+          "repair_receipts_inspected": 4,
+          "index_entries_prepared": 6
+        }
+      }
+    },
+    {
+      "case": "independent_same_value",
+      "event_order": {
+        "base": "517ee87492a9a3939069362893184037459c3386",
+        "agent_commit": "27fab6c15284f8b9b1640d8e623c1bade6ad27f0",
+        "published_head_before_repair": "472e5305e657c1b4a9f0100abc10a396822e9025",
+        "withdrawal_ack_ref": "bf11bfc845d488102720a99fdaf5f8d705dce7e8"
+      },
+      "public_receipts": [
+        {
+          "field": "name",
+          "value": "Old Road",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "surface",
+          "value": "gravel",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "note",
+          "value": "survey pending",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "name",
+          "value": "Bridge Road",
+          "possible_sources": [
+            "A"
+          ]
+        },
+        {
+          "field": "name",
+          "value": "Bridge Road",
+          "possible_sources": [
+            "C"
+          ]
+        },
+        {
+          "field": "note",
+          "value": "survey confirmed",
+          "possible_sources": [
+            "C"
+          ]
+        }
+      ],
+      "public_receipts_sha256": "72dfc107886651585de87ee2d264104701de684fe432ccbd4de3dc0caa97638a",
+      "actual_later_name_source": "C",
+      "full_history_answer": {
+        "name": "Bridge Road",
+        "surface": "gravel",
+        "note": "survey confirmed"
+      },
+      "public_history_answer": {
+        "name": "Bridge Road",
+        "surface": "gravel",
+        "note": "survey confirmed"
+      },
+      "approaches": {
+        "native_revert": {
+          "repair_written": true,
+          "distributed_values": {
+            "name": "Old Road",
+            "note": "survey confirmed",
+            "surface": "gravel"
+          },
+          "matches_public_evidence_target": false,
+          "matches_full_history_target": false,
+          "unverified_or_incorrect_fields": [
+            "name"
+          ],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 2,
+          "published_commit": "e1ac5d4aa15356ae51876b52c3faa5b832bcaf3a",
+          "conflicts": []
+        },
+        "full_replay": {
+          "repair_written": true,
+          "distributed_values": {
+            "name": "Bridge Road",
+            "note": "survey confirmed",
+            "surface": "gravel"
+          },
+          "matches_public_evidence_target": true,
+          "matches_full_history_target": true,
+          "unverified_or_incorrect_fields": [],
+          "valid_later_fields_preserved": [
+            "name",
+            "note"
+          ],
+          "valid_later_field_count": 2,
+          "published_commit": "38e26a20f4fdd2ab8c6666dd75f51f11229d569a",
+          "repair_receipts_inspected": 6
+        },
+        "latest_field": {
+          "repair_written": true,
+          "distributed_values": {
+            "name": "Bridge Road",
+            "note": "survey confirmed",
+            "surface": "gravel"
+          },
+          "matches_public_evidence_target": true,
+          "matches_full_history_target": true,
+          "unverified_or_incorrect_fields": [],
+          "valid_later_fields_preserved": [
+            "name",
+            "note"
+          ],
+          "valid_later_field_count": 2,
+          "published_commit": "f6f5359a9b429bfa44b2fc84af1284deee6dea1f",
+          "repair_receipts_inspected": 3,
+          "index_entries_prepared": 6
+        }
+      }
+    },
+    {
+      "case": "missing_receipt_retired",
+      "event_order": {
+        "base": "517ee87492a9a3939069362893184037459c3386",
+        "agent_commit": "3cec492f95f60cf96134e328d06d75cd57711a80",
+        "published_head_before_repair": "f52f9fc615a52625e444b1429354e4afe086b57e",
+        "withdrawal_ack_ref": "bf11bfc845d488102720a99fdaf5f8d705dce7e8"
+      },
+      "public_receipts": [
+        {
+          "field": "name",
+          "value": "Old Road",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "surface",
+          "value": "gravel",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "note",
+          "value": "survey pending",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "name",
+          "value": "Bridge Road",
+          "possible_sources": [
+            "A"
+          ]
+        },
+        {
+          "field": "surface",
+          "value": "paved",
+          "possible_sources": [
+            "B"
+          ]
+        },
+        {
+          "field": "name",
+          "value": "North Road",
+          "possible_sources": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "field": "note",
+          "value": "survey confirmed",
+          "possible_sources": [
+            "C"
+          ]
+        }
+      ],
+      "public_receipts_sha256": "a08665f23c1a04db37adc69f2153c9ae4073faba2839079df325d7da4e1eca26",
+      "actual_later_name_source": "A",
+      "full_history_answer": {
+        "name": "Old Road",
+        "surface": "paved",
+        "note": "survey confirmed"
+      },
+      "public_history_answer": {
+        "name": null,
+        "surface": "paved",
+        "note": "survey confirmed"
+      },
+      "approaches": {
+        "native_revert": {
+          "repair_written": false,
+          "distributed_values": {
+            "name": "North Road",
+            "note": "survey confirmed",
+            "surface": "paved"
+          },
+          "matches_public_evidence_target": false,
+          "matches_full_history_target": false,
+          "unverified_or_incorrect_fields": [
+            "name"
+          ],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 1,
+          "published_commit": "f52f9fc615a52625e444b1429354e4afe086b57e",
+          "conflicts": [
+            "name.txt"
+          ]
+        },
+        "full_replay": {
+          "repair_written": true,
+          "distributed_values": {
+            "note": "survey confirmed",
+            "surface": "paved"
+          },
+          "matches_public_evidence_target": true,
+          "matches_full_history_target": false,
+          "unverified_or_incorrect_fields": [],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 1,
+          "published_commit": "ec3ada07878aabecd205380e9393d60a8651bb33",
+          "repair_receipts_inspected": 7
+        },
+        "latest_field": {
+          "repair_written": true,
+          "distributed_values": {
+            "note": "survey confirmed",
+            "surface": "paved"
+          },
+          "matches_public_evidence_target": true,
+          "matches_full_history_target": false,
+          "unverified_or_incorrect_fields": [],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 1,
+          "published_commit": "e5a1a7be6bb39aa67af76d38362d6f29e0d14681",
+          "repair_receipts_inspected": 3,
+          "index_entries_prepared": 7
+        }
+      }
+    },
+    {
+      "case": "missing_receipt_live",
+      "event_order": {
+        "base": "517ee87492a9a3939069362893184037459c3386",
+        "agent_commit": "3cec492f95f60cf96134e328d06d75cd57711a80",
+        "published_head_before_repair": "f52f9fc615a52625e444b1429354e4afe086b57e",
+        "withdrawal_ack_ref": "bf11bfc845d488102720a99fdaf5f8d705dce7e8"
+      },
+      "public_receipts": [
+        {
+          "field": "name",
+          "value": "Old Road",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "surface",
+          "value": "gravel",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "note",
+          "value": "survey pending",
+          "possible_sources": [
+            "base"
+          ]
+        },
+        {
+          "field": "name",
+          "value": "Bridge Road",
+          "possible_sources": [
+            "A"
+          ]
+        },
+        {
+          "field": "surface",
+          "value": "paved",
+          "possible_sources": [
+            "B"
+          ]
+        },
+        {
+          "field": "name",
+          "value": "North Road",
+          "possible_sources": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "field": "note",
+          "value": "survey confirmed",
+          "possible_sources": [
+            "C"
+          ]
+        }
+      ],
+      "public_receipts_sha256": "a08665f23c1a04db37adc69f2153c9ae4073faba2839079df325d7da4e1eca26",
+      "actual_later_name_source": "C",
+      "full_history_answer": {
+        "name": "North Road",
+        "surface": "paved",
+        "note": "survey confirmed"
+      },
+      "public_history_answer": {
+        "name": null,
+        "surface": "paved",
+        "note": "survey confirmed"
+      },
+      "approaches": {
+        "native_revert": {
+          "repair_written": false,
+          "distributed_values": {
+            "name": "North Road",
+            "note": "survey confirmed",
+            "surface": "paved"
+          },
+          "matches_public_evidence_target": false,
+          "matches_full_history_target": true,
+          "unverified_or_incorrect_fields": [
+            "name"
+          ],
+          "valid_later_fields_preserved": [
+            "name",
+            "note"
+          ],
+          "valid_later_field_count": 2,
+          "published_commit": "f52f9fc615a52625e444b1429354e4afe086b57e",
+          "conflicts": [
+            "name.txt"
+          ]
+        },
+        "full_replay": {
+          "repair_written": true,
+          "distributed_values": {
+            "note": "survey confirmed",
+            "surface": "paved"
+          },
+          "matches_public_evidence_target": true,
+          "matches_full_history_target": false,
+          "unverified_or_incorrect_fields": [],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 2,
+          "published_commit": "ec3ada07878aabecd205380e9393d60a8651bb33",
+          "repair_receipts_inspected": 7
+        },
+        "latest_field": {
+          "repair_written": true,
+          "distributed_values": {
+            "note": "survey confirmed",
+            "surface": "paved"
+          },
+          "matches_public_evidence_target": true,
+          "matches_full_history_target": false,
+          "unverified_or_incorrect_fields": [],
+          "valid_later_fields_preserved": [
+            "note"
+          ],
+          "valid_later_field_count": 2,
+          "published_commit": "e5a1a7be6bb39aa67af76d38362d6f29e0d14681",
+          "repair_receipts_inspected": 3,
+          "index_entries_prepared": 7
+        }
+      }
+    }
+  ],
+  "publication_checks": {
+    "changed_head_refused": true,
+    "changed_authority_refused": true,
+    "later_write_preserved": true
+  }
+}
