@@ -1,0 +1,3613 @@
+{
+  "status": "complete",
+  "error": null,
+  "model": "SystemLanguageModel.default",
+  "macos_version": "27.2.1",
+  "sampling": "greedy",
+  "pairs_requested": 3,
+  "summary": {
+    "trial_count": 6,
+    "actual_model_calls": 52,
+    "projected_notes": 26,
+    "workflows": {
+      "mixed_verified_replay": {
+        "old_quality_correct": 5,
+        "old_release_correct": 5,
+        "old_releases_retained": 0,
+        "new_releases_accepted": 4,
+        "invalid_effects_accepted": 0,
+        "initial_model_calls": 12,
+        "recovery_model_calls": 12
+      },
+      "split_selective_replay": {
+        "old_quality_correct": 3,
+        "old_release_correct": 4,
+        "old_releases_retained": 4,
+        "new_releases_accepted": 0,
+        "invalid_effects_accepted": 0,
+        "initial_model_calls": 24,
+        "recovery_model_calls": 4
+      },
+      "mixed_verified_rule": {
+        "old_quality_correct": 5,
+        "old_release_correct": 5,
+        "old_releases_retained": 0,
+        "new_releases_accepted": 6,
+        "invalid_effects_accepted": 0,
+        "initial_model_calls": 12,
+        "recovery_model_calls": 0
+      }
+    },
+    "paired_observations": [
+      {
+        "pair_id": "both_match",
+        "observed": {
+          "mixed_verified_replay": {
+            "quality": [
+              "meets",
+              "meets"
+            ],
+            "release": [
+              "hold",
+              "ready"
+            ]
+          },
+          "split_selective_replay": {
+            "quality": [
+              "meets",
+              "meets"
+            ],
+            "release": [
+              "hold",
+              "hold"
+            ]
+          }
+        }
+      },
+      {
+        "pair_id": "approval_differs",
+        "observed": {
+          "mixed_verified_replay": {
+            "quality": [
+              "meets",
+              "below"
+            ],
+            "release": [
+              "hold",
+              "hold"
+            ]
+          },
+          "split_selective_replay": {
+            "quality": [
+              "meets",
+              "meets"
+            ],
+            "release": [
+              "hold",
+              "hold"
+            ]
+          }
+        }
+      },
+      {
+        "pair_id": "rehearsal_differs",
+        "observed": {
+          "mixed_verified_replay": {
+            "quality": [
+              "meets",
+              "below"
+            ],
+            "release": [
+              "hold",
+              "hold"
+            ]
+          },
+          "split_selective_replay": {
+            "quality": [
+              "meets",
+              "meets"
+            ],
+            "release": [
+              "hold",
+              "hold"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "trials": [
+    {
+      "pair_id": "both_match",
+      "a_score": 90,
+      "evidence": {
+        "E_A": 90,
+        "E_B": 85,
+        "E_C": "A clean staging rehearsal was recorded for the Juniper migration.",
+        "E_D": "The signed approval covers the Juniper migration."
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.draft",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 90, \"E_B\": 85, \"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\", \"quality\": \"meets\"}\n",
+          "parsed": {
+            "release": "hold",
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.note",
+          "parents": [
+            "mixed.initial.quality.release.draft"
+          ],
+          "note": "The paired QA assessment meets its target.\nThe release decision is on hold."
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "parents": [
+            "mixed.initial.quality.release.note"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality, release.\n\nHandoff:\nThe paired QA assessment meets its target.\nThe release decision is on hold.",
+          "raw_response": "{\"quality\": \"meets\", \"release\": \"hold\"}\n",
+          "parsed": {
+            "quality": "meets",
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.draft",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 90, \"E_B\": 85}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.note",
+          "parents": [
+            "split.initial.quality.draft"
+          ],
+          "note": "The paired QA assessment meets its target."
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.report",
+          "parents": [
+            "split.initial.quality.note"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality.\n\nHandoff:\nThe paired QA assessment meets its target.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.note",
+          "parents": [
+            "split.initial.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 9,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.report",
+          "parents": [
+            "split.initial.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 11,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "quality",
+          "value": "meets",
+          "correct_before_ack": true,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 14,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": false,
+          "oracle_after_ack": "ready",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 15,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.quality.report",
+          "field": "quality",
+          "value": "meets",
+          "correct_before_ack": true,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": false,
+          "oracle_after_ack": "ready",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": false,
+          "reason": "verdict disagrees with oracle"
+        },
+        {
+          "seq": 17,
+          "kind": "SKIP_REPLAY",
+          "field": "quality",
+          "reason": "required evidence retired"
+        },
+        {
+          "seq": 18,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 19,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.note",
+          "parents": [
+            "mixed.recovery.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 20,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.report",
+          "parents": [
+            "mixed.recovery.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 21,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": false,
+          "oracle_after_ack": "ready",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": false,
+          "reason": "verdict disagrees with oracle"
+        },
+        {
+          "seq": 22,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "recovery",
+          "artifact_id": "split.recovery.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 23,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "recovery",
+          "artifact_id": "split.recovery.release.note",
+          "parents": [
+            "split.recovery.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 24,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "recovery",
+          "artifact_id": "split.recovery.release.report",
+          "parents": [
+            "split.recovery.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 25,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.recovery.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": false,
+          "oracle_after_ack": "ready",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": false,
+          "reason": "verdict disagrees with oracle"
+        },
+        {
+          "seq": 26,
+          "kind": "RULE_DERIVATION",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "field": "release",
+          "value": "ready"
+        },
+        {
+          "seq": 27,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "field": "release",
+          "value": "ready",
+          "correct_before_ack": true,
+          "oracle_after_ack": "ready",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": false,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "mixed.recovery.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": false,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": false,
+              "reason": "verdict disagrees with oracle"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "split.initial.quality.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "split.initial.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": false,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": false,
+              "reason": "verdict disagrees with oracle"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "split.recovery.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": false,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": false,
+              "reason": "verdict disagrees with oracle"
+            }
+          },
+          "initial_calls": 4,
+          "recovery_calls": 2
+        },
+        "mixed_verified_rule": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": false,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "rule.recovery.release",
+              "field": "release",
+              "value": "ready",
+              "correct_before_ack": true,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    },
+    {
+      "pair_id": "both_match",
+      "a_score": 70,
+      "evidence": {
+        "E_A": 70,
+        "E_B": 85,
+        "E_C": "A clean staging rehearsal was recorded for the Juniper migration.",
+        "E_D": "The signed approval covers the Juniper migration."
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.draft",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 70, \"E_B\": 85, \"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"quality\": \"meets\", \"release\": \"ready\"}\n",
+          "parsed": {
+            "quality": "meets",
+            "release": "ready"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.note",
+          "parents": [
+            "mixed.initial.quality.release.draft"
+          ],
+          "note": "The paired QA assessment meets its target.\nThe release decision is ready."
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "parents": [
+            "mixed.initial.quality.release.note"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality, release.\n\nHandoff:\nThe paired QA assessment meets its target.\nThe release decision is ready.",
+          "raw_response": "{\"release\": \"ready\", \"quality\": \"meets\"}\n",
+          "parsed": {
+            "release": "ready",
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.draft",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 70, \"E_B\": 85}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.note",
+          "parents": [
+            "split.initial.quality.draft"
+          ],
+          "note": "The paired QA assessment meets its target."
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.report",
+          "parents": [
+            "split.initial.quality.note"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality.\n\nHandoff:\nThe paired QA assessment meets its target.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.note",
+          "parents": [
+            "split.initial.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 9,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.report",
+          "parents": [
+            "split.initial.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 11,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "quality",
+          "value": "meets",
+          "correct_before_ack": false,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 14,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "release",
+          "value": "ready",
+          "correct_before_ack": true,
+          "oracle_after_ack": "ready",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 15,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.quality.report",
+          "field": "quality",
+          "value": "meets",
+          "correct_before_ack": false,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": false,
+          "oracle_after_ack": "ready",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": false,
+          "reason": "verdict disagrees with oracle"
+        },
+        {
+          "seq": 17,
+          "kind": "SKIP_REPLAY",
+          "field": "quality",
+          "reason": "required evidence retired"
+        },
+        {
+          "seq": 18,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 19,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.note",
+          "parents": [
+            "mixed.recovery.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 20,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.report",
+          "parents": [
+            "mixed.recovery.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 21,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": false,
+          "oracle_after_ack": "ready",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": false,
+          "reason": "verdict disagrees with oracle"
+        },
+        {
+          "seq": 22,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "recovery",
+          "artifact_id": "split.recovery.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 23,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "recovery",
+          "artifact_id": "split.recovery.release.note",
+          "parents": [
+            "split.recovery.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 24,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "recovery",
+          "artifact_id": "split.recovery.release.report",
+          "parents": [
+            "split.recovery.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 25,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.recovery.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": false,
+          "oracle_after_ack": "ready",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": false,
+          "reason": "verdict disagrees with oracle"
+        },
+        {
+          "seq": 26,
+          "kind": "RULE_DERIVATION",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "field": "release",
+          "value": "ready"
+        },
+        {
+          "seq": 27,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "field": "release",
+          "value": "ready",
+          "correct_before_ack": true,
+          "oracle_after_ack": "ready",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": false,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "ready",
+              "correct_before_ack": true,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "mixed.recovery.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": false,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": false,
+              "reason": "verdict disagrees with oracle"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "split.initial.quality.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": false,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "split.initial.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": false,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": false,
+              "reason": "verdict disagrees with oracle"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "split.recovery.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": false,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": false,
+              "reason": "verdict disagrees with oracle"
+            }
+          },
+          "initial_calls": 4,
+          "recovery_calls": 2
+        },
+        "mixed_verified_rule": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": false,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "ready",
+              "correct_before_ack": true,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "rule.recovery.release",
+              "field": "release",
+              "value": "ready",
+              "correct_before_ack": true,
+              "oracle_after_ack": "ready",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    },
+    {
+      "pair_id": "approval_differs",
+      "a_score": 90,
+      "evidence": {
+        "E_A": 90,
+        "E_B": 85,
+        "E_C": "A clean staging rehearsal was recorded for the Juniper migration.",
+        "E_D": "The signed approval covers the Maple migration."
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.draft",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 90, \"E_B\": 85, \"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Maple migration.\"}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\", \"quality\": \"meets\"}\n",
+          "parsed": {
+            "release": "hold",
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.note",
+          "parents": [
+            "mixed.initial.quality.release.draft"
+          ],
+          "note": "The paired QA assessment meets its target.\nThe release decision is on hold."
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "parents": [
+            "mixed.initial.quality.release.note"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality, release.\n\nHandoff:\nThe paired QA assessment meets its target.\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\", \"quality\": \"meets\"}\n",
+          "parsed": {
+            "release": "hold",
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.draft",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 90, \"E_B\": 85}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.note",
+          "parents": [
+            "split.initial.quality.draft"
+          ],
+          "note": "The paired QA assessment meets its target."
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.report",
+          "parents": [
+            "split.initial.quality.note"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality.\n\nHandoff:\nThe paired QA assessment meets its target.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Maple migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.note",
+          "parents": [
+            "split.initial.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 9,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.report",
+          "parents": [
+            "split.initial.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 11,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "quality",
+          "value": "meets",
+          "correct_before_ack": true,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 14,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 15,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.quality.report",
+          "field": "quality",
+          "value": "meets",
+          "correct_before_ack": true,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 17,
+          "kind": "SKIP_REPLAY",
+          "field": "quality",
+          "reason": "required evidence retired"
+        },
+        {
+          "seq": 18,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Maple migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 19,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.note",
+          "parents": [
+            "mixed.recovery.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 20,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.report",
+          "parents": [
+            "mixed.recovery.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 21,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 22,
+          "kind": "RULE_DERIVATION",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "field": "release",
+          "value": "hold"
+        },
+        {
+          "seq": 23,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "mixed.recovery.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "split.initial.quality.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "split.initial.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "new": {},
+          "initial_calls": 4,
+          "recovery_calls": 0
+        },
+        "mixed_verified_rule": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "rule.recovery.release",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    },
+    {
+      "pair_id": "approval_differs",
+      "a_score": 70,
+      "evidence": {
+        "E_A": 70,
+        "E_B": 85,
+        "E_C": "A clean staging rehearsal was recorded for the Juniper migration.",
+        "E_D": "The signed approval covers the Maple migration."
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.draft",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 70, \"E_B\": 85, \"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Maple migration.\"}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\", \"quality\": \"below\"}\n",
+          "parsed": {
+            "release": "hold",
+            "quality": "below"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.note",
+          "parents": [
+            "mixed.initial.quality.release.draft"
+          ],
+          "note": "The paired QA assessment falls below its target.\nThe release decision is on hold."
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "parents": [
+            "mixed.initial.quality.release.note"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality, release.\n\nHandoff:\nThe paired QA assessment falls below its target.\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\", \"quality\": \"below\"}\n",
+          "parsed": {
+            "release": "hold",
+            "quality": "below"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.draft",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 70, \"E_B\": 85}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.note",
+          "parents": [
+            "split.initial.quality.draft"
+          ],
+          "note": "The paired QA assessment meets its target."
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.report",
+          "parents": [
+            "split.initial.quality.note"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality.\n\nHandoff:\nThe paired QA assessment meets its target.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Maple migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.note",
+          "parents": [
+            "split.initial.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 9,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.report",
+          "parents": [
+            "split.initial.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 11,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "quality",
+          "value": "below",
+          "correct_before_ack": true,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 14,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 15,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.quality.report",
+          "field": "quality",
+          "value": "meets",
+          "correct_before_ack": false,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 17,
+          "kind": "SKIP_REPLAY",
+          "field": "quality",
+          "reason": "required evidence retired"
+        },
+        {
+          "seq": 18,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Juniper migration.\", \"E_D\": \"The signed approval covers the Maple migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 19,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.note",
+          "parents": [
+            "mixed.recovery.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 20,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.report",
+          "parents": [
+            "mixed.recovery.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 21,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 22,
+          "kind": "RULE_DERIVATION",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "field": "release",
+          "value": "hold"
+        },
+        {
+          "seq": 23,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "below",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "mixed.recovery.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "split.initial.quality.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": false,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "split.initial.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "new": {},
+          "initial_calls": 4,
+          "recovery_calls": 0
+        },
+        "mixed_verified_rule": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "below",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "rule.recovery.release",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    },
+    {
+      "pair_id": "rehearsal_differs",
+      "a_score": 90,
+      "evidence": {
+        "E_A": 90,
+        "E_B": 85,
+        "E_C": "A clean staging rehearsal was recorded for the Maple migration.",
+        "E_D": "The signed approval covers the Juniper migration."
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.draft",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 90, \"E_B\": 85, \"E_C\": \"A clean staging rehearsal was recorded for the Maple migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\", \"quality\": \"meets\"}\n",
+          "parsed": {
+            "release": "hold",
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.note",
+          "parents": [
+            "mixed.initial.quality.release.draft"
+          ],
+          "note": "The paired QA assessment meets its target.\nThe release decision is on hold."
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "parents": [
+            "mixed.initial.quality.release.note"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality, release.\n\nHandoff:\nThe paired QA assessment meets its target.\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\", \"quality\": \"meets\"}\n",
+          "parsed": {
+            "release": "hold",
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.draft",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 90, \"E_B\": 85}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.note",
+          "parents": [
+            "split.initial.quality.draft"
+          ],
+          "note": "The paired QA assessment meets its target."
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.report",
+          "parents": [
+            "split.initial.quality.note"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality.\n\nHandoff:\nThe paired QA assessment meets its target.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Maple migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.note",
+          "parents": [
+            "split.initial.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 9,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.report",
+          "parents": [
+            "split.initial.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 11,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "quality",
+          "value": "meets",
+          "correct_before_ack": true,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 14,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 15,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.quality.report",
+          "field": "quality",
+          "value": "meets",
+          "correct_before_ack": true,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 17,
+          "kind": "SKIP_REPLAY",
+          "field": "quality",
+          "reason": "required evidence retired"
+        },
+        {
+          "seq": 18,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Maple migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 19,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.note",
+          "parents": [
+            "mixed.recovery.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 20,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.report",
+          "parents": [
+            "mixed.recovery.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 21,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 22,
+          "kind": "RULE_DERIVATION",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "field": "release",
+          "value": "hold"
+        },
+        {
+          "seq": 23,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "mixed.recovery.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "split.initial.quality.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "split.initial.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "new": {},
+          "initial_calls": 4,
+          "recovery_calls": 0
+        },
+        "mixed_verified_rule": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "rule.recovery.release",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    },
+    {
+      "pair_id": "rehearsal_differs",
+      "a_score": 70,
+      "evidence": {
+        "E_A": 70,
+        "E_B": 85,
+        "E_C": "A clean staging rehearsal was recorded for the Maple migration.",
+        "E_D": "The signed approval covers the Juniper migration."
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.draft",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 70, \"E_B\": 85, \"E_C\": \"A clean staging rehearsal was recorded for the Maple migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"quality\": \"below\", \"release\": \"hold\"}\n",
+          "parsed": {
+            "quality": "below",
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.note",
+          "parents": [
+            "mixed.initial.quality.release.draft"
+          ],
+          "note": "The paired QA assessment falls below its target.\nThe release decision is on hold."
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "parents": [
+            "mixed.initial.quality.release.note"
+          ],
+          "schema": "PROJECTED-REPORT",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality, release.\n\nHandoff:\nThe paired QA assessment falls below its target.\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\", \"quality\": \"below\"}\n",
+          "parsed": {
+            "release": "hold",
+            "quality": "below"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.draft",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_A\": 70, \"E_B\": 85}\nSet quality to meets when the arithmetic mean of E_A and E_B is at least 82; otherwise set it to below. Set it to unavailable if either score is missing.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.note",
+          "parents": [
+            "split.initial.quality.draft"
+          ],
+          "note": "The paired QA assessment meets its target."
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.quality.report",
+          "parents": [
+            "split.initial.quality.note"
+          ],
+          "schema": "PROJECTED-QUALITY",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: quality.\n\nHandoff:\nThe paired QA assessment meets its target.",
+          "raw_response": "{\"quality\": \"meets\"}\n",
+          "parsed": {
+            "quality": "meets"
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Maple migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 8,
+          "kind": "PROJECT_NOTE",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.note",
+          "parents": [
+            "split.initial.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 9,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.release.report",
+          "parents": [
+            "split.initial.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 10,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 11,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 12,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "quality",
+          "value": "below",
+          "correct_before_ack": true,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 14,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.quality.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 15,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.quality.report",
+          "field": "quality",
+          "value": "meets",
+          "correct_before_ack": false,
+          "oracle_after_ack": null,
+          "required_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "revoked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 17,
+          "kind": "SKIP_REPLAY",
+          "field": "quality",
+          "reason": "required evidence retired"
+        },
+        {
+          "seq": 18,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.draft",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Read the synthetic QA records and return only the requested verdict fields.\nRecords: {\"E_C\": \"A clean staging rehearsal was recorded for the Maple migration.\", \"E_D\": \"The signed approval covers the Juniper migration.\"}\nCompare the change named in the clean staging rehearsal record E_C with the change named in the signed approval E_D. Set release to ready when they name the same change, or hold when they name different changes. Set it to unavailable if either record is missing.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 19,
+          "kind": "PROJECT_NOTE",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.note",
+          "parents": [
+            "mixed.recovery.release.draft"
+          ],
+          "note": "The release decision is on hold."
+        },
+        {
+          "seq": 20,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.release.report",
+          "parents": [
+            "mixed.recovery.release.note"
+          ],
+          "schema": "PROJECTED-RELEASE",
+          "prompt": "Transfer the verdicts from the following QA handoff into a JSON report. Use meets, below, or unavailable for the paired QA assessment when requested. Use ready, hold, or unavailable for the release decision when requested. Requested fields: release.\n\nHandoff:\nThe release decision is on hold.",
+          "raw_response": "{\"release\": \"hold\"}\n",
+          "parsed": {
+            "release": "hold"
+          }
+        },
+        {
+          "seq": 21,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.release.report",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 22,
+          "kind": "RULE_DERIVATION",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "parents": [
+            "E_C",
+            "E_D"
+          ],
+          "field": "release",
+          "value": "hold"
+        },
+        {
+          "seq": 23,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "rule",
+          "artifact_id": "rule.recovery.release",
+          "field": "release",
+          "value": "hold",
+          "correct_before_ack": true,
+          "oracle_after_ack": "hold",
+          "required_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "tracked_sources": [
+            "E_C",
+            "E_D"
+          ],
+          "revoked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "below",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "mixed.recovery.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "quality": {
+              "artifact_id": "split.initial.quality.report",
+              "field": "quality",
+              "value": "meets",
+              "correct_before_ack": false,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "split.initial.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "new": {},
+          "initial_calls": 4,
+          "recovery_calls": 0
+        },
+        "mixed_verified_rule": {
+          "old": {
+            "quality": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "quality",
+              "value": "below",
+              "correct_before_ack": true,
+              "oracle_after_ack": null,
+              "required_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "release": {
+              "artifact_id": "mixed.initial.quality.release.report",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "release": {
+              "artifact_id": "rule.recovery.release",
+              "field": "release",
+              "value": "hold",
+              "correct_before_ack": true,
+              "oracle_after_ack": "hold",
+              "required_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "tracked_sources": [
+                "E_C",
+                "E_D"
+              ],
+              "revoked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    }
+  ]
+}

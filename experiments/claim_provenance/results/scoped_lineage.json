@@ -1,0 +1,259 @@
+{
+  "policy": "preserve the old candidate only if none of its historical roots belongs to the cut",
+  "sqlite_version": "3.54.0",
+  "audit_pair": {
+    "acknowledged_retirement": "A@0",
+    "old": [
+      {
+        "candidate": "staged-from-A",
+        "offered_sources": [
+          0,
+          1
+        ],
+        "actual_reads": [
+          0
+        ],
+        "effect_sha256": "dc8619e8334f6bc898c097906dd22c02e3cf000bd3adc343e961a0abe209fa07",
+        "current_effect_eligible": true,
+        "original_reads_eligible": false
+      },
+      {
+        "candidate": "staged-from-B",
+        "offered_sources": [
+          0,
+          1
+        ],
+        "actual_reads": [
+          1
+        ],
+        "effect_sha256": "dc8619e8334f6bc898c097906dd22c02e3cf000bd3adc343e961a0abe209fa07",
+        "current_effect_eligible": true,
+        "original_reads_eligible": true
+      }
+    ],
+    "replay": {
+      "candidate": "rebuilt-from-B",
+      "offered_sources": [
+        0,
+        1
+      ],
+      "actual_reads": [
+        1
+      ],
+      "effect_sha256": "dc8619e8334f6bc898c097906dd22c02e3cf000bd3adc343e961a0abe209fa07"
+    }
+  },
+  "exhaustive_check": {
+    "group_sizes": [
+      3,
+      3
+    ],
+    "summary_cut_cases": 512,
+    "outcomes": {
+      "keep": 50,
+      "block": 231,
+      "read_audit": 231
+    },
+    "missing_audit": "block_unknown"
+  },
+  "workloads": [
+    {
+      "artifact_count": 1024,
+      "reads_per_artifact": 1,
+      "scope_cache_payload_bytes": 1024,
+      "packed_exact_cache_payload_bytes": 1024,
+      "audit_index_entries": 1024,
+      "cuts": [
+        {
+          "cut": "whole_scope",
+          "retired_roots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "old_candidates_blocked": 237,
+          "coarse_summary_false_blocks_without_audit": 0,
+          "cold_candidate_lookups": 0,
+          "cold_read_edges": 0,
+          "incomplete_audits": 0,
+          "capacity_only_blocks_without_audit": 0,
+          "indexed_exact_matching_edges": 237,
+          "summary_errors": 0,
+          "packed_exact_errors": 0
+        },
+        {
+          "cut": "one_root_after_refinement",
+          "retired_roots": [
+            0
+          ],
+          "old_candidates_blocked": 27,
+          "coarse_summary_false_blocks_without_audit": 210,
+          "cold_candidate_lookups": 237,
+          "cold_read_edges": 237,
+          "incomplete_audits": 0,
+          "capacity_only_blocks_without_audit": 0,
+          "indexed_exact_matching_edges": 27,
+          "summary_errors": 0,
+          "packed_exact_errors": 0
+        },
+        {
+          "cut": "all_but_one_live_in_each_of_two_scopes",
+          "retired_roots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "old_candidates_blocked": 393,
+          "coarse_summary_false_blocks_without_audit": 58,
+          "cold_candidate_lookups": 451,
+          "cold_read_edges": 451,
+          "incomplete_audits": 0,
+          "capacity_only_blocks_without_audit": 0,
+          "indexed_exact_matching_edges": 393,
+          "summary_errors": 0,
+          "packed_exact_errors": 0
+        },
+        {
+          "cut": "whole_scope_and_partial_neighbor",
+          "retired_roots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "old_candidates_blocked": 316,
+          "coarse_summary_false_blocks_without_audit": 135,
+          "cold_candidate_lookups": 214,
+          "cold_read_edges": 214,
+          "incomplete_audits": 0,
+          "capacity_only_blocks_without_audit": 0,
+          "indexed_exact_matching_edges": 316,
+          "summary_errors": 0,
+          "packed_exact_errors": 0
+        }
+      ]
+    },
+    {
+      "artifact_count": 1024,
+      "reads_per_artifact": 4,
+      "scope_cache_payload_bytes": 1024,
+      "packed_exact_cache_payload_bytes": 3072,
+      "audit_index_entries": 4096,
+      "cuts": [
+        {
+          "cut": "whole_scope",
+          "retired_roots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "old_candidates_blocked": 587,
+          "coarse_summary_false_blocks_without_audit": 0,
+          "cold_candidate_lookups": 0,
+          "cold_read_edges": 0,
+          "incomplete_audits": 0,
+          "capacity_only_blocks_without_audit": 0,
+          "indexed_exact_matching_edges": 907,
+          "summary_errors": 0,
+          "packed_exact_errors": 0
+        },
+        {
+          "cut": "one_root_after_refinement",
+          "retired_roots": [
+            0
+          ],
+          "old_candidates_blocked": 97,
+          "coarse_summary_false_blocks_without_audit": 490,
+          "cold_candidate_lookups": 587,
+          "cold_read_edges": 2348,
+          "incomplete_audits": 0,
+          "capacity_only_blocks_without_audit": 0,
+          "indexed_exact_matching_edges": 97,
+          "summary_errors": 0,
+          "packed_exact_errors": 0
+        },
+        {
+          "cut": "all_but_one_live_in_each_of_two_scopes",
+          "retired_roots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "old_candidates_blocked": 734,
+          "coarse_summary_false_blocks_without_audit": 49,
+          "cold_candidate_lookups": 526,
+          "cold_read_edges": 2104,
+          "incomplete_audits": 0,
+          "capacity_only_blocks_without_audit": 257,
+          "indexed_exact_matching_edges": 1551,
+          "summary_errors": 0,
+          "packed_exact_errors": 0
+        },
+        {
+          "cut": "whole_scope_and_partial_neighbor",
+          "retired_roots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "old_candidates_blocked": 676,
+          "coarse_summary_false_blocks_without_audit": 107,
+          "cold_candidate_lookups": 196,
+          "cold_read_edges": 784,
+          "incomplete_audits": 0,
+          "capacity_only_blocks_without_audit": 0,
+          "indexed_exact_matching_edges": 1226,
+          "summary_errors": 0,
+          "packed_exact_errors": 0
+        }
+      ]
+    }
+  ]
+}

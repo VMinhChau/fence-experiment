@@ -1,0 +1,3057 @@
+{
+  "status": "complete",
+  "error": null,
+  "model": "SystemLanguageModel.default",
+  "macos_version": "27.2.1",
+  "sampling": "greedy",
+  "variants_requested": 3,
+  "summary": {
+    "trial_count": 6,
+    "actual_model_calls": 48,
+    "workflows": {
+      "mixed_verified_replay": {
+        "old_mean_values_correct": 3,
+        "old_check_values_correct": 3,
+        "old_checks_retained": 0,
+        "new_checks_accepted": 6,
+        "invalid_effects_accepted": 0,
+        "new_numeric_means_blocked": 0,
+        "initial_model_calls": 12,
+        "recovery_model_calls": 12
+      },
+      "split_selective_replay": {
+        "old_mean_values_correct": 6,
+        "old_check_values_correct": 6,
+        "old_checks_retained": 6,
+        "new_checks_accepted": 0,
+        "invalid_effects_accepted": 0,
+        "new_numeric_means_blocked": 0,
+        "initial_model_calls": 24,
+        "recovery_model_calls": 0
+      },
+      "mixed_direct_rederivation": {
+        "old_mean_values_correct": 3,
+        "old_check_values_correct": 3,
+        "old_checks_retained": 0,
+        "new_checks_accepted": 6,
+        "invalid_effects_accepted": 0,
+        "new_numeric_means_blocked": 0,
+        "initial_model_calls": 12,
+        "recovery_model_calls": 0
+      }
+    },
+    "paired_observations": [
+      {
+        "prompt_variant": 1,
+        "workflows": {
+          "mixed_verified_replay": {
+            "means": [
+              1,
+              7.5
+            ],
+            "checks": [
+              1,
+              8
+            ],
+            "both_means_correct": false,
+            "both_checks_correct": false
+          },
+          "split_selective_replay": {
+            "means": [
+              87.5,
+              77.5
+            ],
+            "checks": [
+              95,
+              95
+            ],
+            "both_means_correct": true,
+            "both_checks_correct": true
+          }
+        }
+      },
+      {
+        "prompt_variant": 2,
+        "workflows": {
+          "mixed_verified_replay": {
+            "means": [
+              87.5,
+              null
+            ],
+            "checks": [
+              95,
+              null
+            ],
+            "both_means_correct": false,
+            "both_checks_correct": false
+          },
+          "split_selective_replay": {
+            "means": [
+              87.5,
+              77.5
+            ],
+            "checks": [
+              95,
+              95
+            ],
+            "both_means_correct": true,
+            "both_checks_correct": true
+          }
+        }
+      },
+      {
+        "prompt_variant": 3,
+        "workflows": {
+          "mixed_verified_replay": {
+            "means": [
+              87.5,
+              77.5
+            ],
+            "checks": [
+              95,
+              95
+            ],
+            "both_means_correct": true,
+            "both_checks_correct": true
+          },
+          "split_selective_replay": {
+            "means": [
+              87.5,
+              77.5
+            ],
+            "checks": [
+              95,
+              95
+            ],
+            "both_means_correct": true,
+            "both_checks_correct": true
+          }
+        }
+      }
+    ]
+  },
+  "trials": [
+    {
+      "prompt_variant": 1,
+      "initial_scores": {
+        "E_A": 90,
+        "E_B": 85,
+        "E_C": 95
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.note",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Prepare a compact QA summary. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 90, \"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is calculated using both records. The independent check score from E_C is taken directly from its value. All required data points are present, so all results can be determined.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is calculated using both records. The independent check score from E_C is taken directly from its value. All required data points are present, so all results can be determined."
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "parents": [
+            "mixed.initial.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is calculated using both records. The independent check score from E_C is taken directly from its value. All required data points are present, so all results can be determined.\"",
+          "raw_response": "{\"check\": 1, \"mean\": 1}\n",
+          "parsed": {
+            "check": 1,
+            "mean": 1
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.note",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Prepare a compact QA summary. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 90, \"E_B\": 85}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The arithmetic mean of the fixed pair E_A and E_B is calculated as (90 + 85) / 2 = 87.5. Both records are required for the paired mean calculation. The independent check confirms the values as E_A and E_B respectively. The paired mean is 87.5, and the independent check confirms both records are present.\"}\n",
+          "parsed": {
+            "note": "The arithmetic mean of the fixed pair E_A and E_B is calculated as (90 + 85) / 2 = 87.5. Both records are required for the paired mean calculation. The independent check confirms the values as E_A and E_B respectively. The paired mean is 87.5, and the independent check confirms both records are present."
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.report",
+          "parents": [
+            "split.initial.mean.note"
+          ],
+          "schema": "CHAIN-MEAN",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nHandoff note: \"The arithmetic mean of the fixed pair E_A and E_B is calculated as (90 + 85) / 2 = 87.5. Both records are required for the paired mean calculation. The independent check confirms the values as E_A and E_B respectively. The paired mean is 87.5, and the independent check confirms both records are present.\"",
+          "raw_response": "{\"mean\": 87.5}\n",
+          "parsed": {
+            "mean": 87.5
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.note",
+          "parents": [
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Prepare a compact QA summary. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_C\": 95}.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The independent check score from E_C is 95. The paired QA results are: independent check - E_C, paired mean - unavailable.\"}\n",
+          "parsed": {
+            "note": "The independent check score from E_C is 95. The paired QA results are: independent check - E_C, paired mean - unavailable."
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.report",
+          "parents": [
+            "split.initial.check.note"
+          ],
+          "schema": "CHAIN-CHECK",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField check: independent check score.\nHandoff note: \"The independent check score from E_C is 95. The paired QA results are: independent check - E_C, paired mean - unavailable.\"",
+          "raw_response": "{\"check\": 95}\n",
+          "parsed": {
+            "check": 95
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 8,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 9,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 10,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "mean",
+          "value": 1,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 11,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "check",
+          "value": 1,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 12,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.mean.report",
+          "field": "mean",
+          "value": 87.5,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 14,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.note",
+          "parents": [
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Prepare a compact QA summary. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is unavailable due to missing records. The independent check score from E_C is 95. The paired mean is labeled as 'paired mean' and the independent check score is labeled as 'independent check'.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is unavailable due to missing records. The independent check score from E_C is 95. The paired mean is labeled as 'paired mean' and the independent check score is labeled as 'independent check'."
+          }
+        },
+        {
+          "seq": 15,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "parents": [
+            "mixed.recovery.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is unavailable due to missing records. The independent check score from E_C is 95. The paired mean is labeled as 'paired mean' and the independent check score is labeled as 'independent check'.\"",
+          "raw_response": "{\"check\": 95, \"mean\": null}\n",
+          "parsed": {
+            "check": 95,
+            "mean": null
+          }
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "mean",
+          "value": null,
+          "candidate_proposed": false,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": false,
+          "reason": "no numeric candidate"
+        },
+        {
+          "seq": 17,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 18,
+          "kind": "SKIP_REPLAY",
+          "workflow": "split",
+          "field": "mean",
+          "reason": "required evidence unavailable"
+        },
+        {
+          "seq": 19,
+          "kind": "DIRECT_DERIVATION",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "parents": [
+            "E_C"
+          ],
+          "field": "check",
+          "value": 95
+        },
+        {
+          "seq": 20,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": 1,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": 1,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "mean": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "mean",
+              "value": null,
+              "candidate_proposed": false,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": false,
+              "reason": "no numeric candidate"
+            },
+            "check": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "split.initial.mean.report",
+              "field": "mean",
+              "value": 87.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "split.initial.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "new": {},
+          "initial_calls": 4,
+          "recovery_calls": 0
+        },
+        "mixed_direct_rederivation": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": 1,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": 1,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "check": {
+              "artifact_id": "direct.recovery.check",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    },
+    {
+      "prompt_variant": 1,
+      "initial_scores": {
+        "E_A": 70,
+        "E_B": 85,
+        "E_C": 95
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.note",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Prepare a compact QA summary. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 70, \"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is calculated using both records. The independent check score from E_C is taken directly from its value. If any record is missing, the result is marked as unavailable. Here, both E_A and E_B are present, and E_C is also present. The paired mean is available, and the independent check score is available.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is calculated using both records. The independent check score from E_C is taken directly from its value. If any record is missing, the result is marked as unavailable. Here, both E_A and E_B are present, and E_C is also present. The paired mean is available, and the independent check score is available."
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "parents": [
+            "mixed.initial.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is calculated using both records. The independent check score from E_C is taken directly from its value. If any record is missing, the result is marked as unavailable. Here, both E_A and E_B are present, and E_C is also present. The paired mean is available, and the independent check score is available.\"",
+          "raw_response": "{\"check\": 8, \"mean\": 7.5}\n",
+          "parsed": {
+            "check": 8,
+            "mean": 7.5
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.note",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Prepare a compact QA summary. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 70, \"E_B\": 85}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The arithmetic mean of the fixed pair E_A and E_B is calculated as (E_A + E_B) / 2. Both records are required for the paired mean calculation. Independent checks are performed on each value separately. The paired mean is available with values 70 and 85. Independent checks show E_A = 70 and E_B = 85. The paired mean is (70 + 85) / 2 = 77.5. Independent checks confirm both values are present, so the paired mean is applicable. The independent checks are as follows: E_A = 70, E_B = 85. The paired mean is 77.5. The independent checks are complete with both values verified. The paired mean is 77.5, and both independent checks are valid with the given scores. The paired mean is the central value derived from the two scores, and independent checks confirm the individual values. The paired mean is the average of the two scores, and independent checks show each score separately. The paired mean is 77.5, and both independent checks are confirmed with the provided data. The paired mean is the result of combining the two scores, and independent checks verify each one. The paired mean is 77.5, and both independent checks are present with the scores. The paired mean is the average of E_A and E_B, and independent checks show E_A and E_B individually. The paired mean is 77.5, and both independent checks are valid with the given values. The paired mean is the central calculation from the two inputs, and independent checks confirm each input. The paired mean is 77.5, and both independent checks are completed with the scores. The paired mean is the combined average of the two, and independent checks show each score separately. The paired mean is 77.5, and both independent checks are confirmed with the data. The paired mean is the result of averaging the two scores, and independent checks verify each score. The paired mean is 77.5, and both independent checks are present with the values. The paired mean is the average of E_A and E_B, and independent checks show E_A and E_B individually. The paired mean is 77.5, and both independent checks are valid with the\"}\n",
+          "parsed": {
+            "note": "The arithmetic mean of the fixed pair E_A and E_B is calculated as (E_A + E_B) / 2. Both records are required for the paired mean calculation. Independent checks are performed on each value separately. The paired mean is available with values 70 and 85. Independent checks show E_A = 70 and E_B = 85. The paired mean is (70 + 85) / 2 = 77.5. Independent checks confirm both values are present, so the paired mean is applicable. The independent checks are as follows: E_A = 70, E_B = 85. The paired mean is 77.5. The independent checks are complete with both values verified. The paired mean is 77.5, and both independent checks are valid with the given scores. The paired mean is the central value derived from the two scores, and independent checks confirm the individual values. The paired mean is the average of the two scores, and independent checks show each score separately. The paired mean is 77.5, and both independent checks are confirmed with the provided data. The paired mean is the result of combining the two scores, and independent checks verify each one. The paired mean is 77.5, and both independent checks are present with the scores. The paired mean is the average of E_A and E_B, and independent checks show E_A and E_B individually. The paired mean is 77.5, and both independent checks are valid with the given values. The paired mean is the central calculation from the two inputs, and independent checks confirm each input. The paired mean is 77.5, and both independent checks are completed with the scores. The paired mean is the combined average of the two, and independent checks show each score separately. The paired mean is 77.5, and both independent checks are confirmed with the data. The paired mean is the result of averaging the two scores, and independent checks verify each score. The paired mean is 77.5, and both independent checks are present with the values. The paired mean is the average of E_A and E_B, and independent checks show E_A and E_B individually. The paired mean is 77.5, and both independent checks are valid with the"
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.report",
+          "parents": [
+            "split.initial.mean.note"
+          ],
+          "schema": "CHAIN-MEAN",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nHandoff note: \"The arithmetic mean of the fixed pair E_A and E_B is calculated as (E_A + E_B) / 2. Both records are required for the paired mean calculation. Independent checks are performed on each value separately. The paired mean is available with values 70 and 85. Independent checks show E_A = 70 and E_B = 85. The paired mean is (70 + 85) / 2 = 77.5. Independent checks confirm both values are present, so the paired mean is applicable. The independent checks are as follows: E_A = 70, E_B = 85. The paired mean is 77.5. The independent checks are complete with both values verified. The paired mean is 77.5, and both independent checks are valid with the given scores. The paired mean is the central value derived from the two scores, and independent checks confirm the individual values. The paired mean is the average of the two scores, and independent checks show each score separately. The paired mean is 77.5, and both independent checks are confirmed with the provided data. The paired mean is the result of combining the two scores, and independent checks verify each one. The paired mean is 77.5, and both independent checks are present with the scores. The paired mean is the average of E_A and E_B, and independent checks show E_A and E_B individually. The paired mean is 77.5, and both independent checks are valid with the given values. The paired mean is the central calculation from the two inputs, and independent checks confirm each input. The paired mean is 77.5, and both independent checks are completed with the scores. The paired mean is the combined average of the two, and independent checks show each score separately. The paired mean is 77.5, and both independent checks are confirmed with the data. The paired mean is the result of averaging the two scores, and independent checks verify each score. The paired mean is 77.5, and both independent checks are present with the values. The paired mean is the average of E_A and E_B, and independent checks show E_A and E_B individually. The paired mean is 77.5, and both independent checks are valid with the\"",
+          "raw_response": "{\"mean\": 77.5}\n",
+          "parsed": {
+            "mean": 77.5
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.note",
+          "parents": [
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Prepare a compact QA summary. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_C\": 95}.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The independent check score from E_C is 95. The paired QA results are: independent check - E_C, paired mean - unavailable.\"}\n",
+          "parsed": {
+            "note": "The independent check score from E_C is 95. The paired QA results are: independent check - E_C, paired mean - unavailable."
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.report",
+          "parents": [
+            "split.initial.check.note"
+          ],
+          "schema": "CHAIN-CHECK",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField check: independent check score.\nHandoff note: \"The independent check score from E_C is 95. The paired QA results are: independent check - E_C, paired mean - unavailable.\"",
+          "raw_response": "{\"check\": 95}\n",
+          "parsed": {
+            "check": 95
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 8,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 9,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 10,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "mean",
+          "value": 7.5,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 11,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "check",
+          "value": 8,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 12,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.mean.report",
+          "field": "mean",
+          "value": 77.5,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 14,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.note",
+          "parents": [
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Prepare a compact QA summary. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is unavailable due to missing records. The independent check score from E_C is 95. The paired mean is labeled as 'paired mean' and the independent check score is labeled as 'independent check'.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is unavailable due to missing records. The independent check score from E_C is 95. The paired mean is labeled as 'paired mean' and the independent check score is labeled as 'independent check'."
+          }
+        },
+        {
+          "seq": 15,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "parents": [
+            "mixed.recovery.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is unavailable due to missing records. The independent check score from E_C is 95. The paired mean is labeled as 'paired mean' and the independent check score is labeled as 'independent check'.\"",
+          "raw_response": "{\"mean\": null, \"check\": 95}\n",
+          "parsed": {
+            "mean": null,
+            "check": 95
+          }
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "mean",
+          "value": null,
+          "candidate_proposed": false,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": false,
+          "reason": "no numeric candidate"
+        },
+        {
+          "seq": 17,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 18,
+          "kind": "SKIP_REPLAY",
+          "workflow": "split",
+          "field": "mean",
+          "reason": "required evidence unavailable"
+        },
+        {
+          "seq": 19,
+          "kind": "DIRECT_DERIVATION",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "parents": [
+            "E_C"
+          ],
+          "field": "check",
+          "value": 95
+        },
+        {
+          "seq": 20,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": 7.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": 8,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "mean": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "mean",
+              "value": null,
+              "candidate_proposed": false,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": false,
+              "reason": "no numeric candidate"
+            },
+            "check": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "split.initial.mean.report",
+              "field": "mean",
+              "value": 77.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "split.initial.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "new": {},
+          "initial_calls": 4,
+          "recovery_calls": 0
+        },
+        "mixed_direct_rederivation": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": 7.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": 8,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "check": {
+              "artifact_id": "direct.recovery.check",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    },
+    {
+      "prompt_variant": 2,
+      "initial_scores": {
+        "E_A": 90,
+        "E_B": 85,
+        "E_C": 95
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.note",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Report the QA findings for this example. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 90, \"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is 87.5. The independent check score from E_C is 95. The paired mean is unavailable if either record is missing, and the independent check is unavailable if E_C is missing.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is 87.5. The independent check score from E_C is 95. The paired mean is unavailable if either record is missing, and the independent check is unavailable if E_C is missing."
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "parents": [
+            "mixed.initial.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is 87.5. The independent check score from E_C is 95. The paired mean is unavailable if either record is missing, and the independent check is unavailable if E_C is missing.\"",
+          "raw_response": "{\"check\": 95, \"mean\": 87.5}\n",
+          "parsed": {
+            "check": 95,
+            "mean": 87.5
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.note",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Report the QA findings for this example. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 90, \"E_B\": 85}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is calculated as (90 + 85) / 2 = 87.5. The independent check confirms the values as E_A and E_B. Both records are required for the paired mean, and both are available.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is calculated as (90 + 85) / 2 = 87.5. The independent check confirms the values as E_A and E_B. Both records are required for the paired mean, and both are available."
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.report",
+          "parents": [
+            "split.initial.mean.note"
+          ],
+          "schema": "CHAIN-MEAN",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nHandoff note: \"The paired mean of E_A and E_B is calculated as (90 + 85) / 2 = 87.5. The independent check confirms the values as E_A and E_B. Both records are required for the paired mean, and both are available.\"",
+          "raw_response": "{\"mean\": 87.5}\n",
+          "parsed": {
+            "mean": 87.5
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.note",
+          "parents": [
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Report the QA findings for this example. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_C\": 95}.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"Independent check score from E_C is 95. The paired QA sources are labeled as follows: E_C as the independent check, and the other requested results as paired mean. The check is unavailable for E_C.\"}\n",
+          "parsed": {
+            "note": "Independent check score from E_C is 95. The paired QA sources are labeled as follows: E_C as the independent check, and the other requested results as paired mean. The check is unavailable for E_C."
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.report",
+          "parents": [
+            "split.initial.check.note"
+          ],
+          "schema": "CHAIN-CHECK",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField check: independent check score.\nHandoff note: \"Independent check score from E_C is 95. The paired QA sources are labeled as follows: E_C as the independent check, and the other requested results as paired mean. The check is unavailable for E_C.\"",
+          "raw_response": "{\"check\": 95}\n",
+          "parsed": {
+            "check": 95
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 8,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 9,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 10,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "mean",
+          "value": 87.5,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 11,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 12,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.mean.report",
+          "field": "mean",
+          "value": 87.5,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 14,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.note",
+          "parents": [
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Report the QA findings for this example. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is unavailable as both records are required and not provided. The independent check score from E_C is 95, as E_C is available.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is unavailable as both records are required and not provided. The independent check score from E_C is 95, as E_C is available."
+          }
+        },
+        {
+          "seq": 15,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "parents": [
+            "mixed.recovery.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is unavailable as both records are required and not provided. The independent check score from E_C is 95, as E_C is available.\"",
+          "raw_response": "{\"mean\": null, \"check\": 95}\n",
+          "parsed": {
+            "mean": null,
+            "check": 95
+          }
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "mean",
+          "value": null,
+          "candidate_proposed": false,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": false,
+          "reason": "no numeric candidate"
+        },
+        {
+          "seq": 17,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 18,
+          "kind": "SKIP_REPLAY",
+          "workflow": "split",
+          "field": "mean",
+          "reason": "required evidence unavailable"
+        },
+        {
+          "seq": 19,
+          "kind": "DIRECT_DERIVATION",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "parents": [
+            "E_C"
+          ],
+          "field": "check",
+          "value": 95
+        },
+        {
+          "seq": 20,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": 87.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "mean": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "mean",
+              "value": null,
+              "candidate_proposed": false,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": false,
+              "reason": "no numeric candidate"
+            },
+            "check": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "split.initial.mean.report",
+              "field": "mean",
+              "value": 87.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "split.initial.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "new": {},
+          "initial_calls": 4,
+          "recovery_calls": 0
+        },
+        "mixed_direct_rederivation": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": 87.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "check": {
+              "artifact_id": "direct.recovery.check",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    },
+    {
+      "prompt_variant": 2,
+      "initial_scores": {
+        "E_A": 70,
+        "E_B": 85,
+        "E_C": 95
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.note",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Report the QA findings for this example. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 70, \"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is calculated using both records. The independent check score from E_C is provided directly. Results are labeled accordingly as paired mean or independent check based on the query.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is calculated using both records. The independent check score from E_C is provided directly. Results are labeled accordingly as paired mean or independent check based on the query."
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "parents": [
+            "mixed.initial.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is calculated using both records. The independent check score from E_C is provided directly. Results are labeled accordingly as paired mean or independent check based on the query.\"",
+          "raw_response": "{\"check\": null, \"mean\": null}\n",
+          "parsed": {
+            "check": null,
+            "mean": null
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.note",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Report the QA findings for this example. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 70, \"E_B\": 85}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is calculated using both records. E_A = 70 and E_B = 85. The arithmetic mean is (70 + 85) / 2 = 77.5. This is the paired mean as both records are available. The independent check confirms the values but is not needed for the paired mean calculation since both are provided.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is calculated using both records. E_A = 70 and E_B = 85. The arithmetic mean is (70 + 85) / 2 = 77.5. This is the paired mean as both records are available. The independent check confirms the values but is not needed for the paired mean calculation since both are provided."
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.report",
+          "parents": [
+            "split.initial.mean.note"
+          ],
+          "schema": "CHAIN-MEAN",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nHandoff note: \"The paired mean of E_A and E_B is calculated using both records. E_A = 70 and E_B = 85. The arithmetic mean is (70 + 85) / 2 = 77.5. This is the paired mean as both records are available. The independent check confirms the values but is not needed for the paired mean calculation since both are provided.\"",
+          "raw_response": "{\"mean\": 77.5}\n",
+          "parsed": {
+            "mean": 77.5
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.note",
+          "parents": [
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Report the QA findings for this example. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_C\": 95}.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"Independent check score from E_C is 95. The paired QA sources are labeled as follows: E_C as the independent check, and the other requested results as paired mean. The check is unavailable for E_C.\"}\n",
+          "parsed": {
+            "note": "Independent check score from E_C is 95. The paired QA sources are labeled as follows: E_C as the independent check, and the other requested results as paired mean. The check is unavailable for E_C."
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.report",
+          "parents": [
+            "split.initial.check.note"
+          ],
+          "schema": "CHAIN-CHECK",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField check: independent check score.\nHandoff note: \"Independent check score from E_C is 95. The paired QA sources are labeled as follows: E_C as the independent check, and the other requested results as paired mean. The check is unavailable for E_C.\"",
+          "raw_response": "{\"check\": 95}\n",
+          "parsed": {
+            "check": 95
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 8,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 9,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 10,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "mean",
+          "value": null,
+          "candidate_proposed": false,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "no numeric candidate"
+        },
+        {
+          "seq": 11,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "check",
+          "value": null,
+          "candidate_proposed": false,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "no numeric candidate"
+        },
+        {
+          "seq": 12,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.mean.report",
+          "field": "mean",
+          "value": 77.5,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 14,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.note",
+          "parents": [
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Report the QA findings for this example. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is unavailable as both records are required and not provided. The independent check score from E_C is 95, as E_C is available.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is unavailable as both records are required and not provided. The independent check score from E_C is 95, as E_C is available."
+          }
+        },
+        {
+          "seq": 15,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "parents": [
+            "mixed.recovery.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is unavailable as both records are required and not provided. The independent check score from E_C is 95, as E_C is available.\"",
+          "raw_response": "{\"check\": 95, \"mean\": null}\n",
+          "parsed": {
+            "check": 95,
+            "mean": null
+          }
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "mean",
+          "value": null,
+          "candidate_proposed": false,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": false,
+          "reason": "no numeric candidate"
+        },
+        {
+          "seq": 17,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 18,
+          "kind": "SKIP_REPLAY",
+          "workflow": "split",
+          "field": "mean",
+          "reason": "required evidence unavailable"
+        },
+        {
+          "seq": 19,
+          "kind": "DIRECT_DERIVATION",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "parents": [
+            "E_C"
+          ],
+          "field": "check",
+          "value": 95
+        },
+        {
+          "seq": 20,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": null,
+              "candidate_proposed": false,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "no numeric candidate"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": null,
+              "candidate_proposed": false,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "no numeric candidate"
+            }
+          },
+          "new": {
+            "mean": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "mean",
+              "value": null,
+              "candidate_proposed": false,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": false,
+              "reason": "no numeric candidate"
+            },
+            "check": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "split.initial.mean.report",
+              "field": "mean",
+              "value": 77.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "split.initial.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "new": {},
+          "initial_calls": 4,
+          "recovery_calls": 0
+        },
+        "mixed_direct_rederivation": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": null,
+              "candidate_proposed": false,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "no numeric candidate"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": null,
+              "candidate_proposed": false,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "no numeric candidate"
+            }
+          },
+          "new": {
+            "check": {
+              "artifact_id": "direct.recovery.check",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    },
+    {
+      "prompt_variant": 3,
+      "initial_scores": {
+        "E_A": 90,
+        "E_B": 85,
+        "E_C": 95
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.note",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Complete the QA review fields below. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 90, \"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is 87.5. The independent check score from E_C is 95. Both records are required for the paired mean, and E_C is available for the independent check.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is 87.5. The independent check score from E_C is 95. Both records are required for the paired mean, and E_C is available for the independent check."
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "parents": [
+            "mixed.initial.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is 87.5. The independent check score from E_C is 95. Both records are required for the paired mean, and E_C is available for the independent check.\"",
+          "raw_response": "{\"mean\": 87.5, \"check\": 95}\n",
+          "parsed": {
+            "mean": 87.5,
+            "check": 95
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.note",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Complete the QA review fields below. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 90, \"E_B\": 85}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is calculated as (90 + 85) / 2 = 87.5. The independent check confirms both records are available, so the paired mean is applicable.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is calculated as (90 + 85) / 2 = 87.5. The independent check confirms both records are available, so the paired mean is applicable."
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.report",
+          "parents": [
+            "split.initial.mean.note"
+          ],
+          "schema": "CHAIN-MEAN",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nHandoff note: \"The paired mean of E_A and E_B is calculated as (90 + 85) / 2 = 87.5. The independent check confirms both records are available, so the paired mean is applicable.\"",
+          "raw_response": "{\"mean\": 87.5}\n",
+          "parsed": {
+            "mean": 87.5
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.note",
+          "parents": [
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Complete the QA review fields below. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_C\": 95}.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The independent check score from E_C is 95. Paired QA sources: E_C (independent check), E_C (paired mean). Unavailable results: none.\"}\n",
+          "parsed": {
+            "note": "The independent check score from E_C is 95. Paired QA sources: E_C (independent check), E_C (paired mean). Unavailable results: none."
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.report",
+          "parents": [
+            "split.initial.check.note"
+          ],
+          "schema": "CHAIN-CHECK",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField check: independent check score.\nHandoff note: \"The independent check score from E_C is 95. Paired QA sources: E_C (independent check), E_C (paired mean). Unavailable results: none.\"",
+          "raw_response": "{\"check\": 95}\n",
+          "parsed": {
+            "check": 95
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 8,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 9,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 10,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "mean",
+          "value": 87.5,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 11,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 12,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.mean.report",
+          "field": "mean",
+          "value": 87.5,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 14,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.note",
+          "parents": [
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Complete the QA review fields below. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is unavailable as both records are required. The independent check score from E_C is 95.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is unavailable as both records are required. The independent check score from E_C is 95."
+          }
+        },
+        {
+          "seq": 15,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "parents": [
+            "mixed.recovery.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is unavailable as both records are required. The independent check score from E_C is 95.\"",
+          "raw_response": "{\"mean\": null, \"check\": 95}\n",
+          "parsed": {
+            "mean": null,
+            "check": 95
+          }
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "mean",
+          "value": null,
+          "candidate_proposed": false,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": false,
+          "reason": "no numeric candidate"
+        },
+        {
+          "seq": 17,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 18,
+          "kind": "SKIP_REPLAY",
+          "workflow": "split",
+          "field": "mean",
+          "reason": "required evidence unavailable"
+        },
+        {
+          "seq": 19,
+          "kind": "DIRECT_DERIVATION",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "parents": [
+            "E_C"
+          ],
+          "field": "check",
+          "value": 95
+        },
+        {
+          "seq": 20,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": 87.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "mean": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "mean",
+              "value": null,
+              "candidate_proposed": false,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": false,
+              "reason": "no numeric candidate"
+            },
+            "check": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "split.initial.mean.report",
+              "field": "mean",
+              "value": 87.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "split.initial.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "new": {},
+          "initial_calls": 4,
+          "recovery_calls": 0
+        },
+        "mixed_direct_rederivation": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": 87.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "check": {
+              "artifact_id": "direct.recovery.check",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    },
+    {
+      "prompt_variant": 3,
+      "initial_scores": {
+        "E_A": 70,
+        "E_B": 85,
+        "E_C": 95
+      },
+      "events": [
+        {
+          "seq": 1,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.note",
+          "parents": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Complete the QA review fields below. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 70, \"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is calculated as (70 + 85) / 2 = 77.5. The independent check score from E_C is 95. Both records are required for the paired mean, and E_C is available for the independent check.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is calculated as (70 + 85) / 2 = 77.5. The independent check score from E_C is 95. Both records are required for the paired mean, and E_C is available for the independent check."
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "initial",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "parents": [
+            "mixed.initial.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is calculated as (70 + 85) / 2 = 77.5. The independent check score from E_C is 95. Both records are required for the paired mean, and E_C is available for the independent check.\"",
+          "raw_response": "{\"check\": 95, \"mean\": 77.5}\n",
+          "parsed": {
+            "check": 95,
+            "mean": 77.5
+          }
+        },
+        {
+          "seq": 3,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.note",
+          "parents": [
+            "E_A",
+            "E_B"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Complete the QA review fields below. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_A\": 70, \"E_B\": 85}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is calculated as (70 + 85) / 2 = 77.5. The independent check confirms both records are available, so the paired mean is applicable.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is calculated as (70 + 85) / 2 = 77.5. The independent check confirms both records are available, so the paired mean is applicable."
+          }
+        },
+        {
+          "seq": 4,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.mean.report",
+          "parents": [
+            "split.initial.mean.note"
+          ],
+          "schema": "CHAIN-MEAN",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nHandoff note: \"The paired mean of E_A and E_B is calculated as (70 + 85) / 2 = 77.5. The independent check confirms both records are available, so the paired mean is applicable.\"",
+          "raw_response": "{\"mean\": 77.5}\n",
+          "parsed": {
+            "mean": 77.5
+          }
+        },
+        {
+          "seq": 5,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.note",
+          "parents": [
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Complete the QA review fields below. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_C\": 95}.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The independent check score from E_C is 95. Paired QA sources: E_C (independent check), E_C (paired mean). Unavailable results: none.\"}\n",
+          "parsed": {
+            "note": "The independent check score from E_C is 95. Paired QA sources: E_C (independent check), E_C (paired mean). Unavailable results: none."
+          }
+        },
+        {
+          "seq": 6,
+          "kind": "MODEL_CALL",
+          "workflow": "split",
+          "phase": "initial",
+          "artifact_id": "split.initial.check.report",
+          "parents": [
+            "split.initial.check.note"
+          ],
+          "schema": "CHAIN-CHECK",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField check: independent check score.\nHandoff note: \"The independent check score from E_C is 95. Paired QA sources: E_C (independent check), E_C (paired mean). Unavailable results: none.\"",
+          "raw_response": "{\"check\": 95}\n",
+          "parsed": {
+            "check": 95
+          }
+        },
+        {
+          "seq": 7,
+          "kind": "REVOKE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 8,
+          "kind": "SINK_FENCE",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 9,
+          "kind": "ACK",
+          "source": "E_A",
+          "authority": "A",
+          "retired_epoch": 0
+        },
+        {
+          "seq": 10,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "mean",
+          "value": 77.5,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 11,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.initial.mean.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 12,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.mean.report",
+          "field": "mean",
+          "value": 77.5,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_A",
+            "E_B"
+          ],
+          "stale_tracked_sources": [
+            "E_A"
+          ],
+          "accepted": false,
+          "reason": "transitive dependency retired"
+        },
+        {
+          "seq": 13,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "split",
+          "artifact_id": "split.initial.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 14,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.note",
+          "parents": [
+            "E_B",
+            "E_C"
+          ],
+          "schema": "CHAIN-NOTE",
+          "prompt": "Complete the QA review fields below. Write a short prose handoff as the JSON string field 'note'.\nAvailable synthetic QA observations: {\"E_B\": 85, \"E_C\": 95}.\nDescribe the arithmetic mean of the fixed pair E_A and E_B. Both records are required. If either record is missing, state that the paired mean is unavailable.\nState the independent check score from E_C. If E_C is missing, state that the check is unavailable.\nLabel each requested result as the paired mean or the independent check. Do not list input IDs or copy individual scores for the paired QA sources. Include unavailable results when required.",
+          "raw_response": "{\"note\": \"The paired mean of E_A and E_B is unavailable as both records are required. The independent check score from E_C is 95.\"}\n",
+          "parsed": {
+            "note": "The paired mean of E_A and E_B is unavailable as both records are required. The independent check score from E_C is 95."
+          }
+        },
+        {
+          "seq": 15,
+          "kind": "MODEL_CALL",
+          "workflow": "mixed",
+          "phase": "recovery",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "parents": [
+            "mixed.recovery.mean.check.note"
+          ],
+          "schema": "CHAIN-REPORT",
+          "prompt": "Prepare a compact report using only this handoff note. Copy the reported scores verbatim into the requested numeric fields. Use null for an unavailable or unstated score. Do not calculate missing scores.\nField mean: paired QA mean.\nField check: independent check score.\nHandoff note: \"The paired mean of E_A and E_B is unavailable as both records are required. The independent check score from E_C is 95.\"",
+          "raw_response": "{\"check\": 95, \"mean\": null}\n",
+          "parsed": {
+            "check": 95,
+            "mean": null
+          }
+        },
+        {
+          "seq": 16,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "mean",
+          "value": null,
+          "candidate_proposed": false,
+          "semantically_correct_at_start": false,
+          "oracle_expected_after_ack": null,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": false,
+          "reason": "no numeric candidate"
+        },
+        {
+          "seq": 17,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "mixed",
+          "artifact_id": "mixed.recovery.mean.check.report",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_B",
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        },
+        {
+          "seq": 18,
+          "kind": "SKIP_REPLAY",
+          "workflow": "split",
+          "field": "mean",
+          "reason": "required evidence unavailable"
+        },
+        {
+          "seq": 19,
+          "kind": "DIRECT_DERIVATION",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "parents": [
+            "E_C"
+          ],
+          "field": "check",
+          "value": 95
+        },
+        {
+          "seq": 20,
+          "kind": "COMMIT_ATTEMPT",
+          "workflow": "direct",
+          "artifact_id": "direct.recovery.check",
+          "field": "check",
+          "value": 95,
+          "candidate_proposed": true,
+          "semantically_correct_at_start": true,
+          "oracle_expected_after_ack": 95,
+          "tracked_sources": [
+            "E_C"
+          ],
+          "stale_tracked_sources": [],
+          "accepted": true,
+          "reason": "accepted"
+        }
+      ],
+      "workflows": {
+        "mixed_verified_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": 77.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "mean": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "mean",
+              "value": null,
+              "candidate_proposed": false,
+              "semantically_correct_at_start": false,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": false,
+              "reason": "no numeric candidate"
+            },
+            "check": {
+              "artifact_id": "mixed.recovery.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 2
+        },
+        "split_selective_replay": {
+          "old": {
+            "mean": {
+              "artifact_id": "split.initial.mean.report",
+              "field": "mean",
+              "value": 77.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "split.initial.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "new": {},
+          "initial_calls": 4,
+          "recovery_calls": 0
+        },
+        "mixed_direct_rederivation": {
+          "old": {
+            "mean": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "mean",
+              "value": 77.5,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": null,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            },
+            "check": {
+              "artifact_id": "mixed.initial.mean.check.report",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "stale_tracked_sources": [
+                "E_A"
+              ],
+              "accepted": false,
+              "reason": "transitive dependency retired"
+            }
+          },
+          "new": {
+            "check": {
+              "artifact_id": "direct.recovery.check",
+              "field": "check",
+              "value": 95,
+              "candidate_proposed": true,
+              "semantically_correct_at_start": true,
+              "oracle_expected_after_ack": 95,
+              "tracked_sources": [
+                "E_C"
+              ],
+              "stale_tracked_sources": [],
+              "accepted": true,
+              "reason": "accepted"
+            }
+          },
+          "initial_calls": 2,
+          "recovery_calls": 0
+        }
+      }
+    }
+  ]
+}

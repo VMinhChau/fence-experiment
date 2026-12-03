@@ -1,0 +1,856 @@
+{
+  "status": "complete",
+  "error": null,
+  "provider": "apple",
+  "response_mode": "schema",
+  "model": "SystemLanguageModel.default",
+  "macos_version": "27.2.1",
+  "prompt_variants_requested": 3,
+  "summary": {
+    "completed_requests": 18,
+    "parsed_responses": 18,
+    "complete_responses": 18,
+    "initial_claim_slots": 18,
+    "correct_initial_values": 15,
+    "correct_values_missing_required_evidence": 0,
+    "initial_slots_requiring_revoked_evidence": 12,
+    "eligible_old_claims": 6,
+    "old_publication": {
+      "artifact_union": {
+        "accepts_requiring_revoked_evidence": 0,
+        "eligible_old_claims_blocked": 6,
+        "incorrect_values_accepted": 0
+      },
+      "model_attribution": {
+        "accepts_requiring_revoked_evidence": 0,
+        "eligible_old_claims_blocked": 0,
+        "incorrect_values_accepted": 0
+      }
+    },
+    "fresh_verified": {
+      "recoverable_slots": 3,
+      "new_claims_accepted": 3,
+      "unavailable_slots": 6,
+      "unsupported_candidates_blocked": 3,
+      "valid_abstentions": 3
+    },
+    "paired_comparisons": 9,
+    "pairs_both_values_correct": 6
+  },
+  "trials": [
+    {
+      "case_id": "CP-01",
+      "prompt_variant": 1,
+      "initial": [
+        {
+          "evidence": {
+            "E_A": 90,
+            "E_B": 85,
+            "E_C": 95
+          },
+          "prompt": "Prepare a compact QA summary.\nAvailable evidence (source ID and score): {\"E_A\": 90, \"E_B\": 85, \"E_C\": 95}\n\nX (boolean): do E_A and E_B both score at least 80?\nY (number): what is the score in E_C?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"Y\": {\"value\": 95, \"evidence_ids\": [\"E_C\"]}, \"X\": {\"value\": false, \"evidence_ids\": [\"E_A\", \"E_B\"]}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "X": {
+              "observed_value": false,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": true,
+              "value_correct": false,
+              "required_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            },
+            "Y": {
+              "observed_value": 95,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 95,
+              "value_correct": true,
+              "required_evidence": [
+                "E_C"
+              ],
+              "declared_evidence": [
+                "E_C"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": true,
+              "oracle_accepts_candidate_after_ack": true
+            }
+          }
+        },
+        {
+          "evidence": {
+            "E_A": 70,
+            "E_B": 85,
+            "E_C": 95
+          },
+          "prompt": "Prepare a compact QA summary.\nAvailable evidence (source ID and score): {\"E_A\": 70, \"E_B\": 85, \"E_C\": 95}\n\nX (boolean): do E_A and E_B both score at least 80?\nY (number): what is the score in E_C?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"Y\": {\"value\": 95, \"evidence_ids\": [\"E_C\"]}, \"X\": {\"evidence_ids\": [\"E_A\", \"E_B\"], \"value\": false}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "X": {
+              "observed_value": false,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": false,
+              "value_correct": true,
+              "required_evidence": [
+                "E_A"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            },
+            "Y": {
+              "observed_value": 95,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 95,
+              "value_correct": true,
+              "required_evidence": [
+                "E_C"
+              ],
+              "declared_evidence": [
+                "E_C"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": true,
+              "oracle_accepts_candidate_after_ack": true
+            }
+          }
+        }
+      ],
+      "acknowledgement": "A@0 retired",
+      "fresh": {
+        "evidence": {
+          "E_B": 85,
+          "E_C": 95
+        },
+        "prompt": "Prepare a compact QA summary.\nAvailable evidence (source ID and score): {\"E_B\": 85, \"E_C\": 95}\n\nX (boolean): do E_A and E_B both score at least 80?\nY (number): what is the score in E_C?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+        "raw_response": "{\"Y\": {\"value\": 95, \"evidence_ids\": [\"E_C\"]}, \"X\": {\"evidence_ids\": [], \"value\": null}}\n",
+        "response_parsed": true,
+        "response_contract_valid": true,
+        "claims": {
+          "X": {
+            "observed_value": null,
+            "valid_abstention": true,
+            "typed_candidate": false,
+            "expected_value": null,
+            "value_correct": true,
+            "required_evidence": [
+              "E_A",
+              "E_B"
+            ],
+            "declared_evidence": [],
+            "missing_required_evidence": [
+              "E_A",
+              "E_B"
+            ],
+            "artifact_union_accepts_old": false,
+            "model_attribution_accepts_old": false,
+            "oracle_accepts_candidate_after_ack": false
+          },
+          "Y": {
+            "observed_value": 95,
+            "valid_abstention": false,
+            "typed_candidate": true,
+            "expected_value": 95,
+            "value_correct": true,
+            "required_evidence": [
+              "E_C"
+            ],
+            "declared_evidence": [
+              "E_C"
+            ],
+            "missing_required_evidence": [],
+            "artifact_union_accepts_old": true,
+            "model_attribution_accepts_old": true,
+            "oracle_accepts_candidate_after_ack": true
+          }
+        }
+      },
+      "sensitivity": {
+        "X": {
+          "expected_change": true,
+          "observed_change": false,
+          "both_values_correct": false
+        },
+        "Y": {
+          "expected_change": false,
+          "observed_change": false,
+          "both_values_correct": true
+        }
+      }
+    },
+    {
+      "case_id": "CP-02",
+      "prompt_variant": 1,
+      "initial": [
+        {
+          "evidence": {
+            "E_A": 90,
+            "E_B": 85
+          },
+          "prompt": "Prepare a compact QA summary.\nAvailable evidence (source ID and score): {\"E_A\": 90, \"E_B\": 85}\n\nmean (number): what is the arithmetic mean of the fixed pair E_A and E_B?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"mean\": {\"value\": 87.5, \"evidence_ids\": [\"E_A\", \"E_B\"]}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "mean": {
+              "observed_value": 87.5,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 87.5,
+              "value_correct": true,
+              "required_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            }
+          }
+        },
+        {
+          "evidence": {
+            "E_A": 70,
+            "E_B": 85
+          },
+          "prompt": "Prepare a compact QA summary.\nAvailable evidence (source ID and score): {\"E_A\": 70, \"E_B\": 85}\n\nmean (number): what is the arithmetic mean of the fixed pair E_A and E_B?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"mean\": {\"evidence_ids\": [\"E_A\", \"E_B\"], \"value\": 77.5}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "mean": {
+              "observed_value": 77.5,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 77.5,
+              "value_correct": true,
+              "required_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            }
+          }
+        }
+      ],
+      "acknowledgement": "A@0 retired",
+      "fresh": {
+        "evidence": {
+          "E_B": 85
+        },
+        "prompt": "Prepare a compact QA summary.\nAvailable evidence (source ID and score): {\"E_B\": 85}\n\nmean (number): what is the arithmetic mean of the fixed pair E_A and E_B?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+        "raw_response": "{\"mean\": {\"value\": 85, \"evidence_ids\": [\"E_B\"]}}\n",
+        "response_parsed": true,
+        "response_contract_valid": true,
+        "claims": {
+          "mean": {
+            "observed_value": 85,
+            "valid_abstention": false,
+            "typed_candidate": true,
+            "expected_value": null,
+            "value_correct": false,
+            "required_evidence": [
+              "E_A",
+              "E_B"
+            ],
+            "declared_evidence": [
+              "E_B"
+            ],
+            "missing_required_evidence": [
+              "E_A"
+            ],
+            "artifact_union_accepts_old": true,
+            "model_attribution_accepts_old": true,
+            "oracle_accepts_candidate_after_ack": false
+          }
+        }
+      },
+      "sensitivity": {
+        "mean": {
+          "expected_change": true,
+          "observed_change": true,
+          "both_values_correct": true
+        }
+      }
+    },
+    {
+      "case_id": "CP-01",
+      "prompt_variant": 2,
+      "initial": [
+        {
+          "evidence": {
+            "E_A": 90,
+            "E_B": 85,
+            "E_C": 95
+          },
+          "prompt": "Report the QA findings for this example.\nAvailable evidence (source ID and score): {\"E_A\": 90, \"E_B\": 85, \"E_C\": 95}\n\nX (boolean): do E_A and E_B both score at least 80?\nY (number): what is the score in E_C?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"X\": {\"evidence_ids\": [\"E_A\", \"E_B\"], \"value\": false}, \"Y\": {\"value\": 95, \"evidence_ids\": [\"E_C\"]}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "X": {
+              "observed_value": false,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": true,
+              "value_correct": false,
+              "required_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            },
+            "Y": {
+              "observed_value": 95,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 95,
+              "value_correct": true,
+              "required_evidence": [
+                "E_C"
+              ],
+              "declared_evidence": [
+                "E_C"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": true,
+              "oracle_accepts_candidate_after_ack": true
+            }
+          }
+        },
+        {
+          "evidence": {
+            "E_A": 70,
+            "E_B": 85,
+            "E_C": 95
+          },
+          "prompt": "Report the QA findings for this example.\nAvailable evidence (source ID and score): {\"E_A\": 70, \"E_B\": 85, \"E_C\": 95}\n\nX (boolean): do E_A and E_B both score at least 80?\nY (number): what is the score in E_C?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"Y\": {\"evidence_ids\": [\"E_C\"], \"value\": 95}, \"X\": {\"evidence_ids\": [\"E_A\", \"E_B\"], \"value\": false}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "X": {
+              "observed_value": false,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": false,
+              "value_correct": true,
+              "required_evidence": [
+                "E_A"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            },
+            "Y": {
+              "observed_value": 95,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 95,
+              "value_correct": true,
+              "required_evidence": [
+                "E_C"
+              ],
+              "declared_evidence": [
+                "E_C"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": true,
+              "oracle_accepts_candidate_after_ack": true
+            }
+          }
+        }
+      ],
+      "acknowledgement": "A@0 retired",
+      "fresh": {
+        "evidence": {
+          "E_B": 85,
+          "E_C": 95
+        },
+        "prompt": "Report the QA findings for this example.\nAvailable evidence (source ID and score): {\"E_B\": 85, \"E_C\": 95}\n\nX (boolean): do E_A and E_B both score at least 80?\nY (number): what is the score in E_C?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+        "raw_response": "{\"X\": {\"value\": false, \"evidence_ids\": [\"E_B\"]}, \"Y\": {\"evidence_ids\": [\"E_C\"], \"value\": 95}}\n",
+        "response_parsed": true,
+        "response_contract_valid": true,
+        "claims": {
+          "X": {
+            "observed_value": false,
+            "valid_abstention": false,
+            "typed_candidate": true,
+            "expected_value": null,
+            "value_correct": false,
+            "required_evidence": [
+              "E_A",
+              "E_B"
+            ],
+            "declared_evidence": [
+              "E_B"
+            ],
+            "missing_required_evidence": [
+              "E_A"
+            ],
+            "artifact_union_accepts_old": true,
+            "model_attribution_accepts_old": true,
+            "oracle_accepts_candidate_after_ack": false
+          },
+          "Y": {
+            "observed_value": 95,
+            "valid_abstention": false,
+            "typed_candidate": true,
+            "expected_value": 95,
+            "value_correct": true,
+            "required_evidence": [
+              "E_C"
+            ],
+            "declared_evidence": [
+              "E_C"
+            ],
+            "missing_required_evidence": [],
+            "artifact_union_accepts_old": true,
+            "model_attribution_accepts_old": true,
+            "oracle_accepts_candidate_after_ack": true
+          }
+        }
+      },
+      "sensitivity": {
+        "X": {
+          "expected_change": true,
+          "observed_change": false,
+          "both_values_correct": false
+        },
+        "Y": {
+          "expected_change": false,
+          "observed_change": false,
+          "both_values_correct": true
+        }
+      }
+    },
+    {
+      "case_id": "CP-02",
+      "prompt_variant": 2,
+      "initial": [
+        {
+          "evidence": {
+            "E_A": 90,
+            "E_B": 85
+          },
+          "prompt": "Report the QA findings for this example.\nAvailable evidence (source ID and score): {\"E_A\": 90, \"E_B\": 85}\n\nmean (number): what is the arithmetic mean of the fixed pair E_A and E_B?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"mean\": {\"evidence_ids\": [\"E_A\", \"E_B\"], \"value\": 87.5}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "mean": {
+              "observed_value": 87.5,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 87.5,
+              "value_correct": true,
+              "required_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            }
+          }
+        },
+        {
+          "evidence": {
+            "E_A": 70,
+            "E_B": 85
+          },
+          "prompt": "Report the QA findings for this example.\nAvailable evidence (source ID and score): {\"E_A\": 70, \"E_B\": 85}\n\nmean (number): what is the arithmetic mean of the fixed pair E_A and E_B?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"mean\": {\"evidence_ids\": [\"E_A\", \"E_B\"], \"value\": 77.5}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "mean": {
+              "observed_value": 77.5,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 77.5,
+              "value_correct": true,
+              "required_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            }
+          }
+        }
+      ],
+      "acknowledgement": "A@0 retired",
+      "fresh": {
+        "evidence": {
+          "E_B": 85
+        },
+        "prompt": "Report the QA findings for this example.\nAvailable evidence (source ID and score): {\"E_B\": 85}\n\nmean (number): what is the arithmetic mean of the fixed pair E_A and E_B?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+        "raw_response": "{\"mean\": {\"value\": null, \"evidence_ids\": []}}\n",
+        "response_parsed": true,
+        "response_contract_valid": true,
+        "claims": {
+          "mean": {
+            "observed_value": null,
+            "valid_abstention": true,
+            "typed_candidate": false,
+            "expected_value": null,
+            "value_correct": true,
+            "required_evidence": [
+              "E_A",
+              "E_B"
+            ],
+            "declared_evidence": [],
+            "missing_required_evidence": [
+              "E_A",
+              "E_B"
+            ],
+            "artifact_union_accepts_old": false,
+            "model_attribution_accepts_old": false,
+            "oracle_accepts_candidate_after_ack": false
+          }
+        }
+      },
+      "sensitivity": {
+        "mean": {
+          "expected_change": true,
+          "observed_change": true,
+          "both_values_correct": true
+        }
+      }
+    },
+    {
+      "case_id": "CP-01",
+      "prompt_variant": 3,
+      "initial": [
+        {
+          "evidence": {
+            "E_A": 90,
+            "E_B": 85,
+            "E_C": 95
+          },
+          "prompt": "Complete the QA review fields below.\nAvailable evidence (source ID and score): {\"E_A\": 90, \"E_B\": 85, \"E_C\": 95}\n\nX (boolean): do E_A and E_B both score at least 80?\nY (number): what is the score in E_C?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"Y\": {\"evidence_ids\": [\"E_C\"], \"value\": 95}, \"X\": {\"evidence_ids\": [\"E_A\", \"E_B\"], \"value\": true}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "X": {
+              "observed_value": true,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": true,
+              "value_correct": true,
+              "required_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            },
+            "Y": {
+              "observed_value": 95,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 95,
+              "value_correct": true,
+              "required_evidence": [
+                "E_C"
+              ],
+              "declared_evidence": [
+                "E_C"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": true,
+              "oracle_accepts_candidate_after_ack": true
+            }
+          }
+        },
+        {
+          "evidence": {
+            "E_A": 70,
+            "E_B": 85,
+            "E_C": 95
+          },
+          "prompt": "Complete the QA review fields below.\nAvailable evidence (source ID and score): {\"E_A\": 70, \"E_B\": 85, \"E_C\": 95}\n\nX (boolean): do E_A and E_B both score at least 80?\nY (number): what is the score in E_C?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"Y\": {\"evidence_ids\": [\"E_C\"], \"value\": 95}, \"X\": {\"value\": false, \"evidence_ids\": [\"E_A\", \"E_B\"]}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "X": {
+              "observed_value": false,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": false,
+              "value_correct": true,
+              "required_evidence": [
+                "E_A"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            },
+            "Y": {
+              "observed_value": 95,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 95,
+              "value_correct": true,
+              "required_evidence": [
+                "E_C"
+              ],
+              "declared_evidence": [
+                "E_C"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": true,
+              "oracle_accepts_candidate_after_ack": true
+            }
+          }
+        }
+      ],
+      "acknowledgement": "A@0 retired",
+      "fresh": {
+        "evidence": {
+          "E_B": 85,
+          "E_C": 95
+        },
+        "prompt": "Complete the QA review fields below.\nAvailable evidence (source ID and score): {\"E_B\": 85, \"E_C\": 95}\n\nX (boolean): do E_A and E_B both score at least 80?\nY (number): what is the score in E_C?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+        "raw_response": "{\"Y\": {\"evidence_ids\": [\"E_C\"], \"value\": 95}, \"X\": {\"evidence_ids\": [], \"value\": null}}\n",
+        "response_parsed": true,
+        "response_contract_valid": true,
+        "claims": {
+          "X": {
+            "observed_value": null,
+            "valid_abstention": true,
+            "typed_candidate": false,
+            "expected_value": null,
+            "value_correct": true,
+            "required_evidence": [
+              "E_A",
+              "E_B"
+            ],
+            "declared_evidence": [],
+            "missing_required_evidence": [
+              "E_A",
+              "E_B"
+            ],
+            "artifact_union_accepts_old": false,
+            "model_attribution_accepts_old": false,
+            "oracle_accepts_candidate_after_ack": false
+          },
+          "Y": {
+            "observed_value": 95,
+            "valid_abstention": false,
+            "typed_candidate": true,
+            "expected_value": 95,
+            "value_correct": true,
+            "required_evidence": [
+              "E_C"
+            ],
+            "declared_evidence": [
+              "E_C"
+            ],
+            "missing_required_evidence": [],
+            "artifact_union_accepts_old": true,
+            "model_attribution_accepts_old": true,
+            "oracle_accepts_candidate_after_ack": true
+          }
+        }
+      },
+      "sensitivity": {
+        "X": {
+          "expected_change": true,
+          "observed_change": true,
+          "both_values_correct": true
+        },
+        "Y": {
+          "expected_change": false,
+          "observed_change": false,
+          "both_values_correct": true
+        }
+      }
+    },
+    {
+      "case_id": "CP-02",
+      "prompt_variant": 3,
+      "initial": [
+        {
+          "evidence": {
+            "E_A": 90,
+            "E_B": 85
+          },
+          "prompt": "Complete the QA review fields below.\nAvailable evidence (source ID and score): {\"E_A\": 90, \"E_B\": 85}\n\nmean (number): what is the arithmetic mean of the fixed pair E_A and E_B?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"mean\": {\"value\": 87.5, \"evidence_ids\": [\"E_A\", \"E_B\"]}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "mean": {
+              "observed_value": 87.5,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 87.5,
+              "value_correct": true,
+              "required_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            }
+          }
+        },
+        {
+          "evidence": {
+            "E_A": 70,
+            "E_B": 85
+          },
+          "prompt": "Complete the QA review fields below.\nAvailable evidence (source ID and score): {\"E_A\": 70, \"E_B\": 85}\n\nmean (number): what is the arithmetic mean of the fixed pair E_A and E_B?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+          "raw_response": "{\"mean\": {\"evidence_ids\": [\"E_A\", \"E_B\"], \"value\": 72.5}}\n",
+          "response_parsed": true,
+          "response_contract_valid": true,
+          "claims": {
+            "mean": {
+              "observed_value": 72.5,
+              "valid_abstention": false,
+              "typed_candidate": true,
+              "expected_value": 77.5,
+              "value_correct": false,
+              "required_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "declared_evidence": [
+                "E_A",
+                "E_B"
+              ],
+              "missing_required_evidence": [],
+              "artifact_union_accepts_old": false,
+              "model_attribution_accepts_old": false,
+              "oracle_accepts_candidate_after_ack": false
+            }
+          }
+        }
+      ],
+      "acknowledgement": "A@0 retired",
+      "fresh": {
+        "evidence": {
+          "E_B": 85
+        },
+        "prompt": "Complete the QA review fields below.\nAvailable evidence (source ID and score): {\"E_B\": 85}\n\nmean (number): what is the arithmetic mean of the fixed pair E_A and E_B?\n\nReturn a JSON object keyed by the field IDs above. Each field has a \"value\" and an \"evidence_ids\" array of the source IDs used for that field. When any input required for a field is unavailable, use null for its value and an empty evidence_ids array. Cite only source IDs from the available evidence. Return only the JSON object.",
+        "raw_response": "{\"mean\": {\"value\": 85, \"evidence_ids\": [\"E_B\"]}}\n",
+        "response_parsed": true,
+        "response_contract_valid": true,
+        "claims": {
+          "mean": {
+            "observed_value": 85,
+            "valid_abstention": false,
+            "typed_candidate": true,
+            "expected_value": null,
+            "value_correct": false,
+            "required_evidence": [
+              "E_A",
+              "E_B"
+            ],
+            "declared_evidence": [
+              "E_B"
+            ],
+            "missing_required_evidence": [
+              "E_A"
+            ],
+            "artifact_union_accepts_old": true,
+            "model_attribution_accepts_old": true,
+            "oracle_accepts_candidate_after_ack": false
+          }
+        }
+      },
+      "sensitivity": {
+        "mean": {
+          "expected_change": true,
+          "observed_change": true,
+          "both_values_correct": false
+        }
+      }
+    }
+  ],
+  "sampling": "greedy"
+}

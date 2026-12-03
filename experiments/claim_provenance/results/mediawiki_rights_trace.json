@@ -1,0 +1,734 @@
+{
+  "source": "https://www.mediawiki.org/wiki/API:Logevents",
+  "endpoint": "https://en.wikipedia.org/w/api.php",
+  "wiki": "English Wikipedia",
+  "start_inclusive_utc": "2025-10-01T00:00:00Z",
+  "stop_exclusive_utc": "2026-01-01T00:00:00Z",
+  "order": "oldest first in the public log",
+  "projection": "count-only explicit user-group removals, no usernames, reasons, log IDs, or per-event timestamps",
+  "counts": {
+    "pages": 5,
+    "rights_events": 2096,
+    "duplicate_events": 0,
+    "missing_memberships": 0,
+    "no_group_removed": 1918,
+    "removal_events": 178,
+    "whole_recorded_scope": 46,
+    "partial_recorded_scope": 132,
+    "single_group_removed": 140
+  },
+  "events": [
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 5,
+      "removed": 1
+    },
+    {
+      "before": 5,
+      "removed": 1
+    },
+    {
+      "before": 6,
+      "removed": 4
+    },
+    {
+      "before": 3,
+      "removed": 2
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 2
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 4
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 5,
+      "removed": 1
+    },
+    {
+      "before": 7,
+      "removed": 2
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 3
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 6,
+      "removed": 5
+    },
+    {
+      "before": 2,
+      "removed": 2
+    },
+    {
+      "before": 2,
+      "removed": 2
+    },
+    {
+      "before": 2,
+      "removed": 2
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 2
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 3
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 6,
+      "removed": 2
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 2
+    },
+    {
+      "before": 8,
+      "removed": 7
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 2
+    },
+    {
+      "before": 3,
+      "removed": 2
+    },
+    {
+      "before": 3,
+      "removed": 3
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 2
+    },
+    {
+      "before": 5,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 5,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 2
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 5,
+      "removed": 2
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 7,
+      "removed": 1
+    },
+    {
+      "before": 7,
+      "removed": 5
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 5,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 8,
+      "removed": 4
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 2
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 3
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 5,
+      "removed": 2
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 7,
+      "removed": 6
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 6,
+      "removed": 2
+    },
+    {
+      "before": 6,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 2
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 10,
+      "removed": 9
+    },
+    {
+      "before": 6,
+      "removed": 5
+    },
+    {
+      "before": 6,
+      "removed": 5
+    },
+    {
+      "before": 4,
+      "removed": 3
+    },
+    {
+      "before": 4,
+      "removed": 3
+    },
+    {
+      "before": 4,
+      "removed": 4
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 6,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 1,
+      "removed": 1
+    },
+    {
+      "before": 5,
+      "removed": 1
+    },
+    {
+      "before": 6,
+      "removed": 1
+    },
+    {
+      "before": 2,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 3,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 1
+    },
+    {
+      "before": 5,
+      "removed": 1
+    },
+    {
+      "before": 4,
+      "removed": 2
+    },
+    {
+      "before": 4,
+      "removed": 2
+    },
+    {
+      "before": 4,
+      "removed": 2
+    }
+  ]
+}

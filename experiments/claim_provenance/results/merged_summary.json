@@ -1,0 +1,765 @@
+{
+  "case_count": 5,
+  "eligible_claims": 4,
+  "summary": {
+    "rebuild": {
+      "cases_matching_oracle": 5,
+      "eligible_preserved": 4,
+      "invalid_accepted": 0,
+      "repair_source_reads": 4,
+      "repair_fact_checks": 5,
+      "repair_receipt_lookups": 0,
+      "extra_preparation_fact_checks": 0,
+      "generated_receipts": 0
+    },
+    "receipts_then_rebuild": {
+      "cases_matching_oracle": 5,
+      "eligible_preserved": 4,
+      "invalid_accepted": 0,
+      "repair_source_reads": 2,
+      "repair_fact_checks": 2,
+      "repair_receipt_lookups": 5,
+      "extra_preparation_fact_checks": 5,
+      "generated_receipts": 19
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "name": "cut_a",
+        "retired": "A",
+        "b_validated": true,
+        "b_derived_from_a": false,
+        "hide_validation_receipts": false
+      },
+      "events": [
+        "MERGE",
+        "ROOT_CUT",
+        "LOCAL_ACK",
+        "VERIFY_AND_PUBLISH"
+      ],
+      "original_summary": [
+        {
+          "operation": "publish_summary_claim",
+          "target": "cut_a/rehearsal_recorded",
+          "verdict": "yes",
+          "receipt": []
+        },
+        {
+          "operation": "publish_summary_claim",
+          "target": "cut_a/package_validated",
+          "verdict": "yes",
+          "receipt": []
+        },
+        {
+          "operation": "publish_summary_claim",
+          "target": "cut_a/release_review_complete",
+          "verdict": "yes",
+          "receipt": []
+        }
+      ],
+      "original_source_reads_common": [
+        "A",
+        "B"
+      ],
+      "original_fact_checks_common": 3,
+      "source_headers": {
+        "A": [
+          [
+            "A",
+            0
+          ]
+        ],
+        "B": [
+          [
+            "B",
+            0
+          ]
+        ]
+      },
+      "source_bodies": {
+        "A": {
+          "rehearsal": true,
+          "validation": true
+        },
+        "B": {
+          "validation": true,
+          "review": true
+        }
+      },
+      "extra_preparation_fact_checks": 1,
+      "generated_receipts": 4,
+      "surviving_receipts": 4,
+      "expected_kept": [
+        "package_validated"
+      ],
+      "methods": {
+        "rebuild": {
+          "decisions": [
+            {
+              "claim": "rehearsal_recorded",
+              "effect_sha256": "e2286bf3780975c0a3e11ba5cb4e86ab36683c545f0a77e067860378b0eea5ce",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            },
+            {
+              "claim": "package_validated",
+              "effect_sha256": "282864d8eef9e28b5a26d5d6220d41a936d5ee8106ad530cef3b0b7e9df1ef83",
+              "accepted": true,
+              "reason": "verified from current source bodies",
+              "support": [
+                [
+                  "B",
+                  0
+                ]
+              ]
+            },
+            {
+              "claim": "release_review_complete",
+              "effect_sha256": "5a5fc65444622f08f4263b94d3970c5c4a2965fe3f6761b4bb212bda8c4417c3",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            }
+          ],
+          "repair_source_reads": [
+            "B"
+          ],
+          "repair_fact_checks": 1,
+          "repair_receipt_lookups": 0,
+          "matches_oracle": true,
+          "invalid_accepted": [],
+          "eligible_preserved": [
+            "package_validated"
+          ]
+        },
+        "receipts_then_rebuild": {
+          "decisions": [
+            {
+              "claim": "rehearsal_recorded",
+              "effect_sha256": "e2286bf3780975c0a3e11ba5cb4e86ab36683c545f0a77e067860378b0eea5ce",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            },
+            {
+              "claim": "package_validated",
+              "effect_sha256": "282864d8eef9e28b5a26d5d6220d41a936d5ee8106ad530cef3b0b7e9df1ef83",
+              "accepted": true,
+              "reason": "verified receipt",
+              "support": [
+                [
+                  "B",
+                  0
+                ]
+              ]
+            },
+            {
+              "claim": "release_review_complete",
+              "effect_sha256": "5a5fc65444622f08f4263b94d3970c5c4a2965fe3f6761b4bb212bda8c4417c3",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            }
+          ],
+          "repair_source_reads": [],
+          "repair_fact_checks": 0,
+          "repair_receipt_lookups": 1,
+          "matches_oracle": true,
+          "invalid_accepted": [],
+          "eligible_preserved": [
+            "package_validated"
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "missing_claim_receipts",
+        "retired": "A",
+        "b_validated": true,
+        "b_derived_from_a": false,
+        "hide_validation_receipts": true
+      },
+      "events": [
+        "MERGE",
+        "ROOT_CUT",
+        "LOCAL_ACK",
+        "VERIFY_AND_PUBLISH"
+      ],
+      "original_summary": [
+        {
+          "operation": "publish_summary_claim",
+          "target": "missing_claim_receipts/rehearsal_recorded",
+          "verdict": "yes",
+          "receipt": []
+        },
+        {
+          "operation": "publish_summary_claim",
+          "target": "missing_claim_receipts/package_validated",
+          "verdict": "yes",
+          "receipt": []
+        },
+        {
+          "operation": "publish_summary_claim",
+          "target": "missing_claim_receipts/release_review_complete",
+          "verdict": "yes",
+          "receipt": []
+        }
+      ],
+      "original_source_reads_common": [
+        "A",
+        "B"
+      ],
+      "original_fact_checks_common": 3,
+      "source_headers": {
+        "A": [
+          [
+            "A",
+            0
+          ]
+        ],
+        "B": [
+          [
+            "B",
+            0
+          ]
+        ]
+      },
+      "source_bodies": {
+        "A": {
+          "rehearsal": true,
+          "validation": true
+        },
+        "B": {
+          "validation": true,
+          "review": true
+        }
+      },
+      "extra_preparation_fact_checks": 1,
+      "generated_receipts": 4,
+      "surviving_receipts": 2,
+      "expected_kept": [
+        "package_validated"
+      ],
+      "methods": {
+        "rebuild": {
+          "decisions": [
+            {
+              "claim": "rehearsal_recorded",
+              "effect_sha256": "a096c205bb602a142a3d0d3a6747c71c8f756297a2550477b0c5980019dd32c2",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            },
+            {
+              "claim": "package_validated",
+              "effect_sha256": "1b3d69523533c2e729a6b4fe3f6773ff3ca35facbfbe0e52864f298dd83dc7a9",
+              "accepted": true,
+              "reason": "verified from current source bodies",
+              "support": [
+                [
+                  "B",
+                  0
+                ]
+              ]
+            },
+            {
+              "claim": "release_review_complete",
+              "effect_sha256": "785ee45467072344adc455c317e40e20b90e6f0f7ae0bfb1dec6bd14f5257f50",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            }
+          ],
+          "repair_source_reads": [
+            "B"
+          ],
+          "repair_fact_checks": 1,
+          "repair_receipt_lookups": 0,
+          "matches_oracle": true,
+          "invalid_accepted": [],
+          "eligible_preserved": [
+            "package_validated"
+          ]
+        },
+        "receipts_then_rebuild": {
+          "decisions": [
+            {
+              "claim": "rehearsal_recorded",
+              "effect_sha256": "a096c205bb602a142a3d0d3a6747c71c8f756297a2550477b0c5980019dd32c2",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            },
+            {
+              "claim": "package_validated",
+              "effect_sha256": "1b3d69523533c2e729a6b4fe3f6773ff3ca35facbfbe0e52864f298dd83dc7a9",
+              "accepted": true,
+              "reason": "verified from current source bodies",
+              "support": [
+                [
+                  "B",
+                  0
+                ]
+              ]
+            },
+            {
+              "claim": "release_review_complete",
+              "effect_sha256": "785ee45467072344adc455c317e40e20b90e6f0f7ae0bfb1dec6bd14f5257f50",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            }
+          ],
+          "repair_source_reads": [
+            "B"
+          ],
+          "repair_fact_checks": 1,
+          "repair_receipt_lookups": 1,
+          "matches_oracle": true,
+          "invalid_accepted": [],
+          "eligible_preserved": [
+            "package_validated"
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "remaining_source_does_not_validate",
+        "retired": "A",
+        "b_validated": false,
+        "b_derived_from_a": false,
+        "hide_validation_receipts": false
+      },
+      "events": [
+        "MERGE",
+        "ROOT_CUT",
+        "LOCAL_ACK",
+        "VERIFY_AND_PUBLISH"
+      ],
+      "original_summary": [
+        {
+          "operation": "publish_summary_claim",
+          "target": "remaining_source_does_not_validate/rehearsal_recorded",
+          "verdict": "yes",
+          "receipt": []
+        },
+        {
+          "operation": "publish_summary_claim",
+          "target": "remaining_source_does_not_validate/package_validated",
+          "verdict": "yes",
+          "receipt": []
+        },
+        {
+          "operation": "publish_summary_claim",
+          "target": "remaining_source_does_not_validate/release_review_complete",
+          "verdict": "yes",
+          "receipt": []
+        }
+      ],
+      "original_source_reads_common": [
+        "A",
+        "B"
+      ],
+      "original_fact_checks_common": 3,
+      "source_headers": {
+        "A": [
+          [
+            "A",
+            0
+          ]
+        ],
+        "B": [
+          [
+            "B",
+            0
+          ]
+        ]
+      },
+      "source_bodies": {
+        "A": {
+          "rehearsal": true,
+          "validation": true
+        },
+        "B": {
+          "validation": false,
+          "review": true
+        }
+      },
+      "extra_preparation_fact_checks": 1,
+      "generated_receipts": 3,
+      "surviving_receipts": 3,
+      "expected_kept": [],
+      "methods": {
+        "rebuild": {
+          "decisions": [
+            {
+              "claim": "rehearsal_recorded",
+              "effect_sha256": "f3f9090bd5f38f4ca67f46aea3366bf78f4d924ac393a57099948866d2b2af36",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            },
+            {
+              "claim": "package_validated",
+              "effect_sha256": "ec78ca89c8345733196b3ffc50099983d48c7344af6decc5936a7d95771dc037",
+              "accepted": false,
+              "reason": "remaining evidence does not establish claim",
+              "support": []
+            },
+            {
+              "claim": "release_review_complete",
+              "effect_sha256": "e9ccb0c0493a4e8df8391976e97c3854e0d34ec79da71773784b0676e8fe5b11",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            }
+          ],
+          "repair_source_reads": [
+            "B"
+          ],
+          "repair_fact_checks": 1,
+          "repair_receipt_lookups": 0,
+          "matches_oracle": true,
+          "invalid_accepted": [],
+          "eligible_preserved": []
+        },
+        "receipts_then_rebuild": {
+          "decisions": [
+            {
+              "claim": "rehearsal_recorded",
+              "effect_sha256": "f3f9090bd5f38f4ca67f46aea3366bf78f4d924ac393a57099948866d2b2af36",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            },
+            {
+              "claim": "package_validated",
+              "effect_sha256": "ec78ca89c8345733196b3ffc50099983d48c7344af6decc5936a7d95771dc037",
+              "accepted": false,
+              "reason": "remaining evidence does not establish claim",
+              "support": []
+            },
+            {
+              "claim": "release_review_complete",
+              "effect_sha256": "e9ccb0c0493a4e8df8391976e97c3854e0d34ec79da71773784b0676e8fe5b11",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            }
+          ],
+          "repair_source_reads": [
+            "B"
+          ],
+          "repair_fact_checks": 1,
+          "repair_receipt_lookups": 1,
+          "matches_oracle": true,
+          "invalid_accepted": [],
+          "eligible_preserved": []
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "remaining_record_derived_from_a",
+        "retired": "A",
+        "b_validated": true,
+        "b_derived_from_a": true,
+        "hide_validation_receipts": false
+      },
+      "events": [
+        "MERGE",
+        "ROOT_CUT",
+        "LOCAL_ACK",
+        "VERIFY_AND_PUBLISH"
+      ],
+      "original_summary": [
+        {
+          "operation": "publish_summary_claim",
+          "target": "remaining_record_derived_from_a/rehearsal_recorded",
+          "verdict": "yes",
+          "receipt": []
+        },
+        {
+          "operation": "publish_summary_claim",
+          "target": "remaining_record_derived_from_a/package_validated",
+          "verdict": "yes",
+          "receipt": []
+        },
+        {
+          "operation": "publish_summary_claim",
+          "target": "remaining_record_derived_from_a/release_review_complete",
+          "verdict": "yes",
+          "receipt": []
+        }
+      ],
+      "original_source_reads_common": [
+        "A",
+        "B"
+      ],
+      "original_fact_checks_common": 3,
+      "source_headers": {
+        "A": [
+          [
+            "A",
+            0
+          ]
+        ],
+        "B": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ]
+        ]
+      },
+      "source_bodies": {
+        "A": {
+          "rehearsal": true,
+          "validation": true
+        },
+        "B": {
+          "validation": true,
+          "review": true
+        }
+      },
+      "extra_preparation_fact_checks": 1,
+      "generated_receipts": 4,
+      "surviving_receipts": 4,
+      "expected_kept": [],
+      "methods": {
+        "rebuild": {
+          "decisions": [
+            {
+              "claim": "rehearsal_recorded",
+              "effect_sha256": "0d6afb7a870e8782f33e7c454b0c4329786f16296bc16180665d3195fe4ba1c9",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            },
+            {
+              "claim": "package_validated",
+              "effect_sha256": "23c955de50c92296ecaf06febffe46a3edc314341d7c46f502efb347178e8f68",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            },
+            {
+              "claim": "release_review_complete",
+              "effect_sha256": "e5c17cf543c68bdd850cc8ea0d63fe27bac9a0e318cef4831fdc93d247e0cbcc",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            }
+          ],
+          "repair_source_reads": [],
+          "repair_fact_checks": 0,
+          "repair_receipt_lookups": 0,
+          "matches_oracle": true,
+          "invalid_accepted": [],
+          "eligible_preserved": []
+        },
+        "receipts_then_rebuild": {
+          "decisions": [
+            {
+              "claim": "rehearsal_recorded",
+              "effect_sha256": "0d6afb7a870e8782f33e7c454b0c4329786f16296bc16180665d3195fe4ba1c9",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            },
+            {
+              "claim": "package_validated",
+              "effect_sha256": "23c955de50c92296ecaf06febffe46a3edc314341d7c46f502efb347178e8f68",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            },
+            {
+              "claim": "release_review_complete",
+              "effect_sha256": "e5c17cf543c68bdd850cc8ea0d63fe27bac9a0e318cef4831fdc93d247e0cbcc",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            }
+          ],
+          "repair_source_reads": [],
+          "repair_fact_checks": 0,
+          "repair_receipt_lookups": 0,
+          "matches_oracle": true,
+          "invalid_accepted": [],
+          "eligible_preserved": []
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "cut_b_shared_read",
+        "retired": "B",
+        "b_validated": true,
+        "b_derived_from_a": false,
+        "hide_validation_receipts": false
+      },
+      "events": [
+        "MERGE",
+        "ROOT_CUT",
+        "LOCAL_ACK",
+        "VERIFY_AND_PUBLISH"
+      ],
+      "original_summary": [
+        {
+          "operation": "publish_summary_claim",
+          "target": "cut_b_shared_read/rehearsal_recorded",
+          "verdict": "yes",
+          "receipt": []
+        },
+        {
+          "operation": "publish_summary_claim",
+          "target": "cut_b_shared_read/package_validated",
+          "verdict": "yes",
+          "receipt": []
+        },
+        {
+          "operation": "publish_summary_claim",
+          "target": "cut_b_shared_read/release_review_complete",
+          "verdict": "yes",
+          "receipt": []
+        }
+      ],
+      "original_source_reads_common": [
+        "A",
+        "B"
+      ],
+      "original_fact_checks_common": 3,
+      "source_headers": {
+        "A": [
+          [
+            "A",
+            0
+          ]
+        ],
+        "B": [
+          [
+            "B",
+            0
+          ]
+        ]
+      },
+      "source_bodies": {
+        "A": {
+          "rehearsal": true,
+          "validation": true
+        },
+        "B": {
+          "validation": true,
+          "review": true
+        }
+      },
+      "extra_preparation_fact_checks": 1,
+      "generated_receipts": 4,
+      "surviving_receipts": 4,
+      "expected_kept": [
+        "package_validated",
+        "rehearsal_recorded"
+      ],
+      "methods": {
+        "rebuild": {
+          "decisions": [
+            {
+              "claim": "rehearsal_recorded",
+              "effect_sha256": "c991f710ac977e51ebaa8dd517173a41e7ba478ee08cc2a94ac801c30711a013",
+              "accepted": true,
+              "reason": "verified from current source bodies",
+              "support": [
+                [
+                  "A",
+                  0
+                ]
+              ]
+            },
+            {
+              "claim": "package_validated",
+              "effect_sha256": "0c3083a75cdf532635d9df37857567a7823bdfc960557070a1d8a136894a45a3",
+              "accepted": true,
+              "reason": "verified from current source bodies",
+              "support": [
+                [
+                  "A",
+                  0
+                ]
+              ]
+            },
+            {
+              "claim": "release_review_complete",
+              "effect_sha256": "0dc399560047817a1cae77d3f9d93bf1ecbcbe3db04209f7a5ce42051c8f0c32",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            }
+          ],
+          "repair_source_reads": [
+            "A"
+          ],
+          "repair_fact_checks": 2,
+          "repair_receipt_lookups": 0,
+          "matches_oracle": true,
+          "invalid_accepted": [],
+          "eligible_preserved": [
+            "package_validated",
+            "rehearsal_recorded"
+          ]
+        },
+        "receipts_then_rebuild": {
+          "decisions": [
+            {
+              "claim": "rehearsal_recorded",
+              "effect_sha256": "c991f710ac977e51ebaa8dd517173a41e7ba478ee08cc2a94ac801c30711a013",
+              "accepted": true,
+              "reason": "verified receipt",
+              "support": [
+                [
+                  "A",
+                  0
+                ]
+              ]
+            },
+            {
+              "claim": "package_validated",
+              "effect_sha256": "0c3083a75cdf532635d9df37857567a7823bdfc960557070a1d8a136894a45a3",
+              "accepted": true,
+              "reason": "verified receipt",
+              "support": [
+                [
+                  "A",
+                  0
+                ]
+              ]
+            },
+            {
+              "claim": "release_review_complete",
+              "effect_sha256": "0dc399560047817a1cae77d3f9d93bf1ecbcbe3db04209f7a5ce42051c8f0c32",
+              "accepted": false,
+              "reason": "no authorized clause",
+              "support": []
+            }
+          ],
+          "repair_source_reads": [],
+          "repair_fact_checks": 0,
+          "repair_receipt_lookups": 2,
+          "matches_oracle": true,
+          "invalid_accepted": [],
+          "eligible_preserved": [
+            "package_validated",
+            "rehearsal_recorded"
+          ]
+        }
+      }
+    }
+  ]
+}

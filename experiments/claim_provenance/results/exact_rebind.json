@@ -1,0 +1,222 @@
+{
+  "policy": "current independent proof for unchanged exact effect",
+  "case_count": 6,
+  "old_release_correct": 5,
+  "old_release_retained": 5,
+  "new_release_accepted": 1,
+  "old_quality_blocked": 6,
+  "invalid_effects_accepted": 0,
+  "model_calls": 0,
+  "outcomes": [
+    {
+      "case_id": "both_match",
+      "a_score": 90,
+      "old_candidate": "1/mixed.initial.quality.release.report/release",
+      "old_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-1",
+        "verdict": "hold",
+        "receipt": []
+      },
+      "old_effect_sha256": "5fba432897efba99deeeb08fb271b7ea69eab9331741aae1a765438fa8b117fa",
+      "old_release_correct": false,
+      "old_release_gate": "effect changed",
+      "old_quality_gate": "no sufficient witness",
+      "replacement_gate": "accept",
+      "accepted_candidate": "1/replacement/release",
+      "bound_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-1",
+        "verdict": "ready",
+        "receipt": []
+      },
+      "bound_effect_sha256": "f48a9d43513af715bb88c91123955e9e8c602463748fb5a65ac7a622dd6bba40",
+      "current_witness": [
+        [
+          "C",
+          0
+        ],
+        [
+          "D",
+          0
+        ]
+      ],
+      "invalid_effect_accepted": false
+    },
+    {
+      "case_id": "both_match",
+      "a_score": 70,
+      "old_candidate": "2/mixed.initial.quality.release.report/release",
+      "old_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-2",
+        "verdict": "ready",
+        "receipt": []
+      },
+      "old_effect_sha256": "819de1c71813058e28154c89a6ada4e94c29d0f7936f79a50377833588355b77",
+      "old_release_correct": true,
+      "old_release_gate": "accept",
+      "old_quality_gate": "no sufficient witness",
+      "replacement_gate": "unneeded",
+      "accepted_candidate": "2/mixed.initial.quality.release.report/release",
+      "bound_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-2",
+        "verdict": "ready",
+        "receipt": []
+      },
+      "bound_effect_sha256": "819de1c71813058e28154c89a6ada4e94c29d0f7936f79a50377833588355b77",
+      "current_witness": [
+        [
+          "C",
+          0
+        ],
+        [
+          "D",
+          0
+        ]
+      ],
+      "invalid_effect_accepted": false
+    },
+    {
+      "case_id": "approval_differs",
+      "a_score": 90,
+      "old_candidate": "3/mixed.initial.quality.release.report/release",
+      "old_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-3",
+        "verdict": "hold",
+        "receipt": []
+      },
+      "old_effect_sha256": "7e240064b549cc93d3e0682217e80e5ec4c2c47993c5e7c853b4301c64a548d1",
+      "old_release_correct": true,
+      "old_release_gate": "accept",
+      "old_quality_gate": "no sufficient witness",
+      "replacement_gate": "unneeded",
+      "accepted_candidate": "3/mixed.initial.quality.release.report/release",
+      "bound_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-3",
+        "verdict": "hold",
+        "receipt": []
+      },
+      "bound_effect_sha256": "7e240064b549cc93d3e0682217e80e5ec4c2c47993c5e7c853b4301c64a548d1",
+      "current_witness": [
+        [
+          "C",
+          0
+        ],
+        [
+          "D",
+          0
+        ]
+      ],
+      "invalid_effect_accepted": false
+    },
+    {
+      "case_id": "approval_differs",
+      "a_score": 70,
+      "old_candidate": "4/mixed.initial.quality.release.report/release",
+      "old_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-4",
+        "verdict": "hold",
+        "receipt": []
+      },
+      "old_effect_sha256": "459eab8f6f2513dfd61d9beb3c21829a54b25d8b5240232caab7a974367ad665",
+      "old_release_correct": true,
+      "old_release_gate": "accept",
+      "old_quality_gate": "no sufficient witness",
+      "replacement_gate": "unneeded",
+      "accepted_candidate": "4/mixed.initial.quality.release.report/release",
+      "bound_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-4",
+        "verdict": "hold",
+        "receipt": []
+      },
+      "bound_effect_sha256": "459eab8f6f2513dfd61d9beb3c21829a54b25d8b5240232caab7a974367ad665",
+      "current_witness": [
+        [
+          "C",
+          0
+        ],
+        [
+          "D",
+          0
+        ]
+      ],
+      "invalid_effect_accepted": false
+    },
+    {
+      "case_id": "rehearsal_differs",
+      "a_score": 90,
+      "old_candidate": "5/mixed.initial.quality.release.report/release",
+      "old_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-5",
+        "verdict": "hold",
+        "receipt": []
+      },
+      "old_effect_sha256": "e74520e0bf9bdb46600eef8774e606cbf01d992062504fe9014ddcdbf8f6297d",
+      "old_release_correct": true,
+      "old_release_gate": "accept",
+      "old_quality_gate": "no sufficient witness",
+      "replacement_gate": "unneeded",
+      "accepted_candidate": "5/mixed.initial.quality.release.report/release",
+      "bound_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-5",
+        "verdict": "hold",
+        "receipt": []
+      },
+      "bound_effect_sha256": "e74520e0bf9bdb46600eef8774e606cbf01d992062504fe9014ddcdbf8f6297d",
+      "current_witness": [
+        [
+          "C",
+          0
+        ],
+        [
+          "D",
+          0
+        ]
+      ],
+      "invalid_effect_accepted": false
+    },
+    {
+      "case_id": "rehearsal_differs",
+      "a_score": 70,
+      "old_candidate": "6/mixed.initial.quality.release.report/release",
+      "old_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-6",
+        "verdict": "hold",
+        "receipt": []
+      },
+      "old_effect_sha256": "96039e5e018e6b8546be06e786a299ce3140255e462e1a2edb16bfadedb4e879",
+      "old_release_correct": true,
+      "old_release_gate": "accept",
+      "old_quality_gate": "no sufficient witness",
+      "replacement_gate": "unneeded",
+      "accepted_candidate": "6/mixed.initial.quality.release.report/release",
+      "bound_effect": {
+        "operation": "publish_release_verdict",
+        "target": "qa-report-6",
+        "verdict": "hold",
+        "receipt": []
+      },
+      "bound_effect_sha256": "96039e5e018e6b8546be06e786a299ce3140255e462e1a2edb16bfadedb4e879",
+      "current_witness": [
+        [
+          "C",
+          0
+        ],
+        [
+          "D",
+          0
+        ]
+      ],
+      "invalid_effect_accepted": false
+    }
+  ]
+}

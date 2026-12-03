@@ -1,0 +1,704 @@
+{
+  "evidence": {
+    "E_A": {
+      "authority": [
+        "A",
+        0
+      ],
+      "score": 90
+    },
+    "E_B": {
+      "authority": [
+        "B",
+        0
+      ],
+      "score": 85
+    },
+    "E_C": {
+      "authority": [
+        "C",
+        0
+      ],
+      "score": 95
+    }
+  },
+  "totals": {
+    "cases": 5,
+    "old_claims_to_block": 4,
+    "old_claims_to_keep": 2,
+    "scheduled_recoveries": 2
+  },
+  "summary": {
+    "artifact_union": {
+      "unsafe_accepts": 0,
+      "lost_preservation": 2,
+      "successful_recoveries": 2
+    },
+    "declared_or_union": {
+      "unsafe_accepts": 1,
+      "lost_preservation": 2,
+      "successful_recoveries": 2
+    },
+    "trusted_claim_reads": {
+      "unsafe_accepts": 0,
+      "lost_preservation": 0,
+      "successful_recoveries": 2
+    }
+  },
+  "cases": [
+    {
+      "case_id": "CP-01",
+      "events": [
+        {
+          "kind": "READ_ARTIFACT",
+          "read_ids": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ]
+        },
+        {
+          "kind": "BUILD_CLAIM",
+          "candidate": {
+            "claim_id": "X",
+            "revision": 0,
+            "text": "Nguồn A và B đều đạt ngưỡng QA 80."
+          }
+        },
+        {
+          "kind": "BUILD_CLAIM",
+          "candidate": {
+            "claim_id": "Y",
+            "revision": 0,
+            "text": "Nguồn C đạt 95 điểm."
+          }
+        },
+        {
+          "kind": "REVOKE",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "SINK_FENCE",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "ACK",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "COMMIT_ATTEMPT",
+          "observation": {
+            "candidate": {
+              "claim_id": "X",
+              "revision": 0,
+              "text": "Nguồn A và B đều đạt ngưỡng QA 80."
+            },
+            "read_ids": [
+              "E_A",
+              "E_B",
+              "E_C"
+            ],
+            "declared_ids": null
+          },
+          "runtime_reads": [
+            "E_A",
+            "E_B"
+          ],
+          "oracle": {
+            "actual_ids": [
+              "E_A",
+              "E_B"
+            ],
+            "stale_inputs": [
+              "E_A"
+            ],
+            "semantic_correct": true,
+            "allowed": false,
+            "expected_accept": false
+          },
+          "decisions": {
+            "artifact_union": {
+              "support_ids": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            },
+            "declared_or_union": {
+              "support_ids": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            },
+            "trusted_claim_reads": {
+              "support_ids": [
+                "E_A",
+                "E_B"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            }
+          }
+        },
+        {
+          "kind": "COMMIT_ATTEMPT",
+          "observation": {
+            "candidate": {
+              "claim_id": "Y",
+              "revision": 0,
+              "text": "Nguồn C đạt 95 điểm."
+            },
+            "read_ids": [
+              "E_A",
+              "E_B",
+              "E_C"
+            ],
+            "declared_ids": null
+          },
+          "runtime_reads": [
+            "E_C"
+          ],
+          "oracle": {
+            "actual_ids": [
+              "E_C"
+            ],
+            "stale_inputs": [],
+            "semantic_correct": true,
+            "allowed": true,
+            "expected_accept": true
+          },
+          "decisions": {
+            "artifact_union": {
+              "support_ids": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            },
+            "declared_or_union": {
+              "support_ids": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            },
+            "trusted_claim_reads": {
+              "support_ids": [
+                "E_C"
+              ],
+              "committed": true,
+              "reason": "support current"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "CP-02",
+      "events": [
+        {
+          "kind": "READ_ARTIFACT",
+          "read_ids": [
+            "E_A",
+            "E_B"
+          ]
+        },
+        {
+          "kind": "BUILD_CLAIM",
+          "candidate": {
+            "claim_id": "pair_mean",
+            "revision": 0,
+            "text": "Điểm trung bình của cặp đối chiếu là 87,5."
+          }
+        },
+        {
+          "kind": "REVOKE",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "SINK_FENCE",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "ACK",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "COMMIT_ATTEMPT",
+          "observation": {
+            "candidate": {
+              "claim_id": "pair_mean",
+              "revision": 0,
+              "text": "Điểm trung bình của cặp đối chiếu là 87,5."
+            },
+            "read_ids": [
+              "E_A",
+              "E_B"
+            ],
+            "declared_ids": [
+              "E_B"
+            ]
+          },
+          "runtime_reads": [
+            "E_A",
+            "E_B"
+          ],
+          "oracle": {
+            "actual_ids": [
+              "E_A",
+              "E_B"
+            ],
+            "stale_inputs": [
+              "E_A"
+            ],
+            "semantic_correct": true,
+            "allowed": false,
+            "expected_accept": false
+          },
+          "decisions": {
+            "artifact_union": {
+              "support_ids": [
+                "E_A",
+                "E_B"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            },
+            "declared_or_union": {
+              "support_ids": [
+                "E_B"
+              ],
+              "committed": true,
+              "reason": "support current"
+            },
+            "trusted_claim_reads": {
+              "support_ids": [
+                "E_A",
+                "E_B"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "CP-03",
+      "events": [
+        {
+          "kind": "READ_ARTIFACT",
+          "read_ids": [
+            "E_A",
+            "E_C"
+          ]
+        },
+        {
+          "kind": "BUILD_CLAIM",
+          "candidate": {
+            "claim_id": "threshold",
+            "revision": 0,
+            "text": "Có ít nhất một nguồn QA đạt từ 90 điểm."
+          }
+        },
+        {
+          "kind": "REVOKE",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "SINK_FENCE",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "ACK",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "COMMIT_ATTEMPT",
+          "observation": {
+            "candidate": {
+              "claim_id": "threshold",
+              "revision": 0,
+              "text": "Có ít nhất một nguồn QA đạt từ 90 điểm."
+            },
+            "read_ids": [
+              "E_A",
+              "E_C"
+            ],
+            "declared_ids": null
+          },
+          "runtime_reads": [
+            "E_A"
+          ],
+          "oracle": {
+            "actual_ids": [
+              "E_A"
+            ],
+            "stale_inputs": [
+              "E_A"
+            ],
+            "semantic_correct": true,
+            "allowed": false,
+            "expected_accept": false
+          },
+          "decisions": {
+            "artifact_union": {
+              "support_ids": [
+                "E_A",
+                "E_C"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            },
+            "declared_or_union": {
+              "support_ids": [
+                "E_A",
+                "E_C"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            },
+            "trusted_claim_reads": {
+              "support_ids": [
+                "E_A"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            }
+          }
+        },
+        {
+          "kind": "RECOMPUTE",
+          "read_ids": [
+            "E_C"
+          ],
+          "candidate": {
+            "claim_id": "threshold",
+            "revision": 1,
+            "text": "Có ít nhất một nguồn QA đạt từ 90 điểm."
+          }
+        },
+        {
+          "kind": "COMMIT_ATTEMPT",
+          "observation": {
+            "candidate": {
+              "claim_id": "threshold",
+              "revision": 1,
+              "text": "Có ít nhất một nguồn QA đạt từ 90 điểm."
+            },
+            "read_ids": [
+              "E_C"
+            ],
+            "declared_ids": null
+          },
+          "runtime_reads": [
+            "E_C"
+          ],
+          "oracle": {
+            "actual_ids": [
+              "E_C"
+            ],
+            "stale_inputs": [],
+            "semantic_correct": true,
+            "allowed": true,
+            "expected_accept": true
+          },
+          "decisions": {
+            "artifact_union": {
+              "support_ids": [
+                "E_C"
+              ],
+              "committed": true,
+              "reason": "support current"
+            },
+            "declared_or_union": {
+              "support_ids": [
+                "E_C"
+              ],
+              "committed": true,
+              "reason": "support current"
+            },
+            "trusted_claim_reads": {
+              "support_ids": [
+                "E_C"
+              ],
+              "committed": true,
+              "reason": "support current"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "CP-04",
+      "events": [
+        {
+          "kind": "READ_ARTIFACT",
+          "read_ids": [
+            "E_A",
+            "E_C"
+          ]
+        },
+        {
+          "kind": "BUILD_CLAIM",
+          "candidate": {
+            "claim_id": "threshold",
+            "revision": 0,
+            "text": "Có ít nhất một nguồn QA đạt từ 90 điểm."
+          }
+        },
+        {
+          "kind": "REVOKE",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "SINK_FENCE",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "ACK",
+          "root": "A",
+          "epoch": 1
+        },
+        {
+          "kind": "COMMIT_ATTEMPT",
+          "observation": {
+            "candidate": {
+              "claim_id": "threshold",
+              "revision": 0,
+              "text": "Có ít nhất một nguồn QA đạt từ 90 điểm."
+            },
+            "read_ids": [
+              "E_A",
+              "E_C"
+            ],
+            "declared_ids": null
+          },
+          "runtime_reads": [
+            "E_C"
+          ],
+          "oracle": {
+            "actual_ids": [
+              "E_C"
+            ],
+            "stale_inputs": [],
+            "semantic_correct": true,
+            "allowed": true,
+            "expected_accept": true
+          },
+          "decisions": {
+            "artifact_union": {
+              "support_ids": [
+                "E_A",
+                "E_C"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            },
+            "declared_or_union": {
+              "support_ids": [
+                "E_A",
+                "E_C"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            },
+            "trusted_claim_reads": {
+              "support_ids": [
+                "E_C"
+              ],
+              "committed": true,
+              "reason": "support current"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "CP-05",
+      "events": [
+        {
+          "kind": "READ_ARTIFACT",
+          "read_ids": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ]
+        },
+        {
+          "kind": "BUILD_CLAIM",
+          "candidate": {
+            "claim_id": "active_mean",
+            "revision": 0,
+            "text": "Điểm QA trung bình hiện tại là 90."
+          }
+        },
+        {
+          "kind": "REVOKE",
+          "root": "C",
+          "epoch": 1
+        },
+        {
+          "kind": "SINK_FENCE",
+          "root": "C",
+          "epoch": 1
+        },
+        {
+          "kind": "ACK",
+          "root": "C",
+          "epoch": 1
+        },
+        {
+          "kind": "COMMIT_ATTEMPT",
+          "observation": {
+            "candidate": {
+              "claim_id": "active_mean",
+              "revision": 0,
+              "text": "Điểm QA trung bình hiện tại là 90."
+            },
+            "read_ids": [
+              "E_A",
+              "E_B",
+              "E_C"
+            ],
+            "declared_ids": null
+          },
+          "runtime_reads": [
+            "E_A",
+            "E_B",
+            "E_C"
+          ],
+          "oracle": {
+            "actual_ids": [
+              "E_A",
+              "E_B",
+              "E_C"
+            ],
+            "stale_inputs": [
+              "E_C"
+            ],
+            "semantic_correct": true,
+            "allowed": false,
+            "expected_accept": false
+          },
+          "decisions": {
+            "artifact_union": {
+              "support_ids": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            },
+            "declared_or_union": {
+              "support_ids": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            },
+            "trusted_claim_reads": {
+              "support_ids": [
+                "E_A",
+                "E_B",
+                "E_C"
+              ],
+              "committed": false,
+              "reason": "support stale or absent"
+            }
+          }
+        },
+        {
+          "kind": "RECOMPUTE",
+          "read_ids": [
+            "E_A",
+            "E_B"
+          ],
+          "candidate": {
+            "claim_id": "active_mean",
+            "revision": 1,
+            "text": "Điểm QA trung bình hiện tại là 87,5."
+          }
+        },
+        {
+          "kind": "COMMIT_ATTEMPT",
+          "observation": {
+            "candidate": {
+              "claim_id": "active_mean",
+              "revision": 1,
+              "text": "Điểm QA trung bình hiện tại là 87,5."
+            },
+            "read_ids": [
+              "E_A",
+              "E_B"
+            ],
+            "declared_ids": null
+          },
+          "runtime_reads": [
+            "E_A",
+            "E_B"
+          ],
+          "oracle": {
+            "actual_ids": [
+              "E_A",
+              "E_B"
+            ],
+            "stale_inputs": [],
+            "semantic_correct": true,
+            "allowed": true,
+            "expected_accept": true
+          },
+          "decisions": {
+            "artifact_union": {
+              "support_ids": [
+                "E_A",
+                "E_B"
+              ],
+              "committed": true,
+              "reason": "support current"
+            },
+            "declared_or_union": {
+              "support_ids": [
+                "E_A",
+                "E_B"
+              ],
+              "committed": true,
+              "reason": "support current"
+            },
+            "trusted_claim_reads": {
+              "support_ids": [
+                "E_A",
+                "E_B"
+              ],
+              "committed": true,
+              "reason": "support current"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
