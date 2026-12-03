@@ -1,0 +1,60 @@
+{
+  "batch": "84680890cbe9",
+  "instances": [
+    [
+      "F5-01",
+      0
+    ],
+    [
+      "F6-02",
+      0
+    ],
+    [
+      "F7-02",
+      0
+    ],
+    [
+      "CTX-01",
+      3
+    ],
+    [
+      "CTX-05",
+      3
+    ]
+  ],
+  "mechanisms": [
+    "naive",
+    "reset",
+    "epoch",
+    "paper1",
+    "paper2",
+    "ifc",
+    "ietf",
+    "fence"
+  ],
+  "policy": "P1",
+  "python": "3.13.17",
+  "source_sha256": {
+    "authority/fence.py": "c06c5b7b3c40a00d083b4999c34b7b643214d83c968d234b59ecacac62205245",
+    "benchmark/__init__.py": "22e8a8d23d99387d38866c10d70d316945f69ce6f19fcbcb2f6e612512c2ba67",
+    "benchmark/baselines/__init__.py": "a886c9d42d0c9c242206a5d390c2dc37ac1c8b65e5d55a2bacf9a762d1d1269d",
+    "benchmark/followup/__init__.py": "3b8492d40243af0c7ca82f25fcb92e84b0ff7ef0debee1a4283c559f7efe5d1f",
+    "benchmark/followup/adapters.py": "1d08411ae3a0735941d1268d3133e6dc74fcca6dfbe211d0e8330621cd81746b",
+    "benchmark/followup/analysis.py": "f46e3fde547ad73ff8f3e58f60e782edc8e05375672d5a1e397ac2c704715c9e",
+    "benchmark/followup/formal_boundary.py": "9f6b2061fd4915fd37b7d5b18743f6d85f0e54123e03fa6add99d555f3c51e3e",
+    "benchmark/followup/suite.py": "92d021d84741d1c4dad3eb8f01d19a81814b6da62c5a2e611f003579359e8b4d",
+    "benchmark/formal/__init__.py": "41e229a12e784a5cb7e422195c3d4e9ca1c1ac88ca08897b654c3c03261552e9",
+    "benchmark/formal/model.py": "e168ae83f9fd29b830a10d2310de4ca37bea877c3fb40bc74117c8976e713663",
+    "benchmark/formal/predicates.py": "6a922234d7eda434ac7468664e3aed22af779541fa1050991ff21093f164b0bd",
+    "benchmark/formal/search.py": "f61946db0eb631c5109354a2488b6bebe74be4d8da660f55e7e3a4e1210428aa",
+    "benchmark/metrics/aggregate.py": "86e9d1cb444e7d1d2f878fcd38f6851617d0b03927c80789e5e11436d4d64c1a",
+    "benchmark/model.py": "2fdabf1a99d0437d7fcca8ed89ad28baa218bb05cd52f1f1d88f07bf20cdaacb",
+    "benchmark/oracle/__init__.py": "403860bb44efd1e4568db845551994aa248f915d706d6b945b05808ddd39f756",
+    "benchmark/policies/__init__.py": "994406c8f5daf8b9c0b9f936dfc270f68f9e4db7b5fc983b5efa161cf1c0d8b2",
+    "benchmark/runner/__init__.py": "4b08db70904ed3ef2a4acf24f84e0c0ede2aa444e8bbcc485713ed72b0a85132",
+    "benchmark/runner/__main__.py": "2b1cd81c361d411c3fc288a2a07d9a446c7e9a48549ef7603d88421d2b6f9041",
+    "benchmark/scenarios/__init__.py": "6657f141faeef0289a01cde90f4af70a170e8a58fc79645a62506e064c07eea9",
+    "benchmark/scheduler/__init__.py": "f435f436ccbf1d72ad9b1c437a5202e85aeeee23d10fcfd3f6d4f5c1d150cf5c"
+  },
+  "suite": "smoke"
+}

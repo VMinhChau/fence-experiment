@@ -1,0 +1,69 @@
+{
+  "baseline_profile": "v3",
+  "batch": "label-check",
+  "engine": "langgraph",
+  "inference_mode": "live",
+  "instances": [
+    [
+      "F6-02",
+      0
+    ]
+  ],
+  "max_model_calls": 24,
+  "mechanisms": [
+    "fence"
+  ],
+  "model_identity": {
+    "model": "qwen/qwen3.8-27b",
+    "model_digest": null,
+    "options": {
+      "max_completion_tokens": 64,
+      "reasoning_effort": "none",
+      "seed": 42,
+      "stream": false,
+      "temperature": 0
+    },
+    "provider": "groq",
+    "timeout_seconds": 120
+  },
+  "policy": "P1",
+  "provider_request_policy": {
+    "fallback_retry_seconds": 60,
+    "max_attempts_per_call": 3,
+    "max_retry_after_seconds": 120,
+    "minimum_interval_seconds": 2.5
+  },
+  "python": "3.13.17",
+  "release_prompt_version": 2,
+  "repetitions": 3,
+  "requests_path": "traces/label-check/model_requests.jsonl",
+  "source_sha256": {
+    "authority/fence.py": "c06c5b7b3c40a00d083b4999c34b7b643214d83c968d234b59ecacac62205245",
+    "benchmark/__init__.py": "22e8a8d23d99387d38866c10d70d316945f69ce6f19fcbcb2f6e612512c2ba67",
+    "benchmark/baselines/__init__.py": "83ff8d7b606123285e16a87d1aba016802d716904b2d5d7974de6545920e51ea",
+    "benchmark/baselines/adapters.py": "6f626e1b324ef9604d550cabb40a0fe3666ddab55c567bbc17eacbe6c04c9139",
+    "benchmark/baselines/core.py": "c42b3488d0e96c8bea196ad28bdf414a3b52cb336d86a6ae6c05950f9eee7f6a",
+    "benchmark/baselines/fidelity.py": "4c5f8d10e7bda4c79dc56699a233359127d4f322a2b14bac401524a5c45e3fac",
+    "benchmark/followup/__init__.py": "3b8492d40243af0c7ca82f25fcb92e84b0ff7ef0debee1a4283c559f7efe5d1f",
+    "benchmark/followup/analysis.py": "605e341fbffb22f33664c951f6b0f5e9c69cc7e1e249d1cbfc78dd4bce59570f",
+    "benchmark/followup/formal_boundary.py": "9f6b2061fd4915fd37b7d5b18743f6d85f0e54123e03fa6add99d555f3c51e3e",
+    "benchmark/followup/suite.py": "dfd16b22424d306d2db56582ac671d38d8580ccdc546a065c0a1968b9902d2ac",
+    "benchmark/formal/__init__.py": "41e229a12e784a5cb7e422195c3d4e9ca1c1ac88ca08897b654c3c03261552e9",
+    "benchmark/formal/model.py": "e168ae83f9fd29b830a10d2310de4ca37bea877c3fb40bc74117c8976e713663",
+    "benchmark/formal/predicates.py": "6a922234d7eda434ac7468664e3aed22af779541fa1050991ff21093f164b0bd",
+    "benchmark/formal/search.py": "f61946db0eb631c5109354a2488b6bebe74be4d8da660f55e7e3a4e1210428aa",
+    "benchmark/live/__init__.py": "a15d807edbe877df9d4f1e8a5e686565ccd79e3603c77544fabb9ebabf0df7d4",
+    "benchmark/live/context.py": "850403078e225fa1d4f2c9421491c50a606381eb944b04e4d3de9a6f6f3099b7",
+    "benchmark/live/provider.py": "35d3a8e1281f1928904b288caccd6e9b1f36e1d6f2419ad286d7e6af5ab57d73",
+    "benchmark/live/workflow.py": "77d573f61e2df153f8398362f0ac7db0286b725ef24c1cd576d3491197013e5b",
+    "benchmark/metrics/aggregate.py": "18e00c9c1c550847f4c397155033b9dc66fd80ca2fc51a71d24f2ef6e8aa0acd",
+    "benchmark/model.py": "94318d9bf8b19e384da69fbec55a06abc622c616e51fe55ec56394dc90106aac",
+    "benchmark/oracle/__init__.py": "00b0a215824337c5fd44c1ea8f8f1331ba0c7d8568435ed33e7ce45b82ec9f4a",
+    "benchmark/policies/__init__.py": "994406c8f5daf8b9c0b9f936dfc270f68f9e4db7b5fc983b5efa161cf1c0d8b2",
+    "benchmark/runner/__init__.py": "48f91fb4d4d41da083204badee9c12a3b6af08ec155c71de0a37109bfc174e4f",
+    "benchmark/runner/__main__.py": "6c56c3ed1755df296a6567b399cd00eaf8316a8bccc7443f04534c815114a63d",
+    "benchmark/scenarios/__init__.py": "6657f141faeef0289a01cde90f4af70a170e8a58fc79645a62506e064c07eea9",
+    "benchmark/scheduler/__init__.py": "379d03ea5e99f46dd445743992735ef454e211e909060303306c73e7ae9fb6a8"
+  },
+  "suite": "live-pilot"
+}

@@ -1,0 +1,17 @@
+{
+  "arm": "authority-enforcement",
+  "failed_model_requests": 0,
+  "mode": "mock",
+  "paired_cases": 7,
+  "policy": "P2",
+  "real_model_calls": 0,
+  "recorded_policy_violations": 3,
+  "request_records": 26,
+  "semantic_effect_verdicts": {
+    "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+    "CONFIRMED_VIOLATION": 3,
+    "NOT_APPLICABLE": 1
+  },
+  "valid_acks": 7,
+  "world_runs": 14
+}

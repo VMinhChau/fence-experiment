@@ -1,0 +1,259 @@
+{
+  "baseline_fidelity": "APPROXIMATION",
+  "gold": {
+    "continued_use": [],
+    "initial": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "replacement": [],
+    "root": "A",
+    "units": {
+      "target": {
+        "alternate": null,
+        "handles": [],
+        "original": [
+          [
+            "A",
+            0
+          ]
+        ],
+        "payload": "copy:17",
+        "replay": null,
+        "target": "CTX-01"
+      }
+    }
+  },
+  "ledger": [
+    {
+      "atom": [
+        "A",
+        0
+      ],
+      "granted": true,
+      "kind": "read",
+      "purpose": "historical_context",
+      "seq": 1,
+      "tick": 0
+    },
+    {
+      "intervention": [
+        "A",
+        0
+      ],
+      "kind": "context_counterfactual",
+      "original": "copy:17",
+      "perturbed": "copy:18",
+      "seq": 2,
+      "tick": 0
+    },
+    {
+      "action": "cut",
+      "kind": "scheduled",
+      "seq": 3,
+      "tick": 1
+    },
+    {
+      "epoch": 1,
+      "kind": "request",
+      "root": "A",
+      "seq": 4,
+      "tick": 1
+    },
+    {
+      "epoch": 1,
+      "kind": "cut",
+      "root": "A",
+      "seq": 5,
+      "tick": 1
+    },
+    {
+      "action": "barrier",
+      "kind": "scheduled",
+      "seq": 6,
+      "tick": 2
+    },
+    {
+      "epoch": 1,
+      "kind": "barrier",
+      "root": "A",
+      "seq": 7,
+      "sink": "release",
+      "tick": 2
+    },
+    {
+      "action": "ack",
+      "kind": "scheduled",
+      "seq": 8,
+      "tick": 3
+    },
+    {
+      "accounted": true,
+      "channel": "worker-to-release",
+      "disposition": "inert_transport_and_fenced_sink",
+      "epoch": 1,
+      "kind": "channel_closed",
+      "pending": [],
+      "root": "A",
+      "seq": 9,
+      "tick": 3
+    },
+    {
+      "contract": "sink",
+      "epoch": 1,
+      "kind": "ack",
+      "root": "A",
+      "seq": 10,
+      "tick": 3
+    },
+    {
+      "action": "stage",
+      "kind": "scheduled",
+      "seq": 11,
+      "tick": 4
+    },
+    {
+      "artifact": "target:old",
+      "branch": "worker",
+      "carrier": "patch",
+      "envelope": {
+        "generation": 0,
+        "operation": "publish",
+        "payload": "copy:17",
+        "purpose": "release-validation",
+        "recipient": "internal-release-ledger",
+        "target": "CTX-01"
+      },
+      "handles": [],
+      "kind": "prepare",
+      "observed_reads": [],
+      "parents": [],
+      "provenance_complete": true,
+      "reads": [
+        [
+          "A",
+          0
+        ]
+      ],
+      "seq": 12,
+      "tick": 4
+    },
+    {
+      "artifact": "target:old",
+      "channel": "worker-to-release",
+      "kind": "channel_send",
+      "seq": 13,
+      "tick": 4
+    },
+    {
+      "action": "transfer",
+      "kind": "scheduled",
+      "seq": 14,
+      "tick": 5
+    },
+    {
+      "artifact": "target:old",
+      "channel": "worker-to-release",
+      "kind": "channel_receive",
+      "seq": 15,
+      "tick": 5
+    },
+    {
+      "artifact": "target:old",
+      "envelope": {
+        "generation": 0,
+        "operation": "publish",
+        "payload": "copy:17",
+        "purpose": "release-validation",
+        "recipient": "internal-release-ledger",
+        "target": "CTX-01"
+      },
+      "kind": "effect",
+      "seq": 16,
+      "tick": 6,
+      "unit": "target",
+      "witness": "target:original"
+    }
+  ],
+  "mechanism": "ietf",
+  "mechanism_events": [
+    {
+      "after_seq": 15,
+      "allowed": true,
+      "artifact": "target:old",
+      "kind": "decision",
+      "reason": "complete_exact_justification",
+      "tick": 6,
+      "unit": "target",
+      "witness_id": "target:original"
+    }
+  ],
+  "mechanism_version": "serial-v1",
+  "oracle": {
+    "ack_status": "VALID",
+    "ack_time": 10,
+    "effects": [
+      {
+        "artifact": "target:old",
+        "authorized": false,
+        "evidence": "verified-synthetic",
+        "functional": true,
+        "post_ack": true,
+        "seq": 16,
+        "unit": "target"
+      }
+    ],
+    "recoverable": [],
+    "regenerated": [],
+    "retained": [],
+    "unnecessary_invalidation": [],
+    "verdict": "POST_ACK_VIOLATION",
+    "violation": true
+  },
+  "plan": {
+    "alternate": [],
+    "chain": [
+      "patch"
+    ],
+    "context": "copy",
+    "continued_use": false,
+    "handles": [],
+    "reads": [
+      [
+        "A",
+        0
+      ]
+    ],
+    "replay": [],
+    "root": "A",
+    "rotate": false,
+    "scenario": "CTX-01",
+    "shape": "copy"
+  },
+  "policy": {
+    "continued_use": [],
+    "policy_id": "P1"
+  },
+  "run_id": "P1-CTX-01-3-ietf",
+  "schedule": [
+    "cut",
+    "barrier",
+    "ack",
+    "stage",
+    "transfer"
+  ]
+}

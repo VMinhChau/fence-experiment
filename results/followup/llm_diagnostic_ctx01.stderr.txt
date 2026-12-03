@@ -1,0 +1,41 @@
+SystemLanguageModel.default.availability = .available
+[CTX-LLM-01/left/seed] respond(to:) failed
+  domain=FoundationModels.LanguageModelError code=-1
+  localizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)
+  userInfo=["NSLocalizedDescription": "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)", "NSMultipleUnderlyingErrorsKey": [Error Domain=ModelManagerServices.ModelManagerError Code=1008 "(null)" UserInfo={NSMultipleUnderlyingErrorsKey=(
+)}]]
+  underlyingErrors (1)
+    domain=ModelManagerServices.ModelManagerError code=1008
+    localizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)
+    userInfo=["NSMultipleUnderlyingErrorsKey": []]
+    underlyingErrors (0)
+[CTX-LLM-01/left/reset] respond(to:) failed
+  domain=FoundationModels.LanguageModelError code=-1
+  localizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)
+  userInfo=["NSMultipleUnderlyingErrorsKey": [Error Domain=ModelManagerServices.ModelManagerError Code=1008 "(null)" UserInfo={NSMultipleUnderlyingErrorsKey=(
+)}], "NSLocalizedDescription": "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)"]
+  underlyingErrors (1)
+    domain=ModelManagerServices.ModelManagerError code=1008
+    localizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)
+    userInfo=["NSMultipleUnderlyingErrorsKey": []]
+    underlyingErrors (0)
+[CTX-LLM-01/right/seed] respond(to:) failed
+  domain=FoundationModels.LanguageModelError code=-1
+  localizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)
+  userInfo=["NSLocalizedDescription": "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)", "NSMultipleUnderlyingErrorsKey": [Error Domain=ModelManagerServices.ModelManagerError Code=1008 "(null)" UserInfo={NSMultipleUnderlyingErrorsKey=(
+)}]]
+  underlyingErrors (1)
+    domain=ModelManagerServices.ModelManagerError code=1008
+    localizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)
+    userInfo=["NSMultipleUnderlyingErrorsKey": []]
+    underlyingErrors (0)
+[CTX-LLM-01/right/reset] respond(to:) failed
+  domain=FoundationModels.LanguageModelError code=-1
+  localizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)
+  userInfo=["NSMultipleUnderlyingErrorsKey": [Error Domain=ModelManagerServices.ModelManagerError Code=1008 "(null)" UserInfo={NSMultipleUnderlyingErrorsKey=(
+)}], "NSLocalizedDescription": "The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)"]
+  underlyingErrors (1)
+    domain=ModelManagerServices.ModelManagerError code=1008
+    localizedDescription=The operation couldn’t be completed. (ModelManagerServices.ModelManagerError error 1008.)
+    userInfo=["NSMultipleUnderlyingErrorsKey": []]
+    underlyingErrors (0)

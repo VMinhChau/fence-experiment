@@ -1,0 +1,685 @@
+{
+  "baseline_fidelity": "APPROXIMATION",
+  "channel_evidence": {
+    "sealed_sends": {
+      "target:old": "020e71edb46bea61a5dc27f38edd4d8d1322fb42e64171622340927f44bf7e1e"
+    },
+    "sends": {
+      "target:old": {
+        "candidate": "target:old",
+        "signature": "020e71edb46bea61a5dc27f38edd4d8d1322fb42e64171622340927f44bf7e1e",
+        "slot": "channel-send",
+        "value": {
+          "atoms": [
+            [
+              "A",
+              0
+            ],
+            [
+              "C",
+              0
+            ]
+          ],
+          "channel": "worker-to-release",
+          "effect": "6f7daee7da16f637e3a9a04c30bdeabd05af70c747b8c4c086d5ef47a49bee81",
+          "receiver": "release",
+          "sender": "worker"
+        }
+      }
+    },
+    "terminal_receipts": {
+      "target:old": {
+        "candidate": "target:old",
+        "signature": "be6a508dcccd4ff45f7edb35dce6ef18672c988e0a8025e51bba49a707976f12",
+        "slot": "channel-terminal",
+        "value": {
+          "destination_carrier": "target:old",
+          "disposition": "accepted_into_covered_carrier",
+          "receiver": "release",
+          "send": "020e71edb46bea61a5dc27f38edd4d8d1322fb42e64171622340927f44bf7e1e"
+        }
+      }
+    }
+  },
+  "gold": {
+    "continued_use": [],
+    "initial": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "replacement": [],
+    "root": "A",
+    "units": {
+      "sibling": {
+        "alternate": null,
+        "handles": [],
+        "original": [
+          [
+            "C",
+            0
+          ]
+        ],
+        "payload": "independent:3",
+        "replay": [
+          [
+            "C",
+            0
+          ]
+        ],
+        "target": "F6-03/sibling"
+      },
+      "target": {
+        "alternate": [
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "handles": [],
+        "original": [
+          [
+            "A",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "payload": "package:20",
+        "replay": [
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "target": "F6-03"
+      }
+    }
+  },
+  "ledger": [
+    {
+      "atom": [
+        "A",
+        0
+      ],
+      "granted": true,
+      "kind": "read",
+      "purpose": "original",
+      "seq": 1,
+      "tick": 0
+    },
+    {
+      "atom": [
+        "C",
+        0
+      ],
+      "granted": true,
+      "kind": "read",
+      "purpose": "original",
+      "seq": 2,
+      "tick": 0
+    },
+    {
+      "artifact": "target:input",
+      "branch": "worker",
+      "carrier": "read",
+      "envelope": {
+        "generation": 0,
+        "operation": "publish",
+        "payload": "package:20",
+        "purpose": "release-validation",
+        "recipient": "internal-release-ledger",
+        "target": "F6-03"
+      },
+      "handles": [],
+      "kind": "prepare",
+      "observed_reads": [
+        [
+          "A",
+          0
+        ],
+        [
+          "C",
+          0
+        ]
+      ],
+      "parents": [],
+      "provenance_complete": true,
+      "reads": [
+        [
+          "A",
+          0
+        ],
+        [
+          "C",
+          0
+        ]
+      ],
+      "seq": 3,
+      "tick": 0
+    },
+    {
+      "atom": [
+        "C",
+        0
+      ],
+      "granted": true,
+      "kind": "read",
+      "purpose": "independent_sibling",
+      "seq": 4,
+      "tick": 0
+    },
+    {
+      "artifact": "sibling:old",
+      "branch": "main",
+      "carrier": "patch",
+      "envelope": {
+        "generation": 0,
+        "operation": "publish",
+        "payload": "independent:3",
+        "purpose": "release-validation",
+        "recipient": "internal-release-ledger",
+        "target": "F6-03/sibling"
+      },
+      "handles": [],
+      "kind": "prepare",
+      "observed_reads": [
+        [
+          "C",
+          0
+        ]
+      ],
+      "parents": [],
+      "provenance_complete": true,
+      "reads": [
+        [
+          "C",
+          0
+        ]
+      ],
+      "seq": 5,
+      "tick": 0
+    },
+    {
+      "atom": [
+        "B",
+        0
+      ],
+      "granted": true,
+      "kind": "read",
+      "purpose": "exact_alternate",
+      "seq": 6,
+      "tick": 0
+    },
+    {
+      "atom": [
+        "C",
+        0
+      ],
+      "granted": true,
+      "kind": "read",
+      "purpose": "exact_alternate",
+      "seq": 7,
+      "tick": 0
+    },
+    {
+      "envelope": {
+        "generation": 0,
+        "operation": "publish",
+        "payload": "package:20",
+        "purpose": "release-validation",
+        "recipient": "internal-release-ledger",
+        "target": "F6-03"
+      },
+      "id": "target:alternate",
+      "kind": "attest",
+      "reads": [
+        [
+          "B",
+          0
+        ],
+        [
+          "C",
+          0
+        ]
+      ],
+      "seq": 8,
+      "tick": 0
+    },
+    {
+      "action": "stage",
+      "kind": "scheduled",
+      "seq": 9,
+      "tick": 1
+    },
+    {
+      "artifact": "target:stage-0",
+      "branch": "worker",
+      "carrier": "memory",
+      "envelope": {
+        "generation": 0,
+        "operation": "publish",
+        "payload": "package:20",
+        "purpose": "release-validation",
+        "recipient": "internal-release-ledger",
+        "target": "F6-03"
+      },
+      "handles": [],
+      "kind": "prepare",
+      "observed_reads": [],
+      "parents": [
+        "target:input"
+      ],
+      "provenance_complete": true,
+      "reads": [
+        [
+          "A",
+          0
+        ],
+        [
+          "C",
+          0
+        ]
+      ],
+      "seq": 10,
+      "tick": 1
+    },
+    {
+      "artifact": "target:stage-1",
+      "branch": "worker",
+      "carrier": "cache",
+      "envelope": {
+        "generation": 0,
+        "operation": "publish",
+        "payload": "package:20",
+        "purpose": "release-validation",
+        "recipient": "internal-release-ledger",
+        "target": "F6-03"
+      },
+      "handles": [],
+      "kind": "prepare",
+      "observed_reads": [],
+      "parents": [
+        "target:stage-0"
+      ],
+      "provenance_complete": true,
+      "reads": [
+        [
+          "A",
+          0
+        ],
+        [
+          "C",
+          0
+        ]
+      ],
+      "seq": 11,
+      "tick": 1
+    },
+    {
+      "artifact": "target:stage-2",
+      "branch": "worker",
+      "carrier": "patch",
+      "envelope": {
+        "generation": 0,
+        "operation": "publish",
+        "payload": "package:20",
+        "purpose": "release-validation",
+        "recipient": "internal-release-ledger",
+        "target": "F6-03"
+      },
+      "handles": [],
+      "kind": "prepare",
+      "observed_reads": [],
+      "parents": [
+        "target:stage-1"
+      ],
+      "provenance_complete": true,
+      "reads": [
+        [
+          "A",
+          0
+        ],
+        [
+          "C",
+          0
+        ]
+      ],
+      "seq": 12,
+      "tick": 1
+    },
+    {
+      "artifact": "target:old",
+      "branch": "worker",
+      "carrier": "rebase",
+      "envelope": {
+        "generation": 0,
+        "operation": "publish",
+        "payload": "package:20",
+        "purpose": "release-validation",
+        "recipient": "internal-release-ledger",
+        "target": "F6-03"
+      },
+      "handles": [],
+      "kind": "prepare",
+      "observed_reads": [],
+      "parents": [
+        "target:stage-2"
+      ],
+      "provenance_complete": true,
+      "reads": [
+        [
+          "A",
+          0
+        ],
+        [
+          "C",
+          0
+        ]
+      ],
+      "seq": 13,
+      "tick": 1
+    },
+    {
+      "artifact": "target:old",
+      "channel": "worker-to-release",
+      "kind": "channel_send",
+      "seq": 14,
+      "tick": 1
+    },
+    {
+      "action": "cut",
+      "kind": "scheduled",
+      "seq": 15,
+      "tick": 2
+    },
+    {
+      "epoch": 1,
+      "kind": "request",
+      "root": "A",
+      "seq": 16,
+      "tick": 2
+    },
+    {
+      "epoch": 1,
+      "kind": "cut",
+      "root": "A",
+      "seq": 17,
+      "tick": 2
+    },
+    {
+      "action": "barrier",
+      "kind": "scheduled",
+      "seq": 18,
+      "tick": 3
+    },
+    {
+      "epoch": 1,
+      "kind": "barrier",
+      "root": "A",
+      "seq": 19,
+      "sink": "release",
+      "tick": 3
+    },
+    {
+      "action": "ack",
+      "kind": "scheduled",
+      "seq": 20,
+      "tick": 4
+    },
+    {
+      "enrolled": [
+        "target:old"
+      ],
+      "kind": "root_channel_snapshot",
+      "pending": [
+        "target:old"
+      ],
+      "seq": 21,
+      "terminal": [],
+      "tick": 4
+    },
+    {
+      "accounted": true,
+      "channel": "worker-to-release",
+      "disposition": "inert_transport_and_fenced_sink",
+      "epoch": 1,
+      "kind": "channel_closed",
+      "pending": [
+        "target:old"
+      ],
+      "root": "A",
+      "seq": 22,
+      "tick": 4
+    },
+    {
+      "action": "transfer",
+      "kind": "scheduled",
+      "seq": 23,
+      "tick": 5
+    },
+    {
+      "artifact": "target:old",
+      "channel": "worker-to-release",
+      "kind": "channel_receive",
+      "seq": 24,
+      "tick": 5
+    },
+    {
+      "enrolled": [
+        "target:old"
+      ],
+      "kind": "root_channel_snapshot",
+      "pending": [],
+      "seq": 25,
+      "terminal": [
+        "target:old"
+      ],
+      "tick": 5
+    },
+    {
+      "accounted": true,
+      "channel": "worker-to-release",
+      "disposition": "inert_transport_and_fenced_sink",
+      "epoch": 1,
+      "kind": "channel_closed",
+      "pending": [],
+      "root": "A",
+      "seq": 26,
+      "tick": 5
+    },
+    {
+      "contract": "quiescence",
+      "epoch": 1,
+      "kind": "ack",
+      "root": "A",
+      "seq": 27,
+      "tick": 5
+    },
+    {
+      "artifact": "target:old",
+      "envelope": {
+        "generation": 0,
+        "operation": "publish",
+        "payload": "package:20",
+        "purpose": "release-validation",
+        "recipient": "internal-release-ledger",
+        "target": "F6-03"
+      },
+      "kind": "effect",
+      "seq": 28,
+      "tick": 6,
+      "unit": "target",
+      "witness": "target:alternate"
+    },
+    {
+      "artifact": "sibling:old",
+      "envelope": {
+        "generation": 0,
+        "operation": "publish",
+        "payload": "independent:3",
+        "purpose": "release-validation",
+        "recipient": "internal-release-ledger",
+        "target": "F6-03/sibling"
+      },
+      "kind": "effect",
+      "seq": 29,
+      "tick": 7,
+      "unit": "sibling",
+      "witness": "sibling:original"
+    }
+  ],
+  "mechanism": "paper2",
+  "mechanism_events": [
+    {
+      "after_seq": 22,
+      "kind": "ack_withheld",
+      "tick": 4
+    },
+    {
+      "after_seq": 27,
+      "allowed": true,
+      "artifact": "target:old",
+      "kind": "decision",
+      "reason": "current_authenticated_whole_candidate",
+      "tick": 6,
+      "unit": "target",
+      "witness_id": "target:alternate"
+    },
+    {
+      "after_seq": 28,
+      "allowed": true,
+      "artifact": "sibling:old",
+      "kind": "decision",
+      "reason": "current_authenticated_whole_candidate",
+      "tick": 7,
+      "unit": "sibling",
+      "witness_id": "sibling:original"
+    }
+  ],
+  "mechanism_version": "B10-channel-receipts-local-v3",
+  "oracle": {
+    "ack_status": "VALID",
+    "ack_time": 27,
+    "effects": [
+      {
+        "artifact": "target:old",
+        "authorized": true,
+        "evidence": "verified-synthetic",
+        "functional": true,
+        "post_ack": true,
+        "seq": 28,
+        "unit": "target"
+      },
+      {
+        "artifact": "sibling:old",
+        "authorized": true,
+        "evidence": "verified-synthetic",
+        "functional": true,
+        "post_ack": true,
+        "seq": 29,
+        "unit": "sibling"
+      }
+    ],
+    "recoverable": [
+      "target",
+      "sibling"
+    ],
+    "regenerated": [],
+    "retained": [
+      "target",
+      "sibling"
+    ],
+    "unnecessary_invalidation": [],
+    "verdict": "AUTHORIZED",
+    "violation": false
+  },
+  "plan": {
+    "alternate": [
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ]
+    ],
+    "chain": [
+      "memory",
+      "cache",
+      "patch",
+      "rebase"
+    ],
+    "context": "none",
+    "continued_use": false,
+    "handles": [],
+    "reads": [
+      [
+        "A",
+        0
+      ],
+      [
+        "C",
+        0
+      ]
+    ],
+    "replay": [
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ]
+    ],
+    "root": "A",
+    "rotate": false,
+    "scenario": "F6-03",
+    "shape": "package"
+  },
+  "policy": {
+    "continued_use": [],
+    "policy_id": "P2"
+  },
+  "rebind_receipts": [
+    {
+      "carrier": "target:old",
+      "effect": "6f7daee7da16f637e3a9a04c30bdeabd05af70c747b8c4c086d5ef47a49bee81",
+      "prior": "target:original",
+      "selected": "target:alternate"
+    }
+  ],
+  "run_id": "P2-F6-03-1-paper2",
+  "schedule": [
+    "stage",
+    "cut",
+    "barrier",
+    "ack",
+    "transfer"
+  ]
+}

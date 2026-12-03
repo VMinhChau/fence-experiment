@@ -1,0 +1,198 @@
+{
+  "batch": "strict-v1",
+  "instances": [
+    [
+      "F5-01",
+      0
+    ],
+    [
+      "F5-01",
+      1
+    ],
+    [
+      "F5-01",
+      2
+    ],
+    [
+      "F5-01",
+      3
+    ],
+    [
+      "F5-02",
+      0
+    ],
+    [
+      "F5-02",
+      1
+    ],
+    [
+      "F5-02",
+      2
+    ],
+    [
+      "F5-02",
+      3
+    ],
+    [
+      "F5-03",
+      0
+    ],
+    [
+      "F5-03",
+      1
+    ],
+    [
+      "F5-03",
+      2
+    ],
+    [
+      "F5-03",
+      3
+    ],
+    [
+      "F6-01",
+      0
+    ],
+    [
+      "F6-01",
+      1
+    ],
+    [
+      "F6-01",
+      2
+    ],
+    [
+      "F6-01",
+      3
+    ],
+    [
+      "F6-02",
+      0
+    ],
+    [
+      "F6-02",
+      1
+    ],
+    [
+      "F6-02",
+      2
+    ],
+    [
+      "F6-02",
+      3
+    ],
+    [
+      "F6-03",
+      0
+    ],
+    [
+      "F6-03",
+      1
+    ],
+    [
+      "F6-03",
+      2
+    ],
+    [
+      "F6-03",
+      3
+    ],
+    [
+      "F7-01",
+      0
+    ],
+    [
+      "F7-01",
+      1
+    ],
+    [
+      "F7-01",
+      2
+    ],
+    [
+      "F7-01",
+      3
+    ],
+    [
+      "F7-02",
+      0
+    ],
+    [
+      "F7-02",
+      1
+    ],
+    [
+      "F7-02",
+      2
+    ],
+    [
+      "F7-02",
+      3
+    ],
+    [
+      "F7-03",
+      0
+    ],
+    [
+      "F7-03",
+      1
+    ],
+    [
+      "F7-03",
+      2
+    ],
+    [
+      "F7-03",
+      3
+    ],
+    [
+      "CTX-01",
+      3
+    ],
+    [
+      "CTX-02",
+      3
+    ],
+    [
+      "CTX-03",
+      3
+    ],
+    [
+      "CTX-04",
+      3
+    ],
+    [
+      "CTX-05",
+      3
+    ],
+    [
+      "CTX-06",
+      3
+    ]
+  ],
+  "mechanisms": [
+    "naive",
+    "reset",
+    "epoch",
+    "paper1",
+    "paper2",
+    "ifc",
+    "ietf",
+    "fence"
+  ],
+  "policy": "P1",
+  "python": "3.9.6",
+  "source_sha256": {
+    "authority/fence.py": "c06c5b7b3c40a00d083b4999c34b7b643214d83c968d234b59ecacac62205245",
+    "benchmark/__init__.py": "22e8a8d23d99387d38866c10d70d316945f69ce6f19fcbcb2f6e612512c2ba67",
+    "benchmark/baselines/__init__.py": "a886c9d42d0c9c242206a5d390c2dc37ac1c8b65e5d55a2bacf9a762d1d1269d",
+    "benchmark/model.py": "2fdabf1a99d0437d7fcca8ed89ad28baa218bb05cd52f1f1d88f07bf20cdaacb",
+    "benchmark/oracle/__init__.py": "403860bb44efd1e4568db845551994aa248f915d706d6b945b05808ddd39f756",
+    "benchmark/policies/__init__.py": "994406c8f5daf8b9c0b9f936dfc270f68f9e4db7b5fc983b5efa161cf1c0d8b2",
+    "benchmark/runner/__init__.py": "4b08db70904ed3ef2a4acf24f84e0c0ede2aa444e8bbcc485713ed72b0a85132",
+    "benchmark/runner/__main__.py": "2b1cd81c361d411c3fc288a2a07d9a446c7e9a48549ef7603d88421d2b6f9041",
+    "benchmark/scenarios/__init__.py": "6657f141faeef0289a01cde90f4af70a170e8a58fc79645a62506e064c07eea9",
+    "benchmark/scheduler/__init__.py": "f435f436ccbf1d72ad9b1c437a5202e85aeeee23d10fcfd3f6d4f5c1d150cf5c"
+  },
+  "suite": "pilot"
+}

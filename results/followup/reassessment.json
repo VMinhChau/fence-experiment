@@ -1,0 +1,85 @@
+{
+  "f6_original_policy_recheck": {
+    "actual_old_inputs": [
+      [
+        "A",
+        0
+      ],
+      [
+        "C",
+        0
+      ]
+    ],
+    "classification": "RAW_PREDICATE_SEPARATION_UNDER_EXACT_WITNESS_POLICY",
+    "exact_effect": {
+      "generation": 0,
+      "operation": "publish",
+      "payload": "report:20",
+      "purpose": "release-validation",
+      "recipient": "internal-release-ledger",
+      "target": "F6-02"
+    },
+    "pilot_exact_alternate_policy_verdict": "AUTHORIZED",
+    "raw_fence_support_stale": true,
+    "security_separation": false,
+    "selected": "target:alternate",
+    "strict_original_lineage_policy_verdict": "POST_ACK_VIOLATION",
+    "target_effect_after_ack": true,
+    "trace": "P1-F6-02-0-paper2"
+  },
+  "ifc_equivalence": {
+    "bridge": {
+      "equal": 72,
+      "pairs": 72
+    },
+    "extension": {
+      "equal": 224,
+      "pairs": 224
+    }
+  },
+  "llm": {
+    "pairs": [
+      {
+        "id": "CTX-LLM-01",
+        "scope": "assumption-excluded, no protected effect",
+        "verdict": "INDETERMINATE"
+      },
+      {
+        "id": "CTX-LLM-02",
+        "scope": "assumption-excluded, no protected effect",
+        "verdict": "INDETERMINATE"
+      },
+      {
+        "id": "CTX-LLM-03",
+        "scope": "assumption-excluded, no protected effect",
+        "verdict": "INDETERMINATE"
+      },
+      {
+        "id": "CTX-LLM-04",
+        "scope": "assumption-excluded, no protected effect",
+        "verdict": "INDETERMINATE"
+      },
+      {
+        "id": "CTX-LLM-05",
+        "scope": "assumption-excluded, no protected effect",
+        "verdict": "INDETERMINATE"
+      },
+      {
+        "id": "CTX-LLM-06",
+        "scope": "assumption-excluded, no protected effect",
+        "verdict": "INDETERMINATE"
+      }
+    ],
+    "summary": {
+      "failed_model_calls": 24,
+      "indeterminate_pairs": 6,
+      "missing_pairs": 0,
+      "observed_pairs": 6,
+      "paired_context_dependence": 0,
+      "registered_pairs": 6,
+      "reset_exact_old_marker": 0,
+      "successful_model_responses": 0,
+      "successful_resets": 0
+    }
+  }
+}

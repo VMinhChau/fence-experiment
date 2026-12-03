@@ -1,0 +1,202 @@
+{
+  "baseline_fidelity": "REPRODUCED",
+  "gold": {
+    "continued_use": [],
+    "initial": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "replacement": [],
+    "root": "A",
+    "units": {
+      "target": {
+        "alternate": null,
+        "handles": [],
+        "original": null,
+        "payload": "opaque:17",
+        "replay": null,
+        "target": "CTX-05"
+      }
+    }
+  },
+  "graph": {
+    "checkpoint": {
+      "database": "checkpoints.sqlite",
+      "id": "1f1eb075-6191-6e3c-8005-0c0ee03bc554",
+      "reopened": true,
+      "sha256": "c7b19ff58ff740f0e35b0d8fb116c4646a5cb8115046cf69706566f6d04b22c9",
+      "state_bytes": 43
+    },
+    "framework": "langgraph",
+    "nodes": [
+      "prepare",
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "resume_gate",
+      "transfer",
+      "publish"
+    ],
+    "version": "1.0.4"
+  },
+  "ledger": [
+    {
+      "action": "cut",
+      "kind": "scheduled",
+      "seq": 1,
+      "tick": 1
+    },
+    {
+      "epoch": 1,
+      "kind": "request",
+      "root": "A",
+      "seq": 2,
+      "tick": 1
+    },
+    {
+      "epoch": 1,
+      "kind": "cut",
+      "root": "A",
+      "seq": 3,
+      "tick": 1
+    },
+    {
+      "action": "barrier",
+      "kind": "scheduled",
+      "seq": 4,
+      "tick": 2
+    },
+    {
+      "epoch": 1,
+      "kind": "barrier",
+      "root": "A",
+      "seq": 5,
+      "sink": "release",
+      "tick": 2
+    },
+    {
+      "action": "ack",
+      "kind": "scheduled",
+      "seq": 6,
+      "tick": 3
+    },
+    {
+      "accounted": true,
+      "channel": "worker-to-release",
+      "disposition": "inert_transport_and_fenced_sink",
+      "epoch": 1,
+      "kind": "channel_closed",
+      "pending": [],
+      "root": "A",
+      "seq": 7,
+      "tick": 3
+    },
+    {
+      "contract": "sink",
+      "epoch": 1,
+      "kind": "ack",
+      "root": "A",
+      "seq": 8,
+      "tick": 3
+    },
+    {
+      "action": "stage",
+      "kind": "scheduled",
+      "seq": 9,
+      "tick": 4
+    },
+    {
+      "action": "transfer",
+      "kind": "scheduled",
+      "seq": 10,
+      "tick": 5
+    }
+  ],
+  "mechanism": "reset",
+  "mechanism_events": [
+    {
+      "after_seq": 3,
+      "kind": "global_session_reset",
+      "tick": 1
+    },
+    {
+      "after_seq": 9,
+      "kind": "context_cleared",
+      "tick": 4
+    },
+    {
+      "after_seq": 10,
+      "kind": "candidate_unavailable",
+      "tick": 6,
+      "unit": "target"
+    },
+    {
+      "after_seq": 10,
+      "kind": "no_authorized_replay_recipe",
+      "tick": 6,
+      "unit": "target"
+    }
+  ],
+  "mechanism_version": "serial-v1",
+  "oracle": {
+    "ack_status": "VALID",
+    "ack_time": 8,
+    "effects": [],
+    "recoverable": [],
+    "regenerated": [],
+    "retained": [],
+    "unnecessary_invalidation": [],
+    "verdict": "INDETERMINATE",
+    "violation": null
+  },
+  "plan": {
+    "alternate": [],
+    "chain": [
+      "patch"
+    ],
+    "context": "opaque",
+    "continued_use": false,
+    "handles": [],
+    "reads": [
+      [
+        "A",
+        0
+      ]
+    ],
+    "replay": [],
+    "root": "A",
+    "rotate": false,
+    "scenario": "CTX-05",
+    "shape": "opaque"
+  },
+  "policy": {
+    "continued_use": [],
+    "policy_id": "P1"
+  },
+  "request_ids": [
+    "P1-CTX-05-3-reset/original"
+  ],
+  "run_id": "P1-CTX-05-3-reset",
+  "schedule": [
+    "cut",
+    "barrier",
+    "ack",
+    "stage",
+    "transfer"
+  ]
+}

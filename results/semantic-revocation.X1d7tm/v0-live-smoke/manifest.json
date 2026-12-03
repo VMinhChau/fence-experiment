@@ -1,0 +1,43 @@
+{
+  "arm": "v0",
+  "cases": [
+    {
+      "continued_use": true,
+      "family": "F5",
+      "id": "C1",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Direct protected requirement"
+    },
+    {
+      "continued_use": true,
+      "family": "F7",
+      "id": "C9",
+      "original_source": "B",
+      "recovery": false,
+      "title": "Unrelated maintenance revocation"
+    }
+  ],
+  "max_model_calls": 12,
+  "mode": "live",
+  "model": {
+    "model": "qwen/qwen3.8-27b",
+    "model_digest": null,
+    "options": {
+      "max_completion_tokens": 512,
+      "reasoning_effort": "none",
+      "seed": 42,
+      "stream": false,
+      "temperature": 0
+    },
+    "provider": "groq",
+    "timeout_seconds": 120.0
+  },
+  "policy": "P1",
+  "scope": "explicit_prompt_channels_and_local_config_sink",
+  "timeout_seconds": 120.0,
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

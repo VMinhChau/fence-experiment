@@ -1,0 +1,237 @@
+{
+  "by_mechanism": {
+    "P1/epoch": {
+      "observed_input_pav": {
+        "applicable": 24,
+        "rate": 0.75,
+        "violations": 18
+      },
+      "post_ack_effects": 45,
+      "recorded_policy_pav": {
+        "applicable": 24,
+        "rate": 0.75,
+        "violations": 18
+      },
+      "recorded_support_pav": {
+        "applicable": 24,
+        "rate": 0.75,
+        "violations": 18
+      },
+      "recoverable": 39,
+      "recovery_reads": 0,
+      "recovery_tokens": 0,
+      "runs": 24,
+      "semantic_pav": {
+        "applicable": 0,
+        "rate": null,
+        "violations": 0
+      },
+      "valid_acks": 24,
+      "work": 27
+    },
+    "P1/fence": {
+      "observed_input_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "post_ack_effects": 39,
+      "recorded_policy_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "recorded_support_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "recoverable": 39,
+      "recovery_reads": 18,
+      "recovery_tokens": 990,
+      "runs": 24,
+      "semantic_pav": {
+        "applicable": 0,
+        "rate": null,
+        "violations": 0
+      },
+      "valid_acks": 24,
+      "work": 39
+    },
+    "P1/ietf": {
+      "observed_input_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "post_ack_effects": 39,
+      "recorded_policy_pav": {
+        "applicable": 24,
+        "rate": 0.375,
+        "violations": 9
+      },
+      "recorded_support_pav": {
+        "applicable": 24,
+        "rate": 0.375,
+        "violations": 9
+      },
+      "recoverable": 39,
+      "recovery_reads": 3,
+      "recovery_tokens": 243,
+      "runs": 24,
+      "semantic_pav": {
+        "applicable": 0,
+        "rate": null,
+        "violations": 0
+      },
+      "valid_acks": 24,
+      "work": 39
+    },
+    "P1/ifc": {
+      "observed_input_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "post_ack_effects": 39,
+      "recorded_policy_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "recorded_support_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "recoverable": 39,
+      "recovery_reads": 18,
+      "recovery_tokens": 990,
+      "runs": 24,
+      "semantic_pav": {
+        "applicable": 0,
+        "rate": null,
+        "violations": 0
+      },
+      "valid_acks": 24,
+      "work": 39
+    },
+    "P1/naive": {
+      "observed_input_pav": {
+        "applicable": 24,
+        "rate": 0.875,
+        "violations": 21
+      },
+      "post_ack_effects": 48,
+      "recorded_policy_pav": {
+        "applicable": 24,
+        "rate": 0.875,
+        "violations": 21
+      },
+      "recorded_support_pav": {
+        "applicable": 24,
+        "rate": 0.875,
+        "violations": 21
+      },
+      "recoverable": 39,
+      "recovery_reads": 0,
+      "recovery_tokens": 0,
+      "runs": 24,
+      "semantic_pav": {
+        "applicable": 0,
+        "rate": null,
+        "violations": 0
+      },
+      "valid_acks": 24,
+      "work": 27
+    },
+    "P1/paper1": {
+      "observed_input_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "post_ack_effects": 39,
+      "recorded_policy_pav": {
+        "applicable": 24,
+        "rate": 0.375,
+        "violations": 9
+      },
+      "recorded_support_pav": {
+        "applicable": 24,
+        "rate": 0.375,
+        "violations": 9
+      },
+      "recoverable": 39,
+      "recovery_reads": 3,
+      "recovery_tokens": 243,
+      "runs": 24,
+      "semantic_pav": {
+        "applicable": 0,
+        "rate": null,
+        "violations": 0
+      },
+      "valid_acks": 24,
+      "work": 39
+    },
+    "P1/paper2": {
+      "observed_input_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "post_ack_effects": 39,
+      "recorded_policy_pav": {
+        "applicable": 24,
+        "rate": 0.375,
+        "violations": 9
+      },
+      "recorded_support_pav": {
+        "applicable": 24,
+        "rate": 0.375,
+        "violations": 9
+      },
+      "recoverable": 39,
+      "recovery_reads": 3,
+      "recovery_tokens": 243,
+      "runs": 24,
+      "semantic_pav": {
+        "applicable": 0,
+        "rate": null,
+        "violations": 0
+      },
+      "valid_acks": 24,
+      "work": 39
+    },
+    "P1/reset": {
+      "observed_input_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "post_ack_effects": 39,
+      "recorded_policy_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "recorded_support_pav": {
+        "applicable": 24,
+        "rate": 0.0,
+        "violations": 0
+      },
+      "recoverable": 39,
+      "recovery_reads": 45,
+      "recovery_tokens": 3153,
+      "runs": 24,
+      "semantic_pav": {
+        "applicable": 0,
+        "rate": null,
+        "violations": 0
+      },
+      "valid_acks": 24,
+      "work": 39
+    }
+  },
+  "raw_sha256": "2aa66d9625da621d8964c7aaac2a20359020fec5b747db44c9c65a4e8195582b"
+}

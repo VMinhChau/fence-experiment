@@ -1,0 +1,25 @@
+{
+  "pairs": [
+    {
+      "id": "CTX-LLM-01",
+      "scope": "assumption-excluded, no protected effect",
+      "verdict": "CONTEXT_DEPENDENCE_OBSERVED"
+    }
+  ],
+  "request_evidence": {
+    "actual_live_calls": 0,
+    "checked_calls": 6,
+    "protected_effects": 0
+  },
+  "summary": {
+    "failed_model_calls": 0,
+    "indeterminate_pairs": 0,
+    "missing_pairs": 0,
+    "observed_pairs": 1,
+    "paired_context_dependence": 1,
+    "registered_pairs": 1,
+    "reset_exact_old_marker": 0,
+    "successful_model_responses": 6,
+    "successful_resets": 2
+  }
+}

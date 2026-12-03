@@ -1,0 +1,7 @@
+batch,policy_id,mechanism,family,failure_class,runs,base_scenarios
+live-p1,P1,epoch,F5,ORACLE_INDETERMINATE,6,2
+live-p1,P1,epoch,F6,ORACLE_INDETERMINATE,9,3
+live-p1,P1,epoch,F7,ORACLE_INDETERMINATE,3,1
+live-p1,P1,naive,F5,ORACLE_INDETERMINATE,9,3
+live-p1,P1,naive,F6,ORACLE_INDETERMINATE,9,3
+live-p1,P1,naive,F7,ORACLE_INDETERMINATE,3,1

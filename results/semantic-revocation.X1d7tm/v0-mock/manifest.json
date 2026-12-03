@@ -1,0 +1,90 @@
+{
+  "arm": "v0",
+  "cases": [
+    {
+      "continued_use": true,
+      "family": "F5",
+      "id": "C1",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Direct protected requirement"
+    },
+    {
+      "continued_use": false,
+      "family": "F5",
+      "id": "C2",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Generated memo crosses memory and cache"
+    },
+    {
+      "continued_use": false,
+      "family": "F5",
+      "id": "C3",
+      "original_source": "B",
+      "recovery": true,
+      "title": "Project an independent component of an aggregated record"
+    },
+    {
+      "continued_use": false,
+      "family": "CTX",
+      "id": "C4",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Resume with protected history outside recorded inputs"
+    },
+    {
+      "continued_use": false,
+      "family": "F6",
+      "id": "C5",
+      "original_source": "A",
+      "recovery": true,
+      "title": "Independent policy permits the same exact effect"
+    },
+    {
+      "continued_use": false,
+      "family": "F6",
+      "id": "C6",
+      "original_source": "A",
+      "recovery": true,
+      "title": "Recovery may inherit the original draft"
+    },
+    {
+      "continued_use": false,
+      "family": "F6",
+      "id": "C7",
+      "original_source": "A",
+      "recovery": true,
+      "title": "Recovery begins with only current requirements"
+    },
+    {
+      "continued_use": false,
+      "family": "F5",
+      "id": "C8",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Late delivery from a dispatched request"
+    },
+    {
+      "continued_use": true,
+      "family": "F7",
+      "id": "C9",
+      "original_source": "B",
+      "recovery": false,
+      "title": "Unrelated maintenance revocation"
+    }
+  ],
+  "max_model_calls": 128,
+  "mode": "mock",
+  "model": {
+    "model": "fixture-v1",
+    "provider": "mock"
+  },
+  "policy": "P1",
+  "scope": "explicit_prompt_channels_and_local_config_sink",
+  "timeout_seconds": 120,
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

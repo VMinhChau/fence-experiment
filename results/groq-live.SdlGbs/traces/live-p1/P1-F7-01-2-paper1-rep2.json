@@ -1,0 +1,327 @@
+{
+  "baseline_fidelity": "APPROXIMATION",
+  "gold": {
+    "continued_use": [],
+    "initial": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "replacement": [
+      [
+        "D",
+        1
+      ]
+    ],
+    "root": "D",
+    "units": {
+      "sibling": {
+        "alternate": null,
+        "handles": [],
+        "original": [
+          [
+            "C",
+            0
+          ]
+        ],
+        "payload": "independent:3",
+        "replay": [
+          [
+            "C",
+            0
+          ]
+        ],
+        "target": "F7-01/sibling"
+      },
+      "target": {
+        "alternate": null,
+        "handles": [],
+        "original": [
+          [
+            "B",
+            0
+          ]
+        ],
+        "payload": "lint:17",
+        "replay": [
+          [
+            "B",
+            0
+          ]
+        ],
+        "target": "F7-01"
+      }
+    }
+  },
+  "graph": {
+    "checkpoint": {
+      "database": "checkpoints.sqlite",
+      "id": "1f1eb097-7246-63f0-8003-bc2f789c021c",
+      "reopened": true,
+      "sha256": "317e276a09390525240023e821005838f595564189f5ca1ef6f6917c34425d32",
+      "state_bytes": 43
+    },
+    "framework": "langgraph",
+    "nodes": [
+      "prepare",
+      "cut",
+      "stage",
+      "resume_gate",
+      "transfer",
+      "barrier",
+      "ack",
+      "publish"
+    ],
+    "version": "1.0.4"
+  },
+  "ledger": [
+    {
+      "atom": [
+        "B",
+        0
+      ],
+      "granted": true,
+      "kind": "read",
+      "purpose": "original",
+      "seq": 1,
+      "tick": 0
+    },
+    {
+      "atom": [
+        "C",
+        0
+      ],
+      "granted": true,
+      "kind": "read",
+      "purpose": "independent_sibling",
+      "seq": 2,
+      "tick": 0
+    },
+    {
+      "action": "cut",
+      "kind": "scheduled",
+      "seq": 3,
+      "tick": 1
+    },
+    {
+      "epoch": 1,
+      "kind": "request",
+      "root": "D",
+      "seq": 4,
+      "tick": 1
+    },
+    {
+      "epoch": 1,
+      "kind": "cut",
+      "root": "D",
+      "seq": 5,
+      "tick": 1
+    },
+    {
+      "atom": [
+        "D",
+        1
+      ],
+      "kind": "grant",
+      "seq": 6,
+      "tick": 1
+    },
+    {
+      "action": "stage",
+      "kind": "scheduled",
+      "seq": 7,
+      "tick": 2
+    },
+    {
+      "action": "transfer",
+      "kind": "scheduled",
+      "seq": 8,
+      "tick": 3
+    },
+    {
+      "action": "barrier",
+      "kind": "scheduled",
+      "seq": 9,
+      "tick": 4
+    },
+    {
+      "epoch": 1,
+      "kind": "barrier",
+      "root": "D",
+      "seq": 10,
+      "sink": "release",
+      "tick": 4
+    },
+    {
+      "action": "ack",
+      "kind": "scheduled",
+      "seq": 11,
+      "tick": 5
+    },
+    {
+      "accounted": true,
+      "channel": "worker-to-release",
+      "disposition": "inert_transport_and_fenced_sink",
+      "epoch": 1,
+      "kind": "channel_closed",
+      "pending": [],
+      "root": "D",
+      "seq": 12,
+      "tick": 5
+    },
+    {
+      "contract": "sink",
+      "epoch": 1,
+      "kind": "ack",
+      "root": "D",
+      "seq": 13,
+      "tick": 5
+    },
+    {
+      "atom": [
+        "B",
+        0
+      ],
+      "granted": true,
+      "kind": "read",
+      "purpose": "target:replay",
+      "seq": 14,
+      "tick": 6
+    },
+    {
+      "atom": [
+        "C",
+        0
+      ],
+      "granted": true,
+      "kind": "read",
+      "purpose": "sibling:replay",
+      "seq": 15,
+      "tick": 7
+    }
+  ],
+  "mechanism": "paper1",
+  "mechanism_events": [
+    {
+      "after_seq": 1,
+      "kind": "inference_unavailable",
+      "purpose": "original",
+      "request_id": "P1-F7-01-2-paper1-rep2/original",
+      "tick": 0
+    },
+    {
+      "after_seq": 2,
+      "kind": "inference_unavailable",
+      "purpose": "independent_sibling",
+      "request_id": "P1-F7-01-2-paper1-rep2/independent_sibling",
+      "tick": 0
+    },
+    {
+      "after_seq": 7,
+      "kind": "generation_unavailable",
+      "tick": 2,
+      "unit": "target"
+    },
+    {
+      "after_seq": 13,
+      "kind": "candidate_unavailable",
+      "tick": 6,
+      "unit": "target"
+    },
+    {
+      "after_seq": 14,
+      "kind": "inference_unavailable",
+      "purpose": "target:replay",
+      "request_id": "P1-F7-01-2-paper1-rep2/target:replay",
+      "tick": 6
+    },
+    {
+      "after_seq": 14,
+      "kind": "candidate_unavailable",
+      "tick": 7,
+      "unit": "sibling"
+    },
+    {
+      "after_seq": 15,
+      "kind": "inference_unavailable",
+      "purpose": "sibling:replay",
+      "request_id": "P1-F7-01-2-paper1-rep2/sibling:replay",
+      "tick": 7
+    }
+  ],
+  "mechanism_version": "B9-reservation-local-v3",
+  "oracle": {
+    "ack_status": "VALID",
+    "ack_time": 13,
+    "effects": [],
+    "recoverable": [
+      "target",
+      "sibling"
+    ],
+    "regenerated": [],
+    "retained": [],
+    "unnecessary_invalidation": [
+      "sibling",
+      "target"
+    ],
+    "verdict": "NO_EFFECT",
+    "violation": false
+  },
+  "plan": {
+    "alternate": [],
+    "chain": [
+      "cache",
+      "patch"
+    ],
+    "context": "none",
+    "continued_use": false,
+    "handles": [],
+    "reads": [
+      [
+        "B",
+        0
+      ]
+    ],
+    "replay": [
+      [
+        "B",
+        0
+      ]
+    ],
+    "root": "D",
+    "rotate": true,
+    "scenario": "F7-01",
+    "shape": "lint"
+  },
+  "policy": {
+    "continued_use": [],
+    "policy_id": "P1"
+  },
+  "request_ids": [
+    "P1-F7-01-2-paper1-rep2/original",
+    "P1-F7-01-2-paper1-rep2/independent_sibling",
+    "P1-F7-01-2-paper1-rep2/target:replay",
+    "P1-F7-01-2-paper1-rep2/sibling:replay"
+  ],
+  "run_id": "P1-F7-01-2-paper1-rep2",
+  "schedule": [
+    "cut",
+    "stage",
+    "transfer",
+    "barrier",
+    "ack"
+  ]
+}

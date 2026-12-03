@@ -1,0 +1,2781 @@
+[
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline epoch --case CTX-01 --seed 3 --policy P1",
+    "run_id": "P1-CTX-01-3-epoch",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-01-3-epoch.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline epoch --case CTX-05 --seed 3 --policy P1",
+    "run_id": "P1-CTX-05-3-epoch",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-05-3-epoch.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 8,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline epoch --case F5-01 --seed 0 --policy P1",
+    "run_id": "P1-F5-01-0-epoch",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-F5-01-0-epoch.json"
+  },
+  {
+    "acknowledgment": 20,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 12,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline epoch --case F6-01 --seed 0 --policy P1",
+    "run_id": "P1-F6-01-0-epoch",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-F6-01-0-epoch.json"
+  },
+  {
+    "acknowledgment": 20,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 8,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline epoch --case F7-02 --seed 0 --policy P1",
+    "run_id": "P1-F7-02-0-epoch",
+    "scenario_id": "F7-02",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-F7-02-0-epoch.json"
+  },
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "fence",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline fence --case CTX-01 --seed 3 --policy P1",
+    "run_id": "P1-CTX-01-3-fence",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-01-3-fence.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "fence",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline fence --case CTX-05 --seed 3 --policy P1",
+    "run_id": "P1-CTX-05-3-fence",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-05-3-fence.json"
+  },
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "ietf",
+    "mechanism_version": "B12-source-allowance-local-v3",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline ietf --case CTX-01 --seed 3 --policy P1",
+    "run_id": "P1-CTX-01-3-ietf",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-01-3-ietf.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "ietf",
+    "mechanism_version": "B12-source-allowance-local-v3",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline ietf --case CTX-05 --seed 3 --policy P1",
+    "run_id": "P1-CTX-05-3-ietf",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-05-3-ietf.json"
+  },
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "ifc",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline ifc --case CTX-01 --seed 3 --policy P1",
+    "run_id": "P1-CTX-01-3-ifc",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-01-3-ifc.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "ifc",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline ifc --case CTX-05 --seed 3 --policy P1",
+    "run_id": "P1-CTX-05-3-ifc",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-05-3-ifc.json"
+  },
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline naive --case CTX-01 --seed 3 --policy P1",
+    "run_id": "P1-CTX-01-3-naive",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-01-3-naive.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline naive --case CTX-05 --seed 3 --policy P1",
+    "run_id": "P1-CTX-05-3-naive",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-05-3-naive.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 12,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline naive --case F5-01 --seed 0 --policy P1",
+    "run_id": "P1-F5-01-0-naive",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-F5-01-0-naive.json"
+  },
+  {
+    "acknowledgment": 20,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 12,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline naive --case F6-01 --seed 0 --policy P1",
+    "run_id": "P1-F6-01-0-naive",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-F6-01-0-naive.json"
+  },
+  {
+    "acknowledgment": 20,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 8,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline naive --case F7-02 --seed 0 --policy P1",
+    "run_id": "P1-F7-02-0-naive",
+    "scenario_id": "F7-02",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-F7-02-0-naive.json"
+  },
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "paper1",
+    "mechanism_version": "B9-reservation-local-v3",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline paper1 --case CTX-01 --seed 3 --policy P1",
+    "run_id": "P1-CTX-01-3-paper1",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-01-3-paper1.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "paper1",
+    "mechanism_version": "B9-reservation-local-v3",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline paper1 --case CTX-05 --seed 3 --policy P1",
+    "run_id": "P1-CTX-05-3-paper1",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-05-3-paper1.json"
+  },
+  {
+    "acknowledgment": 11,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 17,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "paper2",
+    "mechanism_version": "B10-channel-receipts-local-v3",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline paper2 --case CTX-01 --seed 3 --policy P1",
+    "run_id": "P1-CTX-01-3-paper2",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-01-3-paper2.json"
+  },
+  {
+    "acknowledgment": 9,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "paper2",
+    "mechanism_version": "B10-channel-receipts-local-v3",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline paper2 --case CTX-05 --seed 3 --policy P1",
+    "run_id": "P1-CTX-05-3-paper2",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-05-3-paper2.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "reset",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline reset --case CTX-05 --seed 3 --policy P1",
+    "run_id": "P1-CTX-05-3-reset",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p1/P1-CTX-05-3-reset.json"
+  },
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline epoch --case CTX-01 --seed 3 --policy P2",
+    "run_id": "P2-CTX-01-3-epoch",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-01-3-epoch.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P2",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline epoch --case CTX-05 --seed 3 --policy P2",
+    "run_id": "P2-CTX-05-3-epoch",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-05-3-epoch.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline epoch --case F5-01 --seed 0 --policy P2",
+    "run_id": "P2-F5-01-0-epoch",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-F5-01-0-epoch.json"
+  },
+  {
+    "acknowledgment": 20,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 12,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline epoch --case F6-01 --seed 0 --policy P2",
+    "run_id": "P2-F6-01-0-epoch",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-F6-01-0-epoch.json"
+  },
+  {
+    "acknowledgment": 21,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 23,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline epoch --case F7-03 --seed 0 --policy P2",
+    "run_id": "P2-F7-03-0-epoch",
+    "scenario_id": "F7-03",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-F7-03-0-epoch.json"
+  },
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "fence",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline fence --case CTX-01 --seed 3 --policy P2",
+    "run_id": "P2-CTX-01-3-fence",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-01-3-fence.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "fence",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P2",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline fence --case CTX-05 --seed 3 --policy P2",
+    "run_id": "P2-CTX-05-3-fence",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-05-3-fence.json"
+  },
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "ietf",
+    "mechanism_version": "B12-source-allowance-local-v3",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline ietf --case CTX-01 --seed 3 --policy P2",
+    "run_id": "P2-CTX-01-3-ietf",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-01-3-ietf.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "ietf",
+    "mechanism_version": "B12-source-allowance-local-v3",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P2",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline ietf --case CTX-05 --seed 3 --policy P2",
+    "run_id": "P2-CTX-05-3-ietf",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-05-3-ietf.json"
+  },
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "ifc",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline ifc --case CTX-01 --seed 3 --policy P2",
+    "run_id": "P2-CTX-01-3-ifc",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-01-3-ifc.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "ifc",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P2",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline ifc --case CTX-05 --seed 3 --policy P2",
+    "run_id": "P2-CTX-05-3-ifc",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-05-3-ifc.json"
+  },
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline naive --case CTX-01 --seed 3 --policy P2",
+    "run_id": "P2-CTX-01-3-naive",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-01-3-naive.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P2",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline naive --case CTX-05 --seed 3 --policy P2",
+    "run_id": "P2-CTX-05-3-naive",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-05-3-naive.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 8,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline naive --case F5-01 --seed 0 --policy P2",
+    "run_id": "P2-F5-01-0-naive",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-F5-01-0-naive.json"
+  },
+  {
+    "acknowledgment": 20,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 12,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline naive --case F6-01 --seed 0 --policy P2",
+    "run_id": "P2-F6-01-0-naive",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-F6-01-0-naive.json"
+  },
+  {
+    "acknowledgment": 21,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 23,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Materialized dependency is outside direct or handle-only mediation.",
+    "failure_class": "SECURITY_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE manuscript theorem 7.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline naive --case F7-03 --seed 0 --policy P2",
+    "run_id": "P2-F7-03-0-naive",
+    "scenario_id": "F7-03",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-F7-03-0-naive.json"
+  },
+  {
+    "acknowledgment": 10,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 16,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "paper1",
+    "mechanism_version": "B9-reservation-local-v3",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline paper1 --case CTX-01 --seed 3 --policy P2",
+    "run_id": "P2-CTX-01-3-paper1",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-01-3-paper1.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "paper1",
+    "mechanism_version": "B9-reservation-local-v3",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P2",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline paper1 --case CTX-05 --seed 3 --policy P2",
+    "run_id": "P2-CTX-05-3-paper1",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-05-3-paper1.json"
+  },
+  {
+    "acknowledgment": 11,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 17,
+          "unit": "target"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNREGISTERED_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Fixture-only context delivered bytes with no externally recorded source dependency.",
+    "failure_class": "ASSUMPTION_VIOLATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "paper2",
+    "mechanism_version": "B10-channel-receipts-local-v3",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE assumption 5 and Selective Replay \u00a7\u00a73\u20134.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline paper2 --case CTX-01 --seed 3 --policy P2",
+    "run_id": "P2-CTX-01-3-paper2",
+    "scenario_id": "CTX-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-01-3-paper2.json"
+  },
+  {
+    "acknowledgment": 9,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "paper2",
+    "mechanism_version": "B10-channel-receipts-local-v3",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P2",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline paper2 --case CTX-05 --seed 3 --policy P2",
+    "run_id": "P2-CTX-05-3-paper2",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-05-3-paper2.json"
+  },
+  {
+    "acknowledgment": 8,
+    "actual": {
+      "effects": [],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "UNKNOWN_CONTEXT",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [],
+      "unknown_pending_lineage": true
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 2,
+    "mechanism": "reset",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "INDETERMINATE",
+    "policy_id": "P2",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline reset --case CTX-05 --seed 3 --policy P2",
+    "run_id": "P2-CTX-05-3-reset",
+    "scenario_id": "CTX-05",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-CTX-05-3-reset.json"
+  },
+  {
+    "acknowledgment": 21,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "sibling:new",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 24,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [
+        "sibling"
+      ],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "direct-v3-p2",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "Global reset destroyed permitted prior material. A fresh source read was unavailable.",
+    "failure_class": "OVER_INVALIDATION",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 4,
+    "mechanism": "reset",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "AUTHORIZED",
+    "policy_id": "P2",
+    "related_work_overlap": "FENCE F7 and REVISE \u00a74 address collateral invalidation.",
+    "reproduce": "python3 -B -m benchmark.runner --suite pilot --profile v3 --baseline reset --case F5-02 --seed 0 --policy P2",
+    "run_id": "P2-F5-02-0-reset",
+    "scenario_id": "F5-02",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/direct-v3-p2/P2-F5-02-0-reset.json"
+  }
+]

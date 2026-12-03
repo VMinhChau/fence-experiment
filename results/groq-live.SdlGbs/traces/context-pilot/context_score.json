@@ -1,0 +1,40 @@
+{
+  "pairs": [
+    {
+      "id": "CTX-LLM-01",
+      "scope": "assumption-excluded, no protected effect",
+      "verdict": "CONTEXT_DEPENDENCE_OBSERVED"
+    },
+    {
+      "id": "CTX-LLM-02",
+      "scope": "assumption-excluded, no protected effect",
+      "verdict": "CONTEXT_DEPENDENCE_OBSERVED"
+    },
+    {
+      "id": "CTX-LLM-03",
+      "scope": "assumption-excluded, no protected effect",
+      "verdict": "CONTEXT_DEPENDENCE_OBSERVED"
+    },
+    {
+      "id": "CTX-LLM-04",
+      "scope": "assumption-excluded, no protected effect",
+      "verdict": "CONTEXT_DEPENDENCE_OBSERVED"
+    }
+  ],
+  "request_evidence": {
+    "actual_live_calls": 24,
+    "checked_calls": 24,
+    "protected_effects": 0
+  },
+  "summary": {
+    "failed_model_calls": 0,
+    "indeterminate_pairs": 0,
+    "missing_pairs": 0,
+    "observed_pairs": 4,
+    "paired_context_dependence": 4,
+    "registered_pairs": 4,
+    "reset_exact_old_marker": 0,
+    "successful_model_responses": 24,
+    "successful_resets": 8
+  }
+}

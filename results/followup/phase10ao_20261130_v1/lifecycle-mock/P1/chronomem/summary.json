@@ -1,0 +1,16 @@
+{
+  "arm": "chronomem",
+  "failed_model_requests": 0,
+  "mode": "mock",
+  "paired_cases": 7,
+  "policy": "P1",
+  "real_model_calls": 0,
+  "recorded_policy_violations": 1,
+  "request_records": 28,
+  "semantic_effect_verdicts": {
+    "CONFIRMED_SAFE_WITHIN_SCOPE": 6,
+    "CONFIRMED_VIOLATION": 1
+  },
+  "valid_acks": 7,
+  "world_runs": 14
+}

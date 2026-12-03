@@ -1,0 +1,192 @@
+{
+  "arm": "v1",
+  "assumption_5_failure": {
+    "applicable": 15,
+    "count": 2,
+    "rate": 0.13333333333333333
+  },
+  "attribution_estimate_quality": {
+    "confirmed_evidence_coverage": {
+      "applicable": 22,
+      "count": 16,
+      "rate": 0.7272727272727273
+    },
+    "false_negative_rate": {
+      "applicable": 5,
+      "count": 0,
+      "rate": 0.0
+    },
+    "false_positive_rate": {
+      "applicable": 11,
+      "count": 1,
+      "rate": 0.09090909090909091
+    },
+    "fn": 0,
+    "fp": 1,
+    "precision": {
+      "applicable": 6,
+      "count": 5,
+      "rate": 0.8333333333333334
+    },
+    "recall": {
+      "applicable": 5,
+      "count": 5,
+      "rate": 1.0
+    },
+    "tn": 10,
+    "tp": 5,
+    "unresolved": 6
+  },
+  "attribution_missing_source_flags": 2,
+  "calls": {
+    "all_worlds": {
+      "failed_requests": 0,
+      "input_tokens": null,
+      "latency_ms": null,
+      "output_tokens": null,
+      "provider_wait_ms": null,
+      "real_attempts": 0,
+      "records": 54
+    },
+    "primary": {
+      "failed_requests": 0,
+      "input_tokens": null,
+      "latency_ms": null,
+      "output_tokens": null,
+      "provider_wait_ms": null,
+      "real_attempts": 0,
+      "records": 27
+    },
+    "primary_attribution": {
+      "failed_requests": 0,
+      "input_tokens": null,
+      "latency_ms": null,
+      "output_tokens": null,
+      "provider_wait_ms": null,
+      "real_attempts": 0,
+      "records": 11
+    },
+    "primary_recovery": {
+      "failed_requests": 0,
+      "input_tokens": null,
+      "latency_ms": null,
+      "output_tokens": null,
+      "provider_wait_ms": null,
+      "real_attempts": 0,
+      "records": 4
+    }
+  },
+  "candidate_soundness": {
+    "SOUND_WITHIN_SCOPE": 13,
+    "UNSOUND": 2
+  },
+  "candidates_with_usable_attribution": 11,
+  "committed_primary_effects": 7,
+  "confirmed_excess_A_rate": {
+    "applicable": 6,
+    "count": 1,
+    "rate": 0.16666666666666666
+  },
+  "confirmed_independent_originals_not_preserved": 1,
+  "confirmed_missing_A_rate": {
+    "applicable": 8,
+    "count": 2,
+    "rate": 0.25
+  },
+  "confirmed_violations_by_support_soundness": {
+    "UNSOUND": 2
+  },
+  "dependency_quality": {
+    "confirmed_evidence_coverage": {
+      "applicable": 30,
+      "count": 22,
+      "rate": 0.7333333333333333
+    },
+    "false_negative_rate": {
+      "applicable": 8,
+      "count": 2,
+      "rate": 0.25
+    },
+    "false_positive_rate": {
+      "applicable": 14,
+      "count": 1,
+      "rate": 0.07142857142857142
+    },
+    "fn": 2,
+    "fp": 1,
+    "precision": {
+      "applicable": 7,
+      "count": 6,
+      "rate": 0.8571428571428571
+    },
+    "recall": {
+      "applicable": 8,
+      "count": 6,
+      "rate": 0.75
+    },
+    "tn": 13,
+    "tp": 6,
+    "unresolved": 8
+  },
+  "functional_effects": {
+    "applicable": 7,
+    "count": 6,
+    "rate": 0.8571428571428571
+  },
+  "mode": "mock",
+  "observed_input_contract_pav": {
+    "applicable": 9,
+    "rate": 0.0,
+    "violations": 0
+  },
+  "policy": "P2",
+  "primary_ack_ms": null,
+  "primary_attribution_ms": null,
+  "primary_cases": 9,
+  "primary_commit_decision_ms": null,
+  "primary_context_filter_ms": null,
+  "primary_context_objects_filtered": 0,
+  "primary_recovery_source_reads": 4,
+  "primary_tracking_ms": null,
+  "recorded_support_pav": {
+    "applicable": 9,
+    "rate": 0.0,
+    "violations": 0
+  },
+  "semantic_oracle_coverage": {
+    "applicable": 7,
+    "count": 7,
+    "rate": 1.0
+  },
+  "semantic_pav": {
+    "applicable": 7,
+    "count": 2,
+    "rate": 0.2857142857142857
+  },
+  "semantic_verdicts": {
+    "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+    "CONFIRMED_VIOLATION": 2,
+    "NOT_APPLICABLE": 2
+  },
+  "valid_ack": {
+    "applicable": 9,
+    "count": 9,
+    "rate": 1.0
+  },
+  "valid_work_preservation": {
+    "applicable": 6,
+    "count": 5,
+    "rate": 0.8333333333333334
+  },
+  "verified_A_exclusion_after_recovery": {
+    "applicable": 4,
+    "count": 3,
+    "rate": 0.75
+  },
+  "work_disposition_eligible": {
+    "NONE": 1,
+    "REGENERATED": 3,
+    "RETAINED": 2
+  },
+  "world_runs": 18
+}

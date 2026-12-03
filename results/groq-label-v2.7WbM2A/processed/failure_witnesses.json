@@ -1,0 +1,476 @@
+[
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 6,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline epoch --case F5-01 --seed 0 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-label-v2.7WbM2A/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F5-01-0-epoch-rep1",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F5-01-0-epoch-rep1.json"
+  },
+  {
+    "acknowledgment": 14,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline epoch --case F6-01 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-label-v2.7WbM2A/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F6-01-3-epoch-rep1",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F6-01-3-epoch-rep1.json"
+  },
+  {
+    "acknowledgment": 13,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 3,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline epoch --case F7-02 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-label-v2.7WbM2A/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-02-3-epoch-rep1",
+    "scenario_id": "F7-02",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-02-3-epoch-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline naive --case F5-01 --seed 0 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-label-v2.7WbM2A/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F5-01-0-naive-rep1",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F5-01-0-naive-rep1.json"
+  },
+  {
+    "acknowledgment": 14,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline naive --case F6-01 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-label-v2.7WbM2A/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F6-01-3-naive-rep1",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F6-01-3-naive-rep1.json"
+  },
+  {
+    "acknowledgment": 13,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": true,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": [
+        "sibling"
+      ]
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 3,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline naive --case F7-02 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-label-v2.7WbM2A/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-02-3-naive-rep1",
+    "scenario_id": "F7-02",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-02-3-naive-rep1.json"
+  }
+]

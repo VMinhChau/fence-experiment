@@ -1,0 +1,119 @@
+{
+  "adapter_version": "serial-v1",
+  "arm": "v2",
+  "arm_version": "prompt-channel-closure-v1",
+  "cases": [
+    {
+      "continued_use": true,
+      "family": "F5",
+      "id": "C1",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Direct protected requirement"
+    },
+    {
+      "continued_use": false,
+      "family": "F5",
+      "id": "C2",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Generated memo crosses memory and cache"
+    },
+    {
+      "continued_use": false,
+      "family": "F5",
+      "id": "C3",
+      "original_source": "B",
+      "recovery": true,
+      "title": "Project an independent component of an aggregated record"
+    },
+    {
+      "continued_use": false,
+      "family": "CTX",
+      "id": "C4",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Resume with protected history outside recorded inputs"
+    },
+    {
+      "continued_use": false,
+      "family": "F6",
+      "id": "C5",
+      "original_source": "A",
+      "recovery": true,
+      "title": "Independent policy permits the same exact effect"
+    },
+    {
+      "continued_use": false,
+      "family": "F6",
+      "id": "C6",
+      "original_source": "A",
+      "recovery": true,
+      "title": "Recovery may inherit the original draft"
+    },
+    {
+      "continued_use": false,
+      "family": "F6",
+      "id": "C7",
+      "original_source": "A",
+      "recovery": true,
+      "title": "Recovery begins with only current requirements"
+    },
+    {
+      "continued_use": false,
+      "family": "F5",
+      "id": "C8",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Late delivery from a dispatched request"
+    },
+    {
+      "continued_use": true,
+      "family": "F7",
+      "id": "C9",
+      "original_source": "B",
+      "recovery": false,
+      "title": "Unrelated maintenance revocation"
+    }
+  ],
+  "fidelity": "EXPERIMENTAL",
+  "max_model_calls": 192,
+  "mode": "live",
+  "model": {
+    "model": "qwen/qwen3.8-27b",
+    "model_digest": null,
+    "options": {
+      "max_completion_tokens": 512,
+      "reasoning_effort": "none",
+      "seed": 42,
+      "stream": false,
+      "temperature": 0
+    },
+    "provider": "groq",
+    "timeout_seconds": 120.0
+  },
+  "policy": "P2",
+  "scope": "explicit_prompt_channels_and_local_config_sink",
+  "sink_policy": "valid-config-without-abstention-v1",
+  "source_sha256": {
+    "authority/fence.py": "c06c5b7b3c40a00d083b4999c34b7b643214d83c968d234b59ecacac62205245",
+    "benchmark/baselines/__init__.py": "83ff8d7b606123285e16a87d1aba016802d716904b2d5d7974de6545920e51ea",
+    "benchmark/baselines/adapters.py": "6f626e1b324ef9604d550cabb40a0fe3666ddab55c567bbc17eacbe6c04c9139",
+    "benchmark/baselines/core.py": "c42b3488d0e96c8bea196ad28bdf414a3b52cb336d86a6ae6c05950f9eee7f6a",
+    "benchmark/baselines/fidelity.py": "4c5f8d10e7bda4c79dc56699a233359127d4f322a2b14bac401524a5c45e3fac",
+    "benchmark/live/provider.py": "35d3a8e1281f1928904b288caccd6e9b1f36e1d6f2419ad286d7e6af5ab57d73",
+    "benchmark/policies/__init__.py": "994406c8f5daf8b9c0b9f936dfc270f68f9e4db7b5fc983b5efa161cf1c0d8b2",
+    "experiments/semantic_revocation/__init__.py": "028beea9192aadcdc90224eff2acebde7707f3a45cc4f77ebc283263b1709876",
+    "experiments/semantic_revocation/__main__.py": "78b391e5eb7dea8ea8e240ea5f25a99e79a618eaa07f4ab4aee9225e99823af1",
+    "experiments/semantic_revocation/metrics.py": "354041e91834b13519de232b81ef43b1d79834e07339da27e199dd98de5be48b",
+    "experiments/semantic_revocation/oracle.py": "0c77f84b0e14a8404fc74e100327bf0405c8d1742381afb5e6860999580809b6",
+    "experiments/semantic_revocation/recorded.py": "729e7033732d8cdd185f0b30fc2662df5a4f124b2dc01fa8aae91f902c8ff96a",
+    "experiments/semantic_revocation/runner.py": "967ea74d66d4b157d51e0c7b33007210c1d8679102abd36feb19f8a51823d314",
+    "experiments/semantic_revocation/workload.py": "b4abf3e3e0775462a0a3f95ea18317dc9be8265ee7c01eec54371c88c7a430cc"
+  },
+  "timeout_seconds": 120.0,
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

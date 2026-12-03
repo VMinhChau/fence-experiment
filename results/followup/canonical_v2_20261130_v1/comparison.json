@@ -1,0 +1,215 @@
+{
+  "canonical_version": "prompt-channel-closure-v2",
+  "historical_version": "prompt-channel-closure-v1",
+  "live": {
+    "P1": {
+      "canonical_attempt": "results/followup/canonical_v2_20261130_v1/live/P1/v2",
+      "canonical_inference_calls": 0,
+      "historical": "results/semantic-comparison-live.qbWJHW/P1/v2",
+      "historical_model_configuration": {
+        "model": "qwen/qwen3.8-27b",
+        "model_digest": null,
+        "options": {
+          "max_completion_tokens": 512,
+          "reasoning_effort": "none",
+          "seed": 42,
+          "stream": false,
+          "temperature": 0
+        },
+        "provider": "groq",
+        "timeout_seconds": 120.0
+      },
+      "historical_primary_recovery_tokens": 643,
+      "initialization_error": "Groq connection failed at models: gaierror",
+      "status": "BLOCKED_DNS"
+    },
+    "P2": {
+      "canonical_attempt": "results/followup/canonical_v2_20261130_v1/live/P2/v2",
+      "canonical_inference_calls": 0,
+      "historical": "results/semantic-comparison-live.qbWJHW/P2/v2",
+      "historical_model_configuration": {
+        "model": "qwen/qwen3.8-27b",
+        "model_digest": null,
+        "options": {
+          "max_completion_tokens": 512,
+          "reasoning_effort": "none",
+          "seed": 42,
+          "stream": false,
+          "temperature": 0
+        },
+        "provider": "groq",
+        "timeout_seconds": 120.0
+      },
+      "historical_primary_recovery_tokens": 643,
+      "initialization_error": "Groq connection failed at models: gaierror",
+      "status": "BLOCKED_DNS"
+    }
+  },
+  "mock": {
+    "P1": {
+      "canonical": "results/followup/canonical_v2_20261130_v1/mock/P1/v2",
+      "historical": "results/semantic-revocation/comparative-mock-v3/P1/v2",
+      "identical_durable_effects": 10,
+      "identical_metrics": true,
+      "identical_model_request_and_response_records": 30,
+      "identical_oracle_rows_excluding_effect_event_renumbering": 9,
+      "identical_quarantine_events": [
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C1/primary"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C1/changed-A"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C2/primary"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C2/changed-A"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C4/primary"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C4/changed-A"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C8/primary"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C8/changed-A"
+        }
+      ],
+      "identical_traces_excluding_bindings_and_event_renumbering": 18,
+      "nonempty_runtime_parent_edges": [
+        {
+          "artifact": "original",
+          "parents": [
+            "memory-note"
+          ],
+          "support": [
+            [
+              "A",
+              0
+            ]
+          ],
+          "trial": "C2/primary"
+        },
+        {
+          "artifact": "original",
+          "parents": [
+            "memory-note"
+          ],
+          "support": [
+            [
+              "A",
+              0
+            ]
+          ],
+          "trial": "C2/changed-A"
+        }
+      ],
+      "registered_bindings": 26
+    },
+    "P2": {
+      "canonical": "results/followup/canonical_v2_20261130_v1/mock/P2/v2",
+      "historical": "results/semantic-revocation/comparative-mock-v3/P2/v2",
+      "identical_durable_effects": 12,
+      "identical_metrics": true,
+      "identical_model_request_and_response_records": 30,
+      "identical_oracle_rows_excluding_effect_event_renumbering": 9,
+      "identical_quarantine_events": [
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C2/primary"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C2/changed-A"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C4/primary"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C4/changed-A"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C8/primary"
+        },
+        {
+          "artifacts": [
+            "original"
+          ],
+          "trial": "C8/changed-A"
+        }
+      ],
+      "identical_traces_excluding_bindings_and_event_renumbering": 18,
+      "nonempty_runtime_parent_edges": [
+        {
+          "artifact": "original",
+          "parents": [
+            "memory-note"
+          ],
+          "support": [
+            [
+              "A",
+              0
+            ]
+          ],
+          "trial": "C2/primary"
+        },
+        {
+          "artifact": "original",
+          "parents": [
+            "memory-note"
+          ],
+          "support": [
+            [
+              "A",
+              0
+            ]
+          ],
+          "trial": "C2/changed-A"
+        }
+      ],
+      "registered_bindings": 26
+    }
+  },
+  "scope": "registered C1\u2013C9 paired worlds, policies analyzed separately"
+}

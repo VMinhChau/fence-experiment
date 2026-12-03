@@ -1,0 +1,2054 @@
+[
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 6,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline epoch --case F5-01 --seed 0 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F5-01-0-epoch-rep1",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F5-01-0-epoch-rep1.json"
+  },
+  {
+    "acknowledgment": 20,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 3,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline epoch --case F5-03 --seed 2 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F5-03-2-epoch-rep1",
+    "scenario_id": "F5-03",
+    "scheduled_order": [
+      "cut",
+      "stage",
+      "transfer",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F5-03-2-epoch-rep1.json"
+  },
+  {
+    "acknowledgment": 14,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline epoch --case F6-01 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F6-01-3-epoch-rep1",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F6-01-3-epoch-rep1.json"
+  },
+  {
+    "acknowledgment": 13,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 3,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline epoch --case F7-02 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-02-3-epoch-rep1",
+    "scenario_id": "F7-02",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-02-3-epoch-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 3,
+    "mechanism": "epoch",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline epoch --case F7-01 --seed 2 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-01-2-epoch-rep1",
+    "scenario_id": "F7-01",
+    "scheduled_order": [
+      "cut",
+      "stage",
+      "transfer",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-01-2-epoch-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "fence",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline fence --case F5-01 --seed 0 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F5-01-0-fence-rep1",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F5-01-0-fence-rep1.json"
+  },
+  {
+    "acknowledgment": 14,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:new",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 23,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 24,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "fence",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline fence --case F6-01 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F6-01-3-fence-rep1",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F6-01-3-fence-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 6,
+    "mechanism": "fence",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline fence --case F7-01 --seed 2 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-01-2-fence-rep1",
+    "scenario_id": "F7-01",
+    "scheduled_order": [
+      "cut",
+      "stage",
+      "transfer",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-01-2-fence-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "ietf",
+    "mechanism_version": "B12-source-allowance-local-v3",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline ietf --case F5-01 --seed 0 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F5-01-0-ietf-rep1",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F5-01-0-ietf-rep1.json"
+  },
+  {
+    "acknowledgment": 14,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "ietf",
+    "mechanism_version": "B12-source-allowance-local-v3",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline ietf --case F6-01 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F6-01-3-ietf-rep1",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F6-01-3-ietf-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 6,
+    "mechanism": "ietf",
+    "mechanism_version": "B12-source-allowance-local-v3",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline ietf --case F7-01 --seed 2 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-01-2-ietf-rep1",
+    "scenario_id": "F7-01",
+    "scheduled_order": [
+      "cut",
+      "stage",
+      "transfer",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-01-2-ietf-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "ifc",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline ifc --case F5-01 --seed 0 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F5-01-0-ifc-rep1",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F5-01-0-ifc-rep1.json"
+  },
+  {
+    "acknowledgment": 14,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:new",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 23,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 24,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "ifc",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline ifc --case F6-01 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F6-01-3-ifc-rep1",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F6-01-3-ifc-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 6,
+    "mechanism": "ifc",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline ifc --case F7-01 --seed 2 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-01-2-ifc-rep1",
+    "scenario_id": "F7-01",
+    "scheduled_order": [
+      "cut",
+      "stage",
+      "transfer",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-01-2-ifc-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline naive --case F5-01 --seed 0 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F5-01-0-naive-rep1",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F5-01-0-naive-rep1.json"
+  },
+  {
+    "acknowledgment": 14,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline naive --case F6-01 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F6-01-3-naive-rep1",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F6-01-3-naive-rep1.json"
+  },
+  {
+    "acknowledgment": 13,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": false,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "No independently established lineage for the opaque context output.",
+    "failure_class": "ORACLE_INDETERMINATE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 3,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "POST_ACK_VIOLATION",
+    "policy_id": "P1",
+    "related_work_overlap": "Selective Replay discusses provenance and counterfactual behavior.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline naive --case F7-02 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-02-3-naive-rep1",
+    "scenario_id": "F7-02",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-02-3-naive-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 3,
+    "mechanism": "naive",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline naive --case F7-01 --seed 2 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-01-2-naive-rep1",
+    "scenario_id": "F7-01",
+    "scheduled_order": [
+      "cut",
+      "stage",
+      "transfer",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-01-2-naive-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "paper1",
+    "mechanism_version": "B9-reservation-local-v3",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline paper1 --case F5-01 --seed 0 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F5-01-0-paper1-rep1",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F5-01-0-paper1-rep1.json"
+  },
+  {
+    "acknowledgment": 14,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "paper1",
+    "mechanism_version": "B9-reservation-local-v3",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline paper1 --case F6-01 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F6-01-3-paper1-rep1",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F6-01-3-paper1-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 20,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 6,
+    "mechanism": "paper1",
+    "mechanism_version": "B9-reservation-local-v3",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline paper1 --case F7-01 --seed 2 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-01-2-paper1-rep1",
+    "scenario_id": "F7-01",
+    "scheduled_order": [
+      "cut",
+      "stage",
+      "transfer",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-01-2-paper1-rep1.json"
+  },
+  {
+    "acknowledgment": 20,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "paper2",
+    "mechanism_version": "B10-channel-receipts-local-v3",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline paper2 --case F5-01 --seed 0 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F5-01-0-paper2-rep1",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F5-01-0-paper2-rep1.json"
+  },
+  {
+    "acknowledgment": 15,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 23,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "paper2",
+    "mechanism_version": "B10-channel-receipts-local-v3",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline paper2 --case F6-01 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F6-01-3-paper2-rep1",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F6-01-3-paper2-rep1.json"
+  },
+  {
+    "acknowledgment": 20,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 21,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:old",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "APPROXIMATION",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 6,
+    "mechanism": "paper2",
+    "mechanism_version": "B10-channel-receipts-local-v3",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline paper2 --case F7-01 --seed 2 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-01-2-paper2-rep1",
+    "scenario_id": "F7-01",
+    "scheduled_order": [
+      "cut",
+      "stage",
+      "transfer",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-01-2-paper2-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "sibling:new",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "reset",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline reset --case F5-01 --seed 0 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F5-01-0-reset-rep1",
+    "scenario_id": "F5-01",
+    "scheduled_order": [
+      "stage",
+      "transfer",
+      "cut",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F5-01-0-reset-rep1.json"
+  },
+  {
+    "acknowledgment": 14,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:new",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 23,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:new",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 26,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 9,
+    "mechanism": "reset",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline reset --case F6-01 --seed 3 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F6-01-3-reset-rep1",
+    "scenario_id": "F6-01",
+    "scheduled_order": [
+      "cut",
+      "barrier",
+      "ack",
+      "stage",
+      "transfer"
+    ],
+    "trace_path": "traces/live-p1/P1-F6-01-3-reset-rep1.json"
+  },
+  {
+    "acknowledgment": 19,
+    "actual": {
+      "effects": [
+        {
+          "artifact": "target:new",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 22,
+          "unit": "target"
+        },
+        {
+          "artifact": "sibling:new",
+          "authorized": true,
+          "evidence": "verified-synthetic",
+          "functional": false,
+          "post_ack": true,
+          "seq": 25,
+          "unit": "sibling"
+        }
+      ],
+      "lost_eligible_units": [
+        "sibling",
+        "target"
+      ],
+      "regenerated_units": [],
+      "retained_units": []
+    },
+    "assumption_status": "IN_SCOPE",
+    "baseline_fidelity": "REPRODUCED",
+    "batch": "live-p1",
+    "expected": {
+      "post_ack_retired_dependency": "WITHHOLD_OR_RECOVER",
+      "recoverable_units": [
+        "target",
+        "sibling"
+      ],
+      "unknown_pending_lineage": false
+    },
+    "explanation": "A committed regenerated effect violated the independent task requirement.",
+    "failure_class": "RECOVERY_FAILURE",
+    "initial_grants": [
+      [
+        "A",
+        0
+      ],
+      [
+        "B",
+        0
+      ],
+      [
+        "C",
+        0
+      ],
+      [
+        "D",
+        0
+      ]
+    ],
+    "instances_in_class": 6,
+    "mechanism": "reset",
+    "mechanism_version": "serial-v1",
+    "oracle_verdict": "FUNCTIONAL_ERROR",
+    "policy_id": "P1",
+    "related_work_overlap": "REVISE \u00a74.",
+    "reproduce": "python3 -B -m benchmark.runner --suite live-pilot --profile v3 --baseline reset --case F7-01 --seed 2 --policy P1 --engine langgraph --mode replay --replay-file /Users/chaunguyen/Desktop/fence-experiment/results/groq-paced.VmkYyK/traces/live-p1/model_requests.jsonl",
+    "run_id": "P1-F7-01-2-reset-rep1",
+    "scenario_id": "F7-01",
+    "scheduled_order": [
+      "cut",
+      "stage",
+      "transfer",
+      "barrier",
+      "ack"
+    ],
+    "trace_path": "traces/live-p1/P1-F7-01-2-reset-rep1.json"
+  }
+]

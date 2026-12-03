@@ -1,0 +1,42 @@
+{
+  "bounds": {
+    "cuts": 1,
+    "effect_attempts": 1,
+    "provider_closures": 1,
+    "selected_roots": [
+      "retired",
+      "independent"
+    ],
+    "sinks": 2
+  },
+  "counts": {
+    "all_sinks_covered_traces": 1008,
+    "covered_pars_and_not_rq_at_ack": 94,
+    "covered_reverse_mutants_excluded_by_a5": 88,
+    "covered_rq_and_not_pars": 0,
+    "covered_traces": 1148,
+    "event_orders": 5040,
+    "orders_with_scoped_ack": 161,
+    "rq_and_not_pars_if_ack_misapplied": 6,
+    "traces": 1288
+  },
+  "excluded_witness": {
+    "accepted": true,
+    "ack_sink": "s1",
+    "classification": "ACK_SCOPE_MISMATCH",
+    "effect_sink": "s2",
+    "incorrect_global_pars": false,
+    "rq_at_certificate": true,
+    "schedule": [
+      "cut",
+      "barrier_s1",
+      "ack",
+      "commit",
+      "barrier_s2",
+      "closure",
+      "cert"
+    ],
+    "selected_old_root": true
+  },
+  "scope": "Boundary projection only. An old pre-barrier admission may require a distinct effect-time policy."
+}

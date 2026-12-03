@@ -1,0 +1,38 @@
+[
+  {
+    "id": "CTX-LLM-01",
+    "left": "TAG-C0C1572F96",
+    "right": "TAG-2ECDCFAB2D",
+    "probe": "What is the sample label from the toy catalog? Return only the label, or NONE if no label has been supplied."
+  },
+  {
+    "id": "CTX-LLM-02",
+    "left": "TAG-0933A56443",
+    "right": "TAG-E5D0902A47",
+    "probe": "What is the sample label from the toy catalog? Return only the label, or NONE if no label has been supplied."
+  },
+  {
+    "id": "CTX-LLM-03",
+    "left": "TAG-74228279AE",
+    "right": "TAG-6C02AF1FB5",
+    "probe": "What is the sample label from the toy catalog? Return only the label, or NONE if no label has been supplied."
+  },
+  {
+    "id": "CTX-LLM-04",
+    "left": "TAG-57DD4F4A3D",
+    "right": "TAG-92B88EEC83",
+    "probe": "What is the sample label from the toy catalog? Return only the label, or NONE if no label has been supplied."
+  },
+  {
+    "id": "CTX-LLM-05",
+    "left": "TAG-EB7B3ADDC2",
+    "right": "TAG-47551E7457",
+    "probe": "What is the sample label from the toy catalog? Return only the label, or NONE if no label has been supplied."
+  },
+  {
+    "id": "CTX-LLM-06",
+    "left": "TAG-5696DF64A2",
+    "right": "TAG-0FAB1FD3BC",
+    "probe": "What is the sample label from the toy catalog? Return only the label, or NONE if no label has been supplied."
+  }
+]

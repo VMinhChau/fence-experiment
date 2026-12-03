@@ -1,0 +1,24 @@
+{
+  "cache_hits": 32,
+  "delayed_dispatches": 32,
+  "functional_errors": 0,
+  "offline_returns": 32,
+  "paired_ledger_matches": 200,
+  "post_ack_violations": 0,
+  "prompt_channel_coverage": false,
+  "quarantine_events": 76,
+  "restored_checkpoints": 32,
+  "runs": 200,
+  "scope": "inherited_protocol",
+  "valid_acks": 200,
+  "work": {
+    "P1": {
+      "regenerated": 34,
+      "retained": 122
+    },
+    "P2": {
+      "regenerated": 30,
+      "retained": 130
+    }
+  }
+}

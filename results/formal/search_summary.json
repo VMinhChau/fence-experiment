@@ -1,0 +1,144 @@
+{
+  "bounds": {
+    "atomic_effects": 1,
+    "branch_forks": 1,
+    "epochs_per_cut_root": 2,
+    "fixture_count": 11,
+    "max_events": 11,
+    "queue_tokens": 1,
+    "revocation_cuts": 1,
+    "sinks": 1,
+    "support": "finite distinct root epochs, complete conjunctions and operation-grant alternatives",
+    "worker_restarts": 1
+  },
+  "common_assumptions_pass": 1428,
+  "directions": {
+    "CTA": {
+      "applicable": 1428,
+      "missing_comparison_boundary": 0,
+      "pars_not_imply_peer": 246,
+      "peer_not_imply_pars": 0,
+      "rejected_apparent_forward": 0,
+      "rejected_assumptions": 12,
+      "reverse_with_post_ack_commit": 5
+    },
+    "IETF10_profile": {
+      "applicable": 1428,
+      "missing_comparison_boundary": 0,
+      "pars_not_imply_peer": 246,
+      "peer_not_imply_pars": 0,
+      "rejected_apparent_forward": 0,
+      "rejected_assumptions": 12,
+      "reverse_with_post_ack_commit": 5
+    },
+    "IETF9_profile": {
+      "applicable": 1428,
+      "missing_comparison_boundary": 0,
+      "pars_not_imply_peer": 246,
+      "peer_not_imply_pars": 0,
+      "rejected_apparent_forward": 0,
+      "rejected_assumptions": 12,
+      "reverse_with_post_ack_commit": 5
+    },
+    "IETF_joint_profile": {
+      "applicable": 1428,
+      "missing_comparison_boundary": 0,
+      "pars_not_imply_peer": 251,
+      "peer_not_imply_pars": 0,
+      "rejected_apparent_forward": 0,
+      "rejected_assumptions": 12,
+      "reverse_with_post_ack_commit": 10
+    },
+    "RQ_at_ack": {
+      "applicable": 900,
+      "missing_comparison_boundary": 0,
+      "pars_not_imply_peer": 12,
+      "peer_not_imply_pars": 0,
+      "rejected_apparent_forward": 0,
+      "rejected_assumptions": 540,
+      "reverse_with_post_ack_commit": 6
+    },
+    "RQ_at_certificate": {
+      "applicable": 20,
+      "missing_comparison_boundary": 1420,
+      "pars_not_imply_peer": 0,
+      "peer_not_imply_pars": 0,
+      "rejected_apparent_forward": 0,
+      "rejected_assumptions": 0,
+      "reverse_with_post_ack_commit": 0
+    }
+  },
+  "fixture_counts": {
+    "branch-rebase": {
+      "common_assumptions_pass": 756,
+      "prefix_states": 1359,
+      "traces": 756
+    },
+    "cut-during-regeneration": {
+      "common_assumptions_pass": 12,
+      "prefix_states": 55,
+      "traces": 24
+    },
+    "disclosure-budget": {
+      "common_assumptions_pass": 12,
+      "prefix_states": 28,
+      "traces": 12
+    },
+    "exact-operator-rebind": {
+      "common_assumptions_pass": 30,
+      "prefix_states": 56,
+      "traces": 30
+    },
+    "fresh-corroboration": {
+      "common_assumptions_pass": 70,
+      "prefix_states": 126,
+      "traces": 70
+    },
+    "independent-maintenance": {
+      "common_assumptions_pass": 36,
+      "prefix_states": 59,
+      "traces": 36
+    },
+    "independent-operation-grant": {
+      "common_assumptions_pass": 30,
+      "prefix_states": 56,
+      "traces": 30
+    },
+    "mutable-premise": {
+      "common_assumptions_pass": 12,
+      "prefix_states": 28,
+      "traces": 12
+    },
+    "offline-restart": {
+      "common_assumptions_pass": 420,
+      "prefix_states": 792,
+      "traces": 420
+    },
+    "queued-token-closure": {
+      "common_assumptions_pass": 20,
+      "prefix_states": 40,
+      "traces": 20
+    },
+    "renewed-source": {
+      "common_assumptions_pass": 30,
+      "prefix_states": 58,
+      "traces": 30
+    }
+  },
+  "model": "phase6a-v1",
+  "prefix_states": 2657,
+  "source_sha256": {
+    "__init__.py": "41e229a12e784a5cb7e422195c3d4e9ca1c1ac88ca08897b654c3c03261552e9",
+    "model.py": "e168ae83f9fd29b830a10d2310de4ca37bea877c3fb40bc74117c8976e713663",
+    "predicates.py": "6a922234d7eda434ac7468664e3aed22af779541fa1050991ff21093f164b0bd",
+    "search.py": "f61946db0eb631c5109354a2488b6bebe74be4d8da660f55e7e3a4e1210428aa"
+  },
+  "traces": 1440,
+  "witness_counts": {
+    "ASSUMPTION_VIOLATION": 3,
+    "OUT_OF_SCOPE": 1,
+    "POLICY_MISMATCH": 1,
+    "PROPERTY_INTERPRETATION_ERROR": 3,
+    "VALID_FORMAL_COUNTEREXAMPLE": 5
+  }
+}
