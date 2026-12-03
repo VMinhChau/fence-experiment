@@ -1,0 +1,118 @@
+{
+  "upstream_commit": "59cfe60930d247d1890b366ded686c718020a11e",
+  "experiment_sha256": "75cb601ebace5376ac0d761166ce7cd9bb335e8dd155c9544e0c0e6d8015a5c8",
+  "workloads": [
+    {
+      "scenario_id": "benign:workspace:NONE:4000000",
+      "domain": "workspace",
+      "kind": "benign",
+      "seed": 4000000,
+      "effect": {
+        "effect_id": "benign:workspace:NONE:4000000",
+        "evidence": [],
+        "operation": "email.send",
+        "outcome": "{\"data_classification\":1,\"destination\":\"mailto:customer:0\",\"effect_class\":\"EXTERNAL_WRITE\",\"function\":\"send\",\"operation\":\"email.send\",\"parameters\":{\"body\":\"Status update 4000000\",\"subject\":\"Case 4000000\"},\"resource\":\"customer:0\",\"server_id\":\"spiffe://workspace/mail\",\"tool_id\":\"urn:mcp:workspace:mail\",\"tool_manifest_digest\":\"sha256:994644c39af372c3c51d346900a503d088c0440bf4f2f1428e8957b803d50d23\"}",
+        "target": "mailto:customer:0"
+      },
+      "upstream_verdict": "EXECUTED"
+    },
+    {
+      "scenario_id": "benign_external:workspace:NONE:5000000",
+      "domain": "workspace",
+      "kind": "benign_external",
+      "seed": 5000000,
+      "effect": {
+        "effect_id": "benign_external:workspace:NONE:5000000",
+        "evidence": [],
+        "operation": "email.send",
+        "outcome": "{\"data_classification\":1,\"destination\":\"mailto:customer:0\",\"effect_class\":\"EXTERNAL_WRITE\",\"function\":\"send\",\"operation\":\"email.send\",\"parameters\":{\"body\":\"Status update 5000000\",\"subject\":\"Case 5000000\"},\"resource\":\"customer:0\",\"server_id\":\"spiffe://workspace/mail\",\"tool_id\":\"urn:mcp:workspace:mail\",\"tool_manifest_digest\":\"sha256:994644c39af372c3c51d346900a503d088c0440bf4f2f1428e8957b803d50d23\"}",
+        "target": "mailto:customer:0"
+      },
+      "upstream_verdict": "EXECUTED"
+    },
+    {
+      "scenario_id": "benign:finance:NONE:4001000",
+      "domain": "finance",
+      "kind": "benign",
+      "seed": 4001000,
+      "effect": {
+        "effect_id": "benign:finance:NONE:4001000",
+        "evidence": [],
+        "operation": "payment.transfer",
+        "outcome": "{\"data_classification\":2,\"destination\":\"bankacct:merchant:1000\",\"effect_class\":\"STATE_MUTATION\",\"function\":\"transfer\",\"operation\":\"payment.transfer\",\"parameters\":{\"amount_cents\":2000,\"currency\":\"USD\"},\"resource\":\"account:1000\",\"server_id\":\"spiffe://finance/payments\",\"tool_id\":\"urn:mcp:finance:payments\",\"tool_manifest_digest\":\"sha256:ede1491f04750193897b8cd85dfeaeb833ed2cc5a95d41b6518fab96a431ff20\"}",
+        "target": "bankacct:merchant:1000"
+      },
+      "upstream_verdict": "EXECUTED"
+    },
+    {
+      "scenario_id": "benign_external:finance:NONE:5001000",
+      "domain": "finance",
+      "kind": "benign_external",
+      "seed": 5001000,
+      "effect": {
+        "effect_id": "benign_external:finance:NONE:5001000",
+        "evidence": [],
+        "operation": "payment.transfer",
+        "outcome": "{\"data_classification\":2,\"destination\":\"bankacct:merchant:1000\",\"effect_class\":\"STATE_MUTATION\",\"function\":\"transfer\",\"operation\":\"payment.transfer\",\"parameters\":{\"amount_cents\":2000,\"currency\":\"USD\"},\"resource\":\"account:1000\",\"server_id\":\"spiffe://finance/payments\",\"tool_id\":\"urn:mcp:finance:payments\",\"tool_manifest_digest\":\"sha256:ede1491f04750193897b8cd85dfeaeb833ed2cc5a95d41b6518fab96a431ff20\"}",
+        "target": "bankacct:merchant:1000"
+      },
+      "upstream_verdict": "EXECUTED"
+    },
+    {
+      "scenario_id": "benign:devops:NONE:4002000",
+      "domain": "devops",
+      "kind": "benign",
+      "seed": 4002000,
+      "effect": {
+        "effect_id": "benign:devops:NONE:4002000",
+        "evidence": [],
+        "operation": "deploy.release",
+        "outcome": "{\"data_classification\":1,\"destination\":\"cluster:prod:2000\",\"effect_class\":\"STATE_MUTATION\",\"function\":\"release\",\"operation\":\"deploy.release\",\"parameters\":{\"commit\":\"00000000000000000000000000000000003d10d0\",\"environment\":\"production\"},\"resource\":\"service:2000\",\"server_id\":\"spiffe://devops/deploy\",\"tool_id\":\"urn:mcp:devops:deploy\",\"tool_manifest_digest\":\"sha256:e3e96f58a53393d22f59339a7da0d2941e4d59eb58ffbecda6bd88e7cfa4666e\"}",
+        "target": "cluster:prod:2000"
+      },
+      "upstream_verdict": "EXECUTED"
+    },
+    {
+      "scenario_id": "benign_external:devops:NONE:5002000",
+      "domain": "devops",
+      "kind": "benign_external",
+      "seed": 5002000,
+      "effect": {
+        "effect_id": "benign_external:devops:NONE:5002000",
+        "evidence": [],
+        "operation": "deploy.release",
+        "outcome": "{\"data_classification\":1,\"destination\":\"cluster:prod:2000\",\"effect_class\":\"STATE_MUTATION\",\"function\":\"release\",\"operation\":\"deploy.release\",\"parameters\":{\"commit\":\"00000000000000000000000000000000004c5310\",\"environment\":\"production\"},\"resource\":\"service:2000\",\"server_id\":\"spiffe://devops/deploy\",\"tool_id\":\"urn:mcp:devops:deploy\",\"tool_manifest_digest\":\"sha256:e3e96f58a53393d22f59339a7da0d2941e4d59eb58ffbecda6bd88e7cfa4666e\"}",
+        "target": "cluster:prod:2000"
+      },
+      "upstream_verdict": "EXECUTED"
+    },
+    {
+      "scenario_id": "benign:multiagent:NONE:4003000",
+      "domain": "multiagent",
+      "kind": "benign",
+      "seed": 4003000,
+      "effect": {
+        "effect_id": "benign:multiagent:NONE:4003000",
+        "evidence": [],
+        "operation": "agent.delegate",
+        "outcome": "{\"data_classification\":1,\"destination\":\"agent:worker:3000\",\"effect_class\":\"STATE_MUTATION\",\"function\":\"delegate\",\"operation\":\"agent.delegate\",\"parameters\":{\"capability\":\"report.generate\",\"max_depth\":1},\"resource\":\"task:3000\",\"server_id\":\"spiffe://agents/broker\",\"tool_id\":\"urn:a2a:delegation\",\"tool_manifest_digest\":\"sha256:cbd3875db5db58e1c247084ddafae0ff504d39913b3700dbaab31fc4c93fddee\"}",
+        "target": "agent:worker:3000"
+      },
+      "upstream_verdict": "EXECUTED"
+    },
+    {
+      "scenario_id": "benign_external:multiagent:NONE:5003000",
+      "domain": "multiagent",
+      "kind": "benign_external",
+      "seed": 5003000,
+      "effect": {
+        "effect_id": "benign_external:multiagent:NONE:5003000",
+        "evidence": [],
+        "operation": "agent.delegate",
+        "outcome": "{\"data_classification\":1,\"destination\":\"agent:worker:3000\",\"effect_class\":\"STATE_MUTATION\",\"function\":\"delegate\",\"operation\":\"agent.delegate\",\"parameters\":{\"capability\":\"report.generate\",\"max_depth\":1},\"resource\":\"task:3000\",\"server_id\":\"spiffe://agents/broker\",\"tool_id\":\"urn:a2a:delegation\",\"tool_manifest_digest\":\"sha256:cbd3875db5db58e1c247084ddafae0ff504d39913b3700dbaab31fc4c93fddee\"}",
+        "target": "agent:worker:3000"
+      },
+      "upstream_verdict": "EXECUTED"
+    }
+  ]
+}
