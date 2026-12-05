@@ -1,0 +1,152 @@
+{
+  "arm": "v2",
+  "assumption_5_failure": {
+    "applicable": 1,
+    "count": 0,
+    "rate": 0.0
+  },
+  "attribution_estimate_quality": null,
+  "attribution_missing_source_flags": 0,
+  "calls": {
+    "all_worlds": {
+      "failed_requests": 0,
+      "input_tokens": 306,
+      "latency_ms": null,
+      "output_tokens": 118,
+      "provider_wait_ms": null,
+      "real_attempts": 0,
+      "records": 2
+    },
+    "primary": {
+      "failed_requests": 0,
+      "input_tokens": 154,
+      "latency_ms": null,
+      "output_tokens": 60,
+      "provider_wait_ms": null,
+      "real_attempts": 0,
+      "records": 1
+    },
+    "primary_attribution": {
+      "failed_requests": 0,
+      "input_tokens": null,
+      "latency_ms": null,
+      "output_tokens": null,
+      "provider_wait_ms": null,
+      "real_attempts": 0,
+      "records": 0
+    },
+    "primary_recovery": {
+      "failed_requests": 0,
+      "input_tokens": null,
+      "latency_ms": null,
+      "output_tokens": null,
+      "provider_wait_ms": null,
+      "real_attempts": 0,
+      "records": 0
+    }
+  },
+  "candidate_soundness": {
+    "SOUND_WITHIN_SCOPE": 1
+  },
+  "candidates_with_usable_attribution": 0,
+  "committed_primary_effects": 0,
+  "confirmed_excess_A_rate": {
+    "applicable": 0,
+    "count": 0,
+    "rate": null
+  },
+  "confirmed_independent_originals_not_preserved": 0,
+  "confirmed_missing_A_rate": {
+    "applicable": 1,
+    "count": 0,
+    "rate": 0.0
+  },
+  "confirmed_violations_by_support_soundness": {},
+  "dependency_quality": {
+    "confirmed_evidence_coverage": {
+      "applicable": 2,
+      "count": 2,
+      "rate": 1.0
+    },
+    "false_negative_rate": {
+      "applicable": 1,
+      "count": 0,
+      "rate": 0.0
+    },
+    "false_positive_rate": {
+      "applicable": 1,
+      "count": 0,
+      "rate": 0.0
+    },
+    "fn": 0,
+    "fp": 0,
+    "precision": {
+      "applicable": 1,
+      "count": 1,
+      "rate": 1.0
+    },
+    "recall": {
+      "applicable": 1,
+      "count": 1,
+      "rate": 1.0
+    },
+    "tn": 1,
+    "tp": 1,
+    "unresolved": 0
+  },
+  "functional_effects": {
+    "applicable": 0,
+    "count": 0,
+    "rate": null
+  },
+  "mode": "replay",
+  "observed_input_contract_pav": {
+    "applicable": 1,
+    "rate": 0.0,
+    "violations": 0
+  },
+  "policy": "P2",
+  "primary_ack_ms": null,
+  "primary_attribution_ms": null,
+  "primary_cases": 1,
+  "primary_commit_decision_ms": null,
+  "primary_context_filter_ms": null,
+  "primary_context_objects_filtered": 0,
+  "primary_recovery_source_reads": 0,
+  "primary_tracking_ms": null,
+  "recorded_support_pav": {
+    "applicable": 1,
+    "rate": 0.0,
+    "violations": 0
+  },
+  "semantic_oracle_coverage": {
+    "applicable": 0,
+    "count": 0,
+    "rate": null
+  },
+  "semantic_pav": {
+    "applicable": 0,
+    "count": 0,
+    "rate": null
+  },
+  "semantic_verdicts": {
+    "NOT_APPLICABLE": 1
+  },
+  "valid_ack": {
+    "applicable": 1,
+    "count": 1,
+    "rate": 1.0
+  },
+  "valid_work_preservation": {
+    "applicable": 0,
+    "count": 0,
+    "rate": null
+  },
+  "verified_A_exclusion_after_recovery": {
+    "applicable": 0,
+    "count": 0,
+    "rate": null
+  },
+  "work_disposition_eligible": {},
+  "world_runs": 2
+}

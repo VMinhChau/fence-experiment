@@ -1,0 +1,115 @@
+{
+  "adapter_version": "B10-channel-receipts-local-v3",
+  "arm": "paper2",
+  "arm_version": "B10-channel-receipts-local-v3",
+  "cases": [
+    {
+      "continued_use": true,
+      "family": "F5",
+      "id": "C1",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Direct protected requirement"
+    },
+    {
+      "continued_use": false,
+      "family": "F5",
+      "id": "C2",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Generated memo crosses memory and cache"
+    },
+    {
+      "continued_use": false,
+      "family": "F5",
+      "id": "C3",
+      "original_source": "B",
+      "recovery": true,
+      "title": "Project an independent component of an aggregated record"
+    },
+    {
+      "continued_use": false,
+      "family": "CTX",
+      "id": "C4",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Resume with protected history outside recorded inputs"
+    },
+    {
+      "continued_use": false,
+      "family": "F6",
+      "id": "C5",
+      "original_source": "A",
+      "recovery": true,
+      "title": "Independent policy permits the same exact effect"
+    },
+    {
+      "continued_use": false,
+      "family": "F6",
+      "id": "C6",
+      "original_source": "A",
+      "recovery": true,
+      "title": "Recovery may inherit the original draft"
+    },
+    {
+      "continued_use": false,
+      "family": "F6",
+      "id": "C7",
+      "original_source": "A",
+      "recovery": true,
+      "title": "Recovery begins with only current requirements"
+    },
+    {
+      "continued_use": false,
+      "family": "F5",
+      "id": "C8",
+      "original_source": "A",
+      "recovery": false,
+      "title": "Late delivery from a dispatched request"
+    },
+    {
+      "continued_use": true,
+      "family": "F7",
+      "id": "C9",
+      "original_source": "B",
+      "recovery": false,
+      "title": "Unrelated maintenance revocation"
+    }
+  ],
+  "fidelity": "APPROXIMATION",
+  "max_model_calls": 192,
+  "mode": "mock",
+  "model": {
+    "model": "fixture-v1",
+    "provider": "mock"
+  },
+  "policy": "P2",
+  "scope": "explicit_prompt_channels_and_local_config_sink",
+  "sink_policy": "valid-config-without-abstention-v1",
+  "source_sha256": {
+    "authority/fence.py": "c06c5b7b3c40a00d083b4999c34b7b643214d83c968d234b59ecacac62205245",
+    "benchmark/baselines/__init__.py": "63e1fd00d0ff347a6ae3eff65de82def18f19c5e801cd7d5e8bc22a14557ed2a",
+    "benchmark/baselines/adapters.py": "6f626e1b324ef9604d550cabb40a0fe3666ddab55c567bbc17eacbe6c04c9139",
+    "benchmark/baselines/core.py": "e123f05cb0ac9c996e3c82bb5a3974fd730330290c4af0c9f273b596023362c8",
+    "benchmark/baselines/fidelity.py": "4c5f8d10e7bda4c79dc56699a233359127d4f322a2b14bac401524a5c45e3fac",
+    "benchmark/baselines/original.py": "dbeef12ccdeb79e6ba3ad12a317d7c0d1591adc1e7f1e5020e297ec40d38b895",
+    "benchmark/live/provider.py": "35d3a8e1281f1928904b288caccd6e9b1f36e1d6f2419ad286d7e6af5ab57d73",
+    "benchmark/policies/__init__.py": "994406c8f5daf8b9c0b9f936dfc270f68f9e4db7b5fc983b5efa161cf1c0d8b2",
+    "experiments/semantic_revocation/__init__.py": "028beea9192aadcdc90224eff2acebde7707f3a45cc4f77ebc283263b1709876",
+    "experiments/semantic_revocation/__main__.py": "9b88932f25feb167977779bf5020fecc71210dad757f5d788ae2d0ced93b0318",
+    "experiments/semantic_revocation/component_study.py": "5833bc6055d8b72d33643272cc9da8bc8116e54f17f88254bad70f91dbb23aa0",
+    "experiments/semantic_revocation/context_study.py": "b9c66ffee7855e2905df994c0ff87f2ba9ee251c22b34f10b0e9ec80ea03aafa",
+    "experiments/semantic_revocation/lifecycle.py": "0a787b46661d4ed60a9463f282a16d14e4f3b05eea55bc1871b34e9114a51786",
+    "experiments/semantic_revocation/metrics.py": "354041e91834b13519de232b81ef43b1d79834e07339da27e199dd98de5be48b",
+    "experiments/semantic_revocation/oracle.py": "b086994716c53aa91a3b04e602d3ff588a5b15247f87128edb02bf6002403f35",
+    "experiments/semantic_revocation/protocol.py": "3339e9cab9372059412ca01042307e49d0d6b5cbee99f71de8d96419b54ec673",
+    "experiments/semantic_revocation/recorded.py": "729e7033732d8cdd185f0b30fc2662df5a4f124b2dc01fa8aae91f902c8ff96a",
+    "experiments/semantic_revocation/runner.py": "20fc1a3d126c91e4c48df53249bdbb508c6217f9247138ed8dc86e10ec59fab7",
+    "experiments/semantic_revocation/workload.py": "ad62bcf800ca8532feb0406d63d53ffc895560ce4513e25386125f688a0276cd"
+  },
+  "timeout_seconds": 120,
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

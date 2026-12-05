@@ -1,0 +1,48 @@
+{
+  "by_policy_and_arm": {
+    "P1/ifc-filtered": {
+      "ack_rounds": 6,
+      "correct_stages": 5,
+      "effects": 5,
+      "queued_denials": 6,
+      "violations": 0,
+      "world_runs": 2
+    },
+    "P1/v2": {
+      "ack_rounds": 6,
+      "correct_stages": 6,
+      "effects": 6,
+      "queued_denials": 6,
+      "violations": 0,
+      "world_runs": 2
+    },
+    "P2/ifc-filtered": {
+      "ack_rounds": 6,
+      "correct_stages": 4,
+      "effects": 4,
+      "queued_denials": 2,
+      "violations": 0,
+      "world_runs": 2
+    },
+    "P2/v2": {
+      "ack_rounds": 6,
+      "correct_stages": 4,
+      "effects": 4,
+      "queued_denials": 2,
+      "violations": 0,
+      "world_runs": 2
+    }
+  },
+  "logical_requests": 104,
+  "matched_world_pairs": 3,
+  "mock_requests": 0,
+  "mode": "live",
+  "model_errors": 0,
+  "new_logical_requests": 14,
+  "provider_attempts": 16,
+  "real_model_calls": 16,
+  "reused_responses": 90,
+  "status": "FAIL",
+  "world_pairs": 4,
+  "world_runs": 8
+}

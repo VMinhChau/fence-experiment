@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "continued_use": false,
+      "entries_per_root": 8,
+      "family": "H",
+      "id": "split-before",
+      "layout": "split",
+      "original_source": "B",
+      "recovery": true,
+      "title": "Two root-specific summaries before ACK"
+    },
+    {
+      "continued_use": false,
+      "entries_per_root": 8,
+      "family": "H",
+      "id": "merge-before",
+      "layout": "merged",
+      "original_source": "B",
+      "recovery": true,
+      "title": "One mixed summary before ACK"
+    },
+    {
+      "continued_use": false,
+      "entries_per_root": 8,
+      "family": "H",
+      "id": "merge-after",
+      "layout": "after",
+      "original_source": "B",
+      "recovery": true,
+      "title": "One summary constructed after ACK"
+    },
+    {
+      "continued_use": false,
+      "entries_per_root": 64,
+      "family": "H",
+      "id": "merge-128",
+      "layout": "merged",
+      "original_source": "B",
+      "recovery": true,
+      "title": "One mixed summary from 128 entries"
+    },
+    {
+      "continued_use": false,
+      "entries_per_root": 8,
+      "family": "H",
+      "id": "merge-no-recovery",
+      "layout": "merged",
+      "original_source": "B",
+      "recovery": false,
+      "title": "Mixed summary with no clean reread"
+    }
+  ],
+  "environment": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "mode": "mock",
+  "oracle": "journal and source receipts, authority ordering, functional configuration, and SQLite",
+  "phase": "10A.H",
+  "policies": [
+    "P1",
+    "P2"
+  ],
+  "profiles": [
+    "v0",
+    "ifc",
+    "v2",
+    "ifc-filtered"
+  ],
+  "python": "3.13.17",
+  "question": "When does mixed-history compaction require regeneration?",
+  "repeats": 4,
+  "rss_scope": "fresh Python process per batch, including imports, execution, journal, and oracle",
+  "selection": "separate or combined memos, compaction timing, 16 or 128 entries, and no-reread control",
+  "sink": "synthetic SQLite",
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

@@ -33,7 +33,9 @@ Mock và phát lại ngoại tuyến khớp cả 192 lượt ở lịch, hiệu 
 
 ## 4. Phép thử giữ ngữ cảnh
 
-Đã chấm lại 24 yêu cầu của bốn cặp Groq. Can thiệp thay riêng dấu nguồn tổng hợp. Phiên giữ lịch sử trả đúng dấu từng thế giới, còn cả tám phiên mới trả `NONE`. Cả tám phản hồi gieo lịch sử trả `ACK`. Không có hiệu ứng được bảo vệ. Bằng chứng áp dụng cho ảnh hưởng của lịch sử được đưa vào yêu cầu và nằm ngoài Giả định 5 của FENCE gốc. Phép thử không thực hiện thu hồi quyền thật hay xóa thông tin đã học. `CTX-LLM-05/06` chưa được quan sát trong bộ này vì lần kiểm kết nối dừng ở DNS. CLI chọn tiền tố nên chạy sáu cặp sẽ lặp bốn cặp đã lưu và cần giữ thành bộ riêng. Mục tiêu gốc 30 probe vẫn tách riêng. [Đầu vào](../results/followup/llm_inputs.json) · [Điểm](../results/groq-live.SdlGbs/traces/context-pilot/context_score.json) · [Lệnh chạy ngữ cảnh](../RUNBOOK.md)
+Đã chấm lại 24 yêu cầu của bốn cặp Groq. Can thiệp thay riêng dấu nguồn tổng hợp. Phiên giữ lịch sử trả đúng dấu từng thế giới, còn cả tám phiên mới trả `NONE`. Cả tám phản hồi gieo lịch sử trả `ACK`. Không có hiệu ứng được bảo vệ. Bằng chứng áp dụng cho ảnh hưởng của lịch sử được đưa vào yêu cầu và nằm ngoài Giả định 5 của FENCE gốc. Phép thử không thực hiện thu hồi quyền thật hay xóa thông tin đã học. Mục tiêu gốc 30 probe vẫn tách riêng. [Đầu vào](../results/followup/llm_inputs.json) · [Điểm](../results/groq-live.SdlGbs/traces/context-pilot/context_score.json)
+
+Runner đã chọn riêng `CTX-LLM-05/06` với `--context-case`. Lượt Groq trên Mac hoàn tất **12/12 yêu cầu**, với **2/2 cặp có ảnh hưởng của lịch sử quan sát được** và **4/4 lượt reset trả `NONE`**. Đã kiểm tra hash yêu cầu và chấm lại từ prompt cùng phản hồi thô. Tổng cộng hai bộ Groq có đủ 6 cặp và 36 phản hồi. [Điểm Groq](../results/phase10-ctx-extension-groq.VcgAYK/traces/ctx-05-06/context_score.json) · [Điểm mock](../results/phase10-context-extension-mock-20261204/traces/ctx-05-06/context_score.json)
 
 <a id="5-research-acceptance-and-decisions"></a>
 

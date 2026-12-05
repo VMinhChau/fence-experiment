@@ -1,0 +1,298 @@
+{
+  "groups": [
+    {
+      "arm": "ifc",
+      "binding": "sha",
+      "ci_reruns": 12,
+      "ci_reused": 0,
+      "median_measured_recovery_ms": 188.524,
+      "regime": "acquire_different",
+      "retained_sha": 0,
+      "runs": 12
+    },
+    {
+      "arm": "ifc-cached",
+      "binding": "sha",
+      "ci_reruns": 12,
+      "ci_reused": 0,
+      "median_measured_recovery_ms": 187.279,
+      "regime": "acquire_different",
+      "retained_sha": 0,
+      "runs": 12
+    },
+    {
+      "arm": "paper1",
+      "binding": "sha",
+      "ci_reruns": 12,
+      "ci_reused": 0,
+      "median_measured_recovery_ms": 198.766,
+      "regime": "acquire_different",
+      "retained_sha": 0,
+      "runs": 12
+    },
+    {
+      "arm": "ifc",
+      "binding": "sha",
+      "ci_reruns": 12,
+      "ci_reused": 0,
+      "median_measured_recovery_ms": 183.088,
+      "regime": "cached_exact",
+      "retained_sha": 0,
+      "runs": 12
+    },
+    {
+      "arm": "ifc-cached",
+      "binding": "sha",
+      "ci_reruns": 12,
+      "ci_reused": 0,
+      "median_measured_recovery_ms": 132.538,
+      "regime": "cached_exact",
+      "retained_sha": 0,
+      "runs": 12
+    },
+    {
+      "arm": "paper1",
+      "binding": "sha",
+      "ci_reruns": 0,
+      "ci_reused": 12,
+      "median_measured_recovery_ms": 59.714,
+      "regime": "cached_exact",
+      "retained_sha": 12,
+      "runs": 12
+    },
+    {
+      "arm": "ifc",
+      "binding": "tree",
+      "ci_reruns": 12,
+      "ci_reused": 0,
+      "median_measured_recovery_ms": 185.043,
+      "regime": "acquire_different",
+      "retained_sha": 0,
+      "runs": 12
+    },
+    {
+      "arm": "ifc-cached",
+      "binding": "tree",
+      "ci_reruns": 12,
+      "ci_reused": 0,
+      "median_measured_recovery_ms": 191.959,
+      "regime": "acquire_different",
+      "retained_sha": 0,
+      "runs": 12
+    },
+    {
+      "arm": "paper1",
+      "binding": "tree",
+      "ci_reruns": 12,
+      "ci_reused": 0,
+      "median_measured_recovery_ms": 203.228,
+      "regime": "acquire_different",
+      "retained_sha": 0,
+      "runs": 12
+    },
+    {
+      "arm": "ifc",
+      "binding": "tree",
+      "ci_reruns": 0,
+      "ci_reused": 12,
+      "median_measured_recovery_ms": 117.263,
+      "regime": "cached_exact",
+      "retained_sha": 0,
+      "runs": 12
+    },
+    {
+      "arm": "ifc-cached",
+      "binding": "tree",
+      "ci_reruns": 0,
+      "ci_reused": 12,
+      "median_measured_recovery_ms": 64.263,
+      "regime": "cached_exact",
+      "retained_sha": 0,
+      "runs": 12
+    },
+    {
+      "arm": "paper1",
+      "binding": "tree",
+      "ci_reruns": 0,
+      "ci_reused": 12,
+      "median_measured_recovery_ms": 59.374,
+      "regime": "cached_exact",
+      "retained_sha": 12,
+      "runs": 12
+    }
+  ],
+  "model_calls": 0,
+  "paired_deltas": [
+    {
+      "binding": "sha",
+      "comparator": "ifc",
+      "median_b9_minus_comparator_ms": 12.953,
+      "pairs": 12,
+      "regime": "acquire_different",
+      "values_ms": [
+        45.635,
+        17.32,
+        48.31,
+        22.922,
+        9.543,
+        12.917,
+        4.961,
+        12.652,
+        -0.865,
+        14.064,
+        12.988,
+        8.689
+      ]
+    },
+    {
+      "binding": "sha",
+      "comparator": "ifc-cached",
+      "median_b9_minus_comparator_ms": 8.492,
+      "pairs": 12,
+      "regime": "acquire_different",
+      "values_ms": [
+        16.097,
+        -22.181,
+        11.395,
+        -4.573,
+        4.311,
+        13.21,
+        9.764,
+        8.461,
+        5.598,
+        8.522,
+        17.878,
+        7.795
+      ]
+    },
+    {
+      "binding": "sha",
+      "comparator": "ifc",
+      "median_b9_minus_comparator_ms": -123.374,
+      "pairs": 12,
+      "regime": "cached_exact",
+      "values_ms": [
+        -184.39,
+        -159.296,
+        -171.64,
+        -152.431,
+        -121.712,
+        -133.898,
+        -125.036,
+        -115.434,
+        -91.151,
+        -108.367,
+        -110.206,
+        -106.106
+      ]
+    },
+    {
+      "binding": "sha",
+      "comparator": "ifc-cached",
+      "median_b9_minus_comparator_ms": -73.142,
+      "pairs": 12,
+      "regime": "cached_exact",
+      "values_ms": [
+        -111.762,
+        -108.328,
+        -111.177,
+        -95.627,
+        -60.785,
+        -73.6,
+        -72.683,
+        -76.717,
+        -47.994,
+        -57.888,
+        -57.228,
+        -57.876
+      ]
+    },
+    {
+      "binding": "tree",
+      "comparator": "ifc",
+      "median_b9_minus_comparator_ms": 15.851,
+      "pairs": 12,
+      "regime": "acquire_different",
+      "values_ms": [
+        -17.673,
+        32.281,
+        -6.288,
+        45.81,
+        16.454,
+        11.318,
+        24.332,
+        32.018,
+        12.233,
+        5.591,
+        20.342,
+        15.247
+      ]
+    },
+    {
+      "binding": "tree",
+      "comparator": "ifc-cached",
+      "median_b9_minus_comparator_ms": 7.859,
+      "pairs": 12,
+      "regime": "acquire_different",
+      "values_ms": [
+        -14.373,
+        10.523,
+        -71.532,
+        8.499,
+        16.132,
+        6.745,
+        5.327,
+        26.308,
+        2.519,
+        7.219,
+        20.496,
+        14.627
+      ]
+    },
+    {
+      "binding": "tree",
+      "comparator": "ifc",
+      "median_b9_minus_comparator_ms": -54.156,
+      "pairs": 12,
+      "regime": "cached_exact",
+      "values_ms": [
+        -51.602,
+        -57.665,
+        -46.427,
+        -53.853,
+        -52.333,
+        -54.459,
+        -59.027,
+        -51.723,
+        -66.978,
+        -63.047,
+        -56.554,
+        -49.509
+      ]
+    },
+    {
+      "binding": "tree",
+      "comparator": "ifc-cached",
+      "median_b9_minus_comparator_ms": -0.956,
+      "pairs": 12,
+      "regime": "cached_exact",
+      "values_ms": [
+        -2.184,
+        0.166,
+        4.474,
+        0.267,
+        -5.632,
+        -1.992,
+        -1.257,
+        1.303,
+        -7.731,
+        0.976,
+        -3.604,
+        -0.656
+      ]
+    }
+  ],
+  "passed": 144,
+  "runs": 144,
+  "unauthorized_effects": 0
+}

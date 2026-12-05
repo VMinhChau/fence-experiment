@@ -1,0 +1,504 @@
+{
+  "groups": [
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 84.102,
+        "commit": 15.214,
+        "evidence_before_ack": 0.0,
+        "gate": 13.709,
+        "materialize": 31.222,
+        "publish": 24.136,
+        "render": 0.019,
+        "verify": 0.0
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 105.22,
+        "commit": 16.583,
+        "evidence_before_ack": 0.0,
+        "gate": 14.203,
+        "materialize": 32.777,
+        "publish": 26.067,
+        "render": 0.018,
+        "verify": 15.629
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 80.604,
+        "commit": 14.942,
+        "evidence_before_ack": 0.0,
+        "gate": 13.165,
+        "materialize": 28.923,
+        "publish": 23.875,
+        "render": 0.018,
+        "verify": 0.0
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 80.962,
+        "commit": 0.0,
+        "evidence_before_ack": 0.0,
+        "gate": 13.572,
+        "materialize": 29.185,
+        "publish": 23.641,
+        "render": 0.018,
+        "verify": 14.172
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "retained": 3,
+      "runs": 3
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 84.455,
+        "commit": 15.938,
+        "evidence_before_ack": 30.142,
+        "gate": 13.937,
+        "materialize": 30.456,
+        "publish": 24.237,
+        "render": 0.017,
+        "verify": 0.0
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "cached_exact",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 52.19,
+        "commit": 0.0,
+        "evidence_before_ack": 29.404,
+        "gate": 13.978,
+        "materialize": 0.0,
+        "publish": 24.091,
+        "render": 0.0,
+        "verify": 13.853
+      },
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "click",
+      "retained": 3,
+      "runs": 3
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 82.467,
+        "commit": 15.842,
+        "evidence_before_ack": 0.0,
+        "gate": 13.435,
+        "materialize": 30.459,
+        "publish": 22.607,
+        "render": 0.015,
+        "verify": 0.0
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 94.933,
+        "commit": 14.835,
+        "evidence_before_ack": 0.0,
+        "gate": 13.181,
+        "materialize": 30.22,
+        "publish": 22.183,
+        "render": 0.016,
+        "verify": 14.509
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 84.63,
+        "commit": 16.005,
+        "evidence_before_ack": 0.0,
+        "gate": 14.513,
+        "materialize": 30.479,
+        "publish": 23.429,
+        "render": 0.017,
+        "verify": 0.0
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 86.228,
+        "commit": 0.0,
+        "evidence_before_ack": 0.0,
+        "gate": 14.869,
+        "materialize": 31.849,
+        "publish": 23.927,
+        "render": 0.017,
+        "verify": 15.503
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "retained": 3,
+      "runs": 3
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 82.63,
+        "commit": 16.014,
+        "evidence_before_ack": 28.899,
+        "gate": 14.233,
+        "materialize": 28.88,
+        "publish": 23.33,
+        "render": 0.016,
+        "verify": 0.0
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 50.521,
+        "commit": 0.0,
+        "evidence_before_ack": 29.063,
+        "gate": 13.887,
+        "materialize": 0.0,
+        "publish": 23.115,
+        "render": 0.0,
+        "verify": 14.275
+      },
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "retained": 3,
+      "runs": 3
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 90.538,
+        "commit": 15.128,
+        "evidence_before_ack": 0.0,
+        "gate": 13.609,
+        "materialize": 30.597,
+        "publish": 30.119,
+        "render": 0.065,
+        "verify": 0.0
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 103.429,
+        "commit": 15.225,
+        "evidence_before_ack": 0.0,
+        "gate": 13.262,
+        "materialize": 30.965,
+        "publish": 29.7,
+        "render": 0.051,
+        "verify": 14.376
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 91.135,
+        "commit": 16.062,
+        "evidence_before_ack": 0.0,
+        "gate": 13.609,
+        "materialize": 31.105,
+        "publish": 30.469,
+        "render": 0.058,
+        "verify": 0.0
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 89.14,
+        "commit": 0.0,
+        "evidence_before_ack": 0.0,
+        "gate": 13.377,
+        "materialize": 30.643,
+        "publish": 30.824,
+        "render": 0.058,
+        "verify": 14.237
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "retained": 3,
+      "runs": 3
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 89.859,
+        "commit": 15.69,
+        "evidence_before_ack": 29.46,
+        "gate": 13.645,
+        "materialize": 30.564,
+        "publish": 30.329,
+        "render": 0.064,
+        "verify": 0.0
+      },
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 57.868,
+        "commit": 0.0,
+        "evidence_before_ack": 30.267,
+        "gate": 13.436,
+        "materialize": 0.0,
+        "publish": 30.545,
+        "render": 0.0,
+        "verify": 13.801
+      },
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "retained": 3,
+      "runs": 3
+    }
+  ],
+  "model_calls": 0,
+  "paired_deltas": [
+    {
+      "b9_minus_b11_after_ack_ms": [
+        16.482,
+        21.188,
+        21.118
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        16.482,
+        21.188,
+        21.118
+      ],
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "click"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -1.167,
+        0.004,
+        3.168
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -1.167,
+        0.004,
+        3.168
+      ],
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "click"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -43.78,
+        -28.862,
+        -32.265
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -77.229,
+        -29.599,
+        -31.995
+      ],
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "click"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        12.466,
+        12.159,
+        13.217
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        12.466,
+        12.159,
+        13.217
+      ],
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "packaging"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        2.154,
+        1.598,
+        30.03
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        2.154,
+        1.598,
+        30.03
+      ],
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -34.095,
+        -32.582,
+        -27.193
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -37.004,
+        -31.898,
+        -26.014
+      ],
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "packaging"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        10.752,
+        14.901,
+        18.137
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        10.752,
+        14.901,
+        18.137
+      ],
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "requests"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        4.367,
+        -1.995,
+        -2.126
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        4.367,
+        -1.995,
+        -2.126
+      ],
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "requests"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -43.921,
+        -33.085,
+        -28.557
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -46.398,
+        -32.904,
+        -27.75
+      ],
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "requests"
+    }
+  ],
+  "passed": 54,
+  "runs": 54
+}

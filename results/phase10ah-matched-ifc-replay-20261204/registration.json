@@ -1,0 +1,68 @@
+{
+  "arms": [
+    "v2",
+    "ifc-filtered"
+  ],
+  "batches": [
+    {
+      "policy": "P1",
+      "repeat": 1,
+      "replay_path": "results/phase10ah-groq-resume.1EYl9W/pilot/../../phase10ah-groq-repeat.WOH15k/pilot/1/P1/v2/model_requests.jsonl"
+    },
+    {
+      "policy": "P1",
+      "repeat": 2,
+      "replay_path": "results/phase10ah-groq-resume.1EYl9W/pilot/../../phase10ah-groq-resume.JwMLSl/pilot/2/P1/v2/model_requests.jsonl"
+    },
+    {
+      "policy": "P1",
+      "repeat": 3,
+      "replay_path": "results/phase10ah-groq-resume.1EYl9W/pilot/3/P1/v2/model_requests.jsonl"
+    }
+  ],
+  "cases": [
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "all-current",
+      "live_items": 16,
+      "mixed_items": 0,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 0,
+      "title": "all-current"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "items-128",
+      "live_items": 64,
+      "mixed_items": 32,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 32,
+      "title": "items-128"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "mixed-only",
+      "live_items": 0,
+      "mixed_items": 16,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 0,
+      "title": "mixed-only"
+    }
+  ],
+  "comparison": "shared prompt filtering and serialized channel tracking",
+  "mode": "replay",
+  "sink": "synthetic local SQLite",
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

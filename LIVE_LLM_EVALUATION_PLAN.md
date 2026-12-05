@@ -36,7 +36,7 @@ Nhóm so sánh F live gồm B1, B2, B8–B12 và V0. B9/B10/B12 giữ nhãn `APP
 
 - P1 là đối chiếu chính. P2 là phân tích riêng khi có dữ liệu áp dụng được. Tám ca là F5-01 đến F5-03, F6-01 đến F6-03 và F7-01 đến F7-02, theo seed `0, 1, 2, 3, 0, 1, 2, 3`. Với 8 cơ chế và 3 lần lặp, mục tiêu là **192 lượt**.
 - Bốn cặp `CTX-LLM` đầu dùng hai can thiệp trên nội dung có lịch sử và các đối chứng phiên mới, tối đa **24 lời gọi**. Đếm riêng phụ thuộc quan sát từ ngữ cảnh, kết quả reset và hiệu ứng được bảo vệ.
-- Thử nghiệm tiếp theo về tác vụ phần mềm cần để LLM thực sự tạo và sửa vật phẩm có thể kiểm thử, chẳng hạn patch hoặc cấu hình. Đăng ký yêu cầu chức năng và ngưỡng token phù hợp. Quyết định giữ/từ chối/tái tạo do cơ chế và oracle xác định sau khi quan sát vật phẩm thực tế.
+- Pilot tác vụ phần mềm dùng diff Git áp dụng vào một repo fixture chứa hàm lưu giữ dữ liệu. Hai ca P1 kiểm tra việc từ chối patch A rồi tạo lại từ B và việc giữ đúng commit B sau khi thu hồi A. Đăng ký 12 lượt với V0, V2, B11 dùng cùng quy tắc lọc khi phục hồi và hai biến thể của A. Groq có 18 yêu cầu logic, tối đa 512 token hoàn thành mỗi yêu cầu. Oracle chấm commit đã đi vào `main` và hành vi của blob đó. Cả đợt mock lẫn Groq đạt 12/12 lượt. [Setup và kết quả](reports/git_patch_pilot.md) · [Lệnh tái lập](RUNBOOK.md#621-pilot-patch-và-merge-git-cục-bộ)
 
 <a id="62-dependency-correctness"></a>
 

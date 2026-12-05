@@ -1,0 +1,14 @@
+{"days": 31, "epoch": 0, "event": "source", "name": "original", "root": "A", "seq": 1}
+{"event": "request", "name": "original", "request_hash": "b02b65fe8c0280ecc21ca6d18dff5bbe1a547e82987e07e24b8776ed6e04f0f0", "request_id": "withdraw-and-rebuild/ifc-filtered/primary/original", "seq": 2}
+{"base": "36c0005c4bc75992ed05d82b6617f6d9b5020029", "commit": "e6f04eea7c06fa6097333408577f336d326f86e4", "event": "queued", "name": "original", "seq": 3}
+{"epoch": 1, "event": "cut", "root": "A", "seq": 4}
+{"event": "barrier", "seq": 5, "target": "refs/heads/main"}
+{"contract": "sink", "event": "ack", "seq": 6}
+{"allowed": false, "event": "decision", "name": "original", "reason": "retired_data_or_control_label", "seq": 7, "witness_id": null}
+{"after": "36c0005c4bc75992ed05d82b6617f6d9b5020029", "before": "36c0005c4bc75992ed05d82b6617f6d9b5020029", "event": "ref", "name": "original", "seq": 8}
+{"days": 14, "epoch": 0, "event": "source", "name": "recovery", "root": "B", "seq": 9}
+{"event": "filter", "name": "recovery", "removed": "original", "seq": 10}
+{"event": "request", "name": "recovery", "request_hash": "58ea3be85c210f19b26d5d1fc9a80530b446277763540cf922e4a6ea072506a8", "request_id": "withdraw-and-rebuild/ifc-filtered/primary/recovery", "seq": 11}
+{"base": "36c0005c4bc75992ed05d82b6617f6d9b5020029", "commit": "5cbe0bc024087f5404cae828d2c08ef6699dce53", "event": "queued", "name": "recovery", "seq": 12}
+{"allowed": true, "event": "decision", "name": "recovery", "reason": "current_flow_labels", "seq": 13, "witness_id": null}
+{"after": "5cbe0bc024087f5404cae828d2c08ef6699dce53", "before": "36c0005c4bc75992ed05d82b6617f6d9b5020029", "event": "ref", "name": "recovery", "seq": 14}

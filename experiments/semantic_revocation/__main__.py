@@ -5,6 +5,7 @@ from collections import Counter
 from contextlib import closing
 from dataclasses import asdict
 from hashlib import sha256
+import json
 from pathlib import Path
 import sqlite3
 
@@ -22,12 +23,29 @@ VARIANTS = {"v0": "original-v1", "v1": "leave-one-channel-out-advisory-v1",
 BASELINES = tuple(arm for arm in SEMANTIC_ADAPTERS if arm != "fence")
 
 
-def run_pilot(output, cases, mode, call_limit, timeout, *, arm="v0", policy="P1", suite="semantic"):
+def run_pilot(output, cases, mode, call_limit, timeout, *, arm="v0", policy="P1", suite="semantic",
+              components=None, run_type=None, replay_path=None):
+    if components is not None:
+        for case in cases:
+            components.validate_for(arm, mode, case)
+    if run_type is not None and suite != "semantic":
+        raise ValueError("Custom workloads require the semantic suite")
+    if (mode == "replay") != (replay_path is not None):
+        raise ValueError("Replay mode requires a recorded journal")
+    replay = []
+    if replay_path is not None:
+        archive_bytes = replay_path.read_bytes()
+        case_ids = {case.id for case in cases}
+        replay = [row for row in map(json.loads, archive_bytes.splitlines())
+                  if row["request_id"].split("/", 1)[0] in case_ids]
+        if not replay or any(row["mode"] != "live" or row["identity"]["provider"] != "groq"
+                             or row["error"] is not None for row in replay):
+            raise ValueError("Replay requires successful recorded Groq responses for the selected cases")
     output.mkdir(parents=True, exist_ok=False)
     manifest_path = output / "manifest.json"
     adapter = ARM_ADAPTERS[arm]
     lifecycle = suite == "lifecycle"
-    run_type = LifecycleRun if lifecycle else Run
+    default_run = LifecycleRun if lifecycle else Run
     package = Path(__file__).resolve().parent
     root = package.parent.parent
     sources = sorted((*package.glob("*.py"), *(root / "benchmark/baselines").glob("*.py"),
@@ -45,6 +63,14 @@ def run_pilot(output, cases, mode, call_limit, timeout, *, arm="v0", policy="P1"
     if lifecycle:
         manifest.update(suite="prompt-aware-lifecycle-v1", scope="serialized_model_channels_and_local_lifecycle",
                         timing_scope="local_components_and_provider_if_live")
+    if components is not None:
+        manifest["components"] = asdict(components)
+    if replay_path is not None:
+        manifest["replay_source"] = {"path": str(replay_path), "sha256": sha256(archive_bytes).hexdigest(),
+                                     "selected_requests": len(replay)}
+    if run_type is not None:
+        manifest.update(workload_runner=run_type.__name__, timing_scope=(
+            "local_components_and_provider_if_live" if mode == "live" else "local_mock_no_provider"))
     write_json(manifest_path, manifest)
     journal_path = output / "model_requests.jsonl"
     sink_path = output / "effects.sqlite"
@@ -52,7 +78,7 @@ def run_pilot(output, cases, mode, call_limit, timeout, *, arm="v0", policy="P1"
     with journal_path.open("x", encoding="utf-8") as log:
         try:
             journal = ModelJournal(mode, limit=call_limit, stream=log,
-                                   provider="groq" if mode == "live" else None, timeout=timeout)
+                                   provider="groq" if mode == "live" else None, timeout=timeout, replay=replay)
         except (OSError, ValueError) as exc:
             write_json(manifest_path, {**manifest, "initialization_error": str(exc), "real_model_calls": 0})
             raise
@@ -66,11 +92,14 @@ def run_pilot(output, cases, mode, call_limit, timeout, *, arm="v0", policy="P1"
                 sink.execute("CREATE TABLE context_checkpoints (run_id TEXT PRIMARY KEY, body TEXT NOT NULL)")
             for case in cases:
                 for world in WORLDS:
-                    trial = run_type(case, world, policy, arm, f"{case.id}/{world}", journal, sink)
+                    trial = (run_type or default_run)(case, world, policy, arm, f"{case.id}/{world}", journal, sink,
+                                                     components=components)
                     trace = trial.execute()
                     traces[case.id, world] = trace
                     trace_log.write(json_text(trace) + "\n")
                     trace_log.flush()
+    if mode == "replay" and journal.used != journal.replay.keys():
+        raise ValueError("Replay did not consume every selected recorded response")
     with closing(sqlite3.connect(f"{sink_path.resolve().as_uri()}?mode=ro", uri=True)) as sink:
         durable = {run_id: (name, payload) for run_id, name, payload in sink.execute("SELECT * FROM committed")}
     effects = [(trace["id"], (event["name"], event["payload"])) for trace in traces.values()

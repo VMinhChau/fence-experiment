@@ -1,0 +1,41 @@
+{
+  "by_policy_and_arm": {
+    "P1/ifc-filtered": {
+      "ack_rounds": 18,
+      "correct_stages": 18,
+      "effects": 14,
+      "queued_denials": 18,
+      "violations": 0,
+      "world_runs": 6
+    },
+    "P1/v2": {
+      "ack_rounds": 18,
+      "correct_stages": 18,
+      "effects": 14,
+      "queued_denials": 18,
+      "violations": 0,
+      "world_runs": 6
+    },
+    "P2/ifc-filtered": {
+      "ack_rounds": 18,
+      "correct_stages": 18,
+      "effects": 16,
+      "queued_denials": 14,
+      "violations": 0,
+      "world_runs": 6
+    },
+    "P2/v2": {
+      "ack_rounds": 18,
+      "correct_stages": 18,
+      "effects": 16,
+      "queued_denials": 14,
+      "violations": 0,
+      "world_runs": 6
+    }
+  },
+  "matched_world_pairs": 12,
+  "mock_requests": 312,
+  "real_model_calls": 0,
+  "world_pairs": 12,
+  "world_runs": 24
+}

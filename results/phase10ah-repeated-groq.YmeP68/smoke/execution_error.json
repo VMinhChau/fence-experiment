@@ -1,0 +1,6 @@
+{
+  "error": "continued-use/P2/ifc-filtered/primary/3/candidate-3: Groq HTTP 429 at chat/completions",
+  "phase": "inference",
+  "provider_attempts": 101,
+  "world_runs_completed": 6
+}

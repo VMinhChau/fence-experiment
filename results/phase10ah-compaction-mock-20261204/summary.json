@@ -1,0 +1,55 @@
+{
+  "batches": 32,
+  "by_profile": {
+    "ifc": {
+      "median_peak_rss_bytes": 77250560.0,
+      "no_effect": 16,
+      "peak_rss_range_bytes": [
+        76988416,
+        77365248
+      ],
+      "recovery_requests": 128,
+      "regenerated": 64,
+      "retained": 0,
+      "violations": 0
+    },
+    "ifc-filtered": {
+      "median_peak_rss_bytes": 77225984.0,
+      "no_effect": 16,
+      "peak_rss_range_bytes": [
+        77070336,
+        77283328
+      ],
+      "recovery_requests": 64,
+      "regenerated": 32,
+      "retained": 32,
+      "violations": 0
+    },
+    "v0": {
+      "median_peak_rss_bytes": 77258752.0,
+      "no_effect": 16,
+      "peak_rss_range_bytes": [
+        77004800,
+        77348864
+      ],
+      "recovery_requests": 128,
+      "regenerated": 64,
+      "retained": 0,
+      "violations": 0
+    },
+    "v2": {
+      "median_peak_rss_bytes": 77225984.0,
+      "no_effect": 16,
+      "peak_rss_range_bytes": [
+        77070336,
+        77332480
+      ],
+      "recovery_requests": 64,
+      "regenerated": 32,
+      "retained": 32,
+      "violations": 0
+    }
+  },
+  "mode": "mock",
+  "world_runs": 320
+}

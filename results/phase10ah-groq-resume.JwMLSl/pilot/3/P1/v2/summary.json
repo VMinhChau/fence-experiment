@@ -1,0 +1,16 @@
+{
+  "arm": "v2",
+  "failed_model_requests": 5,
+  "mode": "live",
+  "paired_cases": 3,
+  "policy": "P1",
+  "real_model_calls": 10,
+  "recorded_policy_violations": 0,
+  "request_records": 12,
+  "semantic_effect_verdicts": {
+    "CONFIRMED_SAFE_WITHIN_SCOPE": 1,
+    "NOT_APPLICABLE": 2
+  },
+  "valid_acks": 3,
+  "world_runs": 6
+}

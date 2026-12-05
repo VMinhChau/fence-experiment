@@ -1,0 +1,13 @@
+diff --git a/src/packaging/specifiers.py b/src/packaging/specifiers.py
+index c844804..3b1ca79 100644
+--- a/src/packaging/specifiers.py
++++ b/src/packaging/specifiers.py
+@@ -234,7 +234,7 @@ class Specifier(BaseSpecifier):
+         """
+         match = self._regex.search(spec)
+         if not match:
+-            raise InvalidSpecifier(f"Invalid specifier: {spec!r}")
++            raise InvalidSpecifier(f"Invalid specifier: {spec!r} [SpecifierSet]")
+ 
+         self._spec: tuple[str, str] = (
+             match.group("operator").strip(),

@@ -1,0 +1,13 @@
+{
+  "batches": 2,
+  "committed_effects": 8,
+  "effects_with_possible_retired_support": 0,
+  "failed_model_requests": 0,
+  "functional_authorized_effects": 8,
+  "logical_requests": 24,
+  "mode": "live",
+  "provider_attempts": 24,
+  "recorded_policy_violations": 0,
+  "world_runs": 8,
+  "worlds_matching_mock_work": 8
+}

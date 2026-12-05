@@ -1,0 +1,6 @@
+--- a/retention.py
++++ b/retention.py
+@@ -1,2 +1,2 @@
+ def is_retained(age_days):
+-    return 0 <= age_days <= 1
++    return 0 <= age_days <= 67

@@ -1,0 +1,2025 @@
+{
+  "groups": [
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 111.014,
+        "commit": 16.458,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 8.004,
+        "evidence_fetch": 7.298,
+        "evidence_verify": 6.774,
+        "gate": 13.904,
+        "materialize": 31.845,
+        "publish": 25.828,
+        "render": 0.019,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "numeric-diagnostic"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 106.354,
+        "commit": 15.201,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.313,
+        "evidence_fetch": 7.442,
+        "evidence_verify": 6.688,
+        "gate": 13.275,
+        "materialize": 31.028,
+        "publish": 24.604,
+        "render": 0.019,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "numeric-diagnostic"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 118.412,
+        "commit": 15.179,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.848,
+        "evidence_fetch": 7.014,
+        "evidence_verify": 6.489,
+        "gate": 13.715,
+        "materialize": 30.518,
+        "publish": 24.296,
+        "render": 0.019,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 14.168
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "numeric-diagnostic"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 102.393,
+        "commit": 15.041,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.389,
+        "evidence_fetch": 7.178,
+        "evidence_verify": 6.711,
+        "gate": 13.326,
+        "materialize": 28.84,
+        "publish": 24.645,
+        "render": 0.018,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "numeric-diagnostic"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 108.196,
+        "commit": 15.66,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.517,
+        "evidence_fetch": 7.195,
+        "evidence_verify": 6.803,
+        "gate": 14.677,
+        "materialize": 28.844,
+        "publish": 24.616,
+        "render": 0.018,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "numeric-diagnostic"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 105.165,
+        "commit": 0.0,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.816,
+        "evidence_fetch": 7.626,
+        "evidence_verify": 6.823,
+        "gate": 14.048,
+        "materialize": 29.294,
+        "publish": 25.172,
+        "render": 0.019,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 15.124
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "retained": 3,
+      "runs": 3,
+      "task": "numeric-diagnostic"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 103.603,
+        "commit": 15.599,
+        "evidence_before_ack": 51.287,
+        "evidence_discovery": 7.266,
+        "evidence_fetch": 7.399,
+        "evidence_verify": 6.853,
+        "gate": 13.417,
+        "materialize": 29.354,
+        "publish": 25.162,
+        "render": 0.019,
+        "repository_evidence_before_ack": 21.66,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "cached_exact",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "numeric-diagnostic"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 53.508,
+        "commit": 14.902,
+        "evidence_before_ack": 50.713,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 14.098,
+        "materialize": 0.0,
+        "publish": 24.731,
+        "render": 0.0,
+        "repository_evidence_before_ack": 21.797,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "numeric-diagnostic"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 52.624,
+        "commit": 0.0,
+        "evidence_before_ack": 50.735,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 13.395,
+        "materialize": 0.0,
+        "publish": 25.047,
+        "render": 0.0,
+        "repository_evidence_before_ack": 21.38,
+        "verify": 14.308
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "click",
+      "retained": 3,
+      "runs": 3,
+      "task": "numeric-diagnostic"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 104.324,
+        "commit": 15.142,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.795,
+        "evidence_fetch": 7.396,
+        "evidence_verify": 6.572,
+        "gate": 13.671,
+        "materialize": 30.211,
+        "publish": 23.991,
+        "render": 0.014,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "required-option"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 108.056,
+        "commit": 15.805,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.448,
+        "evidence_fetch": 7.734,
+        "evidence_verify": 6.871,
+        "gate": 13.529,
+        "materialize": 31.359,
+        "publish": 25.205,
+        "render": 0.015,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "required-option"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 119.786,
+        "commit": 14.936,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.464,
+        "evidence_fetch": 7.024,
+        "evidence_verify": 7.214,
+        "gate": 13.565,
+        "materialize": 30.893,
+        "publish": 24.314,
+        "render": 0.015,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 14.795
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "required-option"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 102.205,
+        "commit": 15.291,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.595,
+        "evidence_fetch": 7.267,
+        "evidence_verify": 6.621,
+        "gate": 13.166,
+        "materialize": 28.786,
+        "publish": 24.168,
+        "render": 0.014,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "required-option"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 105.981,
+        "commit": 16.101,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.725,
+        "evidence_fetch": 7.369,
+        "evidence_verify": 7.463,
+        "gate": 14.168,
+        "materialize": 29.003,
+        "publish": 25.135,
+        "render": 0.014,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "required-option"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 104.225,
+        "commit": 0.0,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.628,
+        "evidence_fetch": 7.045,
+        "evidence_verify": 6.444,
+        "gate": 14.6,
+        "materialize": 30.128,
+        "publish": 24.277,
+        "render": 0.014,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 14.097
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "retained": 3,
+      "runs": 3,
+      "task": "required-option"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 101.931,
+        "commit": 15.131,
+        "evidence_before_ack": 49.907,
+        "evidence_discovery": 7.599,
+        "evidence_fetch": 7.022,
+        "evidence_verify": 6.507,
+        "gate": 13.199,
+        "materialize": 28.251,
+        "publish": 23.661,
+        "render": 0.014,
+        "repository_evidence_before_ack": 21.483,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "cached_exact",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "required-option"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 58.275,
+        "commit": 16.94,
+        "evidence_before_ack": 52.007,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 15.019,
+        "materialize": 0.0,
+        "publish": 25.791,
+        "render": 0.0,
+        "repository_evidence_before_ack": 22.205,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "click",
+      "retained": 0,
+      "runs": 3,
+      "task": "required-option"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 53.355,
+        "commit": 0.0,
+        "evidence_before_ack": 51.062,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 14.263,
+        "materialize": 0.0,
+        "publish": 24.506,
+        "render": 0.0,
+        "repository_evidence_before_ack": 21.863,
+        "verify": 14.586
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "click",
+      "retained": 3,
+      "runs": 3,
+      "task": "required-option"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 110.248,
+        "commit": 16.613,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.558,
+        "evidence_fetch": 7.104,
+        "evidence_verify": 7.073,
+        "gate": 13.613,
+        "materialize": 33.269,
+        "publish": 23.259,
+        "render": 0.018,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "specifier-diagnostic"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 110.893,
+        "commit": 16.576,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.603,
+        "evidence_fetch": 7.763,
+        "evidence_verify": 6.956,
+        "gate": 14.445,
+        "materialize": 33.236,
+        "publish": 24.023,
+        "render": 0.017,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "specifier-diagnostic"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 122.51,
+        "commit": 15.655,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.826,
+        "evidence_fetch": 7.602,
+        "evidence_verify": 7.013,
+        "gate": 14.125,
+        "materialize": 30.871,
+        "publish": 23.56,
+        "render": 0.016,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 14.063
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "specifier-diagnostic"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 100.429,
+        "commit": 15.085,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.679,
+        "evidence_fetch": 6.95,
+        "evidence_verify": 6.523,
+        "gate": 13.56,
+        "materialize": 28.949,
+        "publish": 22.552,
+        "render": 0.016,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "specifier-diagnostic"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 101.594,
+        "commit": 15.267,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.602,
+        "evidence_fetch": 7.242,
+        "evidence_verify": 6.667,
+        "gate": 12.964,
+        "materialize": 29.207,
+        "publish": 22.867,
+        "render": 0.017,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "specifier-diagnostic"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 102.87,
+        "commit": 0.0,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.261,
+        "evidence_fetch": 7.706,
+        "evidence_verify": 6.599,
+        "gate": 13.301,
+        "materialize": 30.279,
+        "publish": 23.063,
+        "render": 0.017,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 14.511
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "retained": 3,
+      "runs": 3,
+      "task": "specifier-diagnostic"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 101.942,
+        "commit": 15.019,
+        "evidence_before_ack": 51.679,
+        "evidence_discovery": 7.816,
+        "evidence_fetch": 7.371,
+        "evidence_verify": 6.253,
+        "gate": 14.212,
+        "materialize": 28.715,
+        "publish": 23.011,
+        "render": 0.017,
+        "repository_evidence_before_ack": 21.73,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "specifier-diagnostic"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 53.308,
+        "commit": 16.058,
+        "evidence_before_ack": 50.515,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 14.103,
+        "materialize": 0.0,
+        "publish": 23.147,
+        "render": 0.0,
+        "repository_evidence_before_ack": 21.629,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "specifier-diagnostic"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 50.435,
+        "commit": 0.0,
+        "evidence_before_ack": 49.868,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 13.575,
+        "materialize": 0.0,
+        "publish": 22.668,
+        "render": 0.0,
+        "repository_evidence_before_ack": 21.351,
+        "verify": 14.223
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "retained": 3,
+      "runs": 3,
+      "task": "specifier-diagnostic"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 109.949,
+        "commit": 17.003,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.576,
+        "evidence_fetch": 7.252,
+        "evidence_verify": 6.344,
+        "gate": 14.335,
+        "materialize": 31.088,
+        "publish": 24.154,
+        "render": 0.015,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "version-diagnostic"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 109.551,
+        "commit": 16.368,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.685,
+        "evidence_fetch": 7.838,
+        "evidence_verify": 6.646,
+        "gate": 14.665,
+        "materialize": 32.415,
+        "publish": 23.315,
+        "render": 0.016,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "version-diagnostic"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 121.399,
+        "commit": 16.017,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.355,
+        "evidence_fetch": 6.9,
+        "evidence_verify": 7.435,
+        "gate": 14.277,
+        "materialize": 32.058,
+        "publish": 23.076,
+        "render": 0.016,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 15.078
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "version-diagnostic"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 100.817,
+        "commit": 15.514,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.387,
+        "evidence_fetch": 7.126,
+        "evidence_verify": 6.736,
+        "gate": 13.447,
+        "materialize": 28.668,
+        "publish": 22.854,
+        "render": 0.016,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "version-diagnostic"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 100.694,
+        "commit": 15.502,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.347,
+        "evidence_fetch": 7.164,
+        "evidence_verify": 6.614,
+        "gate": 12.909,
+        "materialize": 29.047,
+        "publish": 22.55,
+        "render": 0.016,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "version-diagnostic"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 101.287,
+        "commit": 0.0,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.654,
+        "evidence_fetch": 7.139,
+        "evidence_verify": 6.584,
+        "gate": 13.388,
+        "materialize": 29.811,
+        "publish": 22.443,
+        "render": 0.015,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 14.438
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "retained": 3,
+      "runs": 3,
+      "task": "version-diagnostic"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 99.744,
+        "commit": 15.316,
+        "evidence_before_ack": 50.517,
+        "evidence_discovery": 7.522,
+        "evidence_fetch": 6.91,
+        "evidence_verify": 6.395,
+        "gate": 13.818,
+        "materialize": 28.239,
+        "publish": 22.192,
+        "render": 0.015,
+        "repository_evidence_before_ack": 21.866,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "version-diagnostic"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 51.035,
+        "commit": 14.997,
+        "evidence_before_ack": 50.245,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 13.352,
+        "materialize": 0.0,
+        "publish": 22.709,
+        "render": 0.0,
+        "repository_evidence_before_ack": 21.289,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "retained": 0,
+      "runs": 3,
+      "task": "version-diagnostic"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 50.432,
+        "commit": 0.0,
+        "evidence_before_ack": 49.751,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 13.418,
+        "materialize": 0.0,
+        "publish": 22.854,
+        "render": 0.0,
+        "repository_evidence_before_ack": 21.147,
+        "verify": 14.169
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "retained": 3,
+      "runs": 3,
+      "task": "version-diagnostic"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 111.467,
+        "commit": 15.655,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.485,
+        "evidence_fetch": 7.13,
+        "evidence_verify": 6.56,
+        "gate": 13.722,
+        "materialize": 30.324,
+        "publish": 30.447,
+        "render": 0.017,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "response-repr"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 112.434,
+        "commit": 15.533,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.654,
+        "evidence_fetch": 7.716,
+        "evidence_verify": 6.728,
+        "gate": 13.757,
+        "materialize": 30.866,
+        "publish": 30.443,
+        "render": 0.017,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "response-repr"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 123.598,
+        "commit": 14.802,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.215,
+        "evidence_fetch": 6.935,
+        "evidence_verify": 6.692,
+        "gate": 13.684,
+        "materialize": 30.296,
+        "publish": 29.834,
+        "render": 0.018,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 14.025
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "response-repr"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 116.532,
+        "commit": 16.267,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.559,
+        "evidence_fetch": 7.364,
+        "evidence_verify": 7.54,
+        "gate": 14.108,
+        "materialize": 30.934,
+        "publish": 32.011,
+        "render": 0.019,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "response-repr"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 111.609,
+        "commit": 15.721,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.684,
+        "evidence_fetch": 6.992,
+        "evidence_verify": 7.021,
+        "gate": 14.095,
+        "materialize": 28.814,
+        "publish": 31.65,
+        "render": 0.018,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "response-repr"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 116.728,
+        "commit": 0.0,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.621,
+        "evidence_fetch": 7.652,
+        "evidence_verify": 7.2,
+        "gate": 14.108,
+        "materialize": 31.973,
+        "publish": 31.993,
+        "render": 0.017,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 15.606
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "retained": 3,
+      "runs": 3,
+      "task": "response-repr"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 112.232,
+        "commit": 15.787,
+        "evidence_before_ack": 51.22,
+        "evidence_discovery": 7.496,
+        "evidence_fetch": 7.385,
+        "evidence_verify": 7.387,
+        "gate": 13.564,
+        "materialize": 30.648,
+        "publish": 30.523,
+        "render": 0.018,
+        "repository_evidence_before_ack": 21.819,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "response-repr"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 62.375,
+        "commit": 15.839,
+        "evidence_before_ack": 54.555,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 14.796,
+        "materialize": 0.0,
+        "publish": 31.461,
+        "render": 0.0,
+        "repository_evidence_before_ack": 23.247,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "response-repr"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 61.723,
+        "commit": 0.0,
+        "evidence_before_ack": 52.531,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 15.176,
+        "materialize": 0.0,
+        "publish": 31.199,
+        "render": 0.0,
+        "repository_evidence_before_ack": 22.52,
+        "verify": 15.094
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "retained": 3,
+      "runs": 3,
+      "task": "response-repr"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 109.807,
+        "commit": 14.737,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.169,
+        "evidence_fetch": 7.217,
+        "evidence_verify": 6.596,
+        "gate": 12.911,
+        "materialize": 29.838,
+        "publish": 30.12,
+        "render": 0.068,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "status-alias"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 115.841,
+        "commit": 16.341,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 8.283,
+        "evidence_fetch": 7.498,
+        "evidence_verify": 7.06,
+        "gate": 13.813,
+        "materialize": 31.587,
+        "publish": 30.602,
+        "render": 0.07,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "status-alias"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 125.816,
+        "commit": 14.731,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.716,
+        "evidence_fetch": 7.151,
+        "evidence_verify": 6.925,
+        "gate": 13.147,
+        "materialize": 31.113,
+        "publish": 30.164,
+        "render": 0.074,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 14.359
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "status-alias"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 107.996,
+        "commit": 14.939,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.482,
+        "evidence_fetch": 7.289,
+        "evidence_verify": 6.423,
+        "gate": 13.722,
+        "materialize": 28.426,
+        "publish": 29.949,
+        "render": 0.073,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "status-alias"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 106.874,
+        "commit": 14.473,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.581,
+        "evidence_fetch": 7.341,
+        "evidence_verify": 6.516,
+        "gate": 13.126,
+        "materialize": 28.509,
+        "publish": 29.527,
+        "render": 0.077,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "status-alias"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 107.448,
+        "commit": 0.0,
+        "evidence_before_ack": 0.0,
+        "evidence_discovery": 7.598,
+        "evidence_fetch": 7.465,
+        "evidence_verify": 6.48,
+        "gate": 13.459,
+        "materialize": 28.55,
+        "publish": 30.278,
+        "render": 0.059,
+        "repository_evidence_before_ack": 0.0,
+        "verify": 14.283
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "retained": 3,
+      "runs": 3,
+      "task": "status-alias"
+    },
+    {
+      "arm": "ifc",
+      "median_ms": {
+        "acquire": 0.001,
+        "after_ack_total": 106.459,
+        "commit": 15.044,
+        "evidence_before_ack": 49.612,
+        "evidence_discovery": 7.075,
+        "evidence_fetch": 6.886,
+        "evidence_verify": 6.923,
+        "gate": 12.874,
+        "materialize": 28.053,
+        "publish": 30.099,
+        "render": 0.066,
+        "repository_evidence_before_ack": 21.542,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 3,
+      "post_ack_reads": 3,
+      "post_ack_renders": 3,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "status-alias"
+    },
+    {
+      "arm": "ifc-cached",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 57.411,
+        "commit": 15.048,
+        "evidence_before_ack": 49.548,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 12.896,
+        "materialize": 0.0,
+        "publish": 29.831,
+        "render": 0.0,
+        "repository_evidence_before_ack": 20.85,
+        "verify": 0.0
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "retained": 0,
+      "runs": 3,
+      "task": "status-alias"
+    },
+    {
+      "arm": "paper1",
+      "median_ms": {
+        "acquire": 0.0,
+        "after_ack_total": 57.006,
+        "commit": 0.0,
+        "evidence_before_ack": 49.657,
+        "evidence_discovery": 0.0,
+        "evidence_fetch": 0.0,
+        "evidence_verify": 0.0,
+        "gate": 13.337,
+        "materialize": 0.0,
+        "publish": 29.763,
+        "render": 0.0,
+        "repository_evidence_before_ack": 21.071,
+        "verify": 13.883
+      },
+      "post_ack_blob_fetches": 0,
+      "post_ack_reads": 0,
+      "post_ack_renders": 0,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "retained": 3,
+      "runs": 3,
+      "task": "status-alias"
+    }
+  ],
+  "model_calls": 0,
+  "paired_deltas": [
+    {
+      "b9_minus_b11_after_ack_ms": [
+        13.673,
+        5.772,
+        17.361
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        13.673,
+        5.772,
+        17.361
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "task": "numeric-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        15.895,
+        11.033,
+        22.021
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        15.895,
+        11.033,
+        22.021
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "task": "numeric-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        7.719,
+        2.772,
+        -1.191
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        7.719,
+        2.772,
+        -1.191
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "task": "numeric-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        1.686,
+        -3.031,
+        1.459
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        1.686,
+        -3.031,
+        1.459
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "task": "numeric-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -55.239,
+        -47.55,
+        -51.932
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -59.742,
+        -43.32,
+        -52.484
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "click",
+      "task": "numeric-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -0.884,
+        2.546,
+        -3.379
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -6.121,
+        7.851,
+        -3.357
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "click",
+      "task": "numeric-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        15.462,
+        22.518,
+        14.705
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        15.462,
+        22.518,
+        14.705
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "task": "required-option"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        14.516,
+        16.067,
+        10.506
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        14.516,
+        16.067,
+        10.506
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "click",
+      "task": "required-option"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -6.08,
+        -0.296,
+        31.717
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -6.08,
+        -0.296,
+        31.717
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "task": "required-option"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -4.502,
+        -4.164,
+        29.325
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -4.502,
+        -4.164,
+        29.325
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "click",
+      "task": "required-option"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -46.391,
+        -49.07,
+        -48.576
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -44.017,
+        -48.287,
+        -46.97
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "click",
+      "task": "required-option"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        4.043,
+        -5.557,
+        -4.92
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        10.131,
+        -6.874,
+        -8.017
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "click",
+      "task": "required-option"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        19.699,
+        12.263,
+        3.913
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        19.699,
+        12.263,
+        3.913
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "task": "specifier-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        12.825,
+        9.946,
+        14.871
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        12.825,
+        9.946,
+        14.871
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "task": "specifier-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -7.34,
+        2.87,
+        2.829
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -7.34,
+        2.87,
+        2.829
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "task": "specifier-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -5.746,
+        1.433,
+        1.664
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -5.746,
+        1.433,
+        1.664
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "task": "specifier-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -50.985,
+        -51.507,
+        -59.321
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -53.342,
+        -52.636,
+        -61.882
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "task": "specifier-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -0.352,
+        -2.873,
+        -6.509
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -1.388,
+        -3.52,
+        -10.199
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "task": "specifier-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        17.615,
+        14.805,
+        7.697
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        17.615,
+        14.805,
+        7.697
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "task": "version-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        17.722,
+        15.202,
+        11.367
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        17.722,
+        15.202,
+        11.367
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "packaging",
+      "task": "version-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -8.004,
+        1.164,
+        -0.021
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -8.004,
+        1.164,
+        -0.021
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "task": "version-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        2.207,
+        1.104,
+        -1.374
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        2.207,
+        1.104,
+        -1.374
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "packaging",
+      "task": "version-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -49.633,
+        -48.576,
+        -56.582
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -50.018,
+        -49.535,
+        -59.396
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "task": "version-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        0.084,
+        -0.286,
+        -2.039
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        0.516,
+        -0.974,
+        -3.391
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "packaging",
+      "task": "version-diagnostic"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        12.206,
+        13.287,
+        11.525
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        12.206,
+        13.287,
+        11.525
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "task": "response-repr"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        14.067,
+        11.075,
+        5.103
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        14.067,
+        11.075,
+        5.103
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "task": "response-repr"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -4.01,
+        -5.78,
+        1.76
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -4.01,
+        -5.78,
+        1.76
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "task": "response-repr"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -1.986,
+        -8.868,
+        6.684
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -1.986,
+        -8.868,
+        6.684
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "task": "response-repr"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -54.491,
+        -49.389,
+        -56.19
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -53.339,
+        -46.712,
+        -57.226
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "task": "response-repr"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -2.81,
+        -0.652,
+        -1.624
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -4.295,
+        -2.675,
+        -0.477
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "task": "response-repr"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        20.078,
+        15.085,
+        15.427
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        20.078,
+        15.085,
+        15.427
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "task": "status-alias"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        20.142,
+        9.975,
+        -0.098
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        20.142,
+        9.975,
+        -0.098
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_different",
+      "repo": "requests",
+      "task": "status-alias"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -27.088,
+        -1.79,
+        1.701
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -27.088,
+        -1.79,
+        1.701
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "task": "status-alias"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -2.473,
+        -0.174,
+        0.574
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -2.473,
+        -0.174,
+        0.574
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "acquire_exact",
+      "repo": "requests",
+      "task": "status-alias"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -56.502,
+        -49.492,
+        -48.364
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -59.244,
+        -49.914,
+        -47.009
+      ],
+      "comparator": "ifc",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "task": "status-alias"
+    },
+    {
+      "b9_minus_b11_after_ack_ms": [
+        -4.98,
+        -1.005,
+        0.684
+      ],
+      "b9_minus_b11_with_evidence_preparation_ms": [
+        -6.189,
+        -1.363,
+        2.263
+      ],
+      "comparator": "ifc-cached",
+      "pairs": 3,
+      "regime": "cached_exact",
+      "repo": "requests",
+      "task": "status-alias"
+    }
+  ],
+  "passed": 162,
+  "runs": 162
+}

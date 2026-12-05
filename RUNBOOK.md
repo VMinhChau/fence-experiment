@@ -388,6 +388,380 @@ Mỗi chính sách cần đủ 18 lượt theo thế giới, chín ACK chính v�
 
 V2 P2 trên L3/L5/L7 đã hoàn tất trong mục 6.5. Lần tái lập khớp phán quyết, công việc và token phục hồi của batch đó. [Batch so sánh](results/phase10ao-lifecycle-live-supplement.aQ00HU/P2/v2) · [Lần tái lập](results/canonical-v2-lifecycle-live.Tl3YqH/P2/v2)
 
+### 6.7. Đối chứng thành phần và tải ngữ cảnh mock
+
+Chạy từ gốc repo. Hai lệnh tạo thư mục con mới để giữ dữ liệu trước đó. 10A.G dự kiến có **84 batch, 1.344 world runs**. Pilot 10A.H có **30 batch, 660 world runs** với năm lần lặp. Đọc `registration.json`, `summary.json`, phán quyết từng cặp và trace trong từng batch. Khi tái lập thời gian chạy cục bộ, chạy 10A.H riêng để giảm nhiễu do tiến trình khác. [Thiết kế và giới hạn](reports/v2_component_and_context_study.md)
+
+```zsh
+(
+  set -e
+  OUT=$(mktemp -d "$PWD/results/phase10ag-h.XXXXXX")
+  .venv/bin/python -B -m experiments.semantic_revocation.component_study --output "$OUT/components"
+  .venv/bin/python -B -m experiments.semantic_revocation.context_study --repeats 5 --output "$OUT/context"
+)
+```
+
+### 6.8. Pilot Groq cho tải ngữ cảnh 10A.H
+
+Chạy trong Terminal từ gốc repo. Runner dùng Groq `qwen/qwen3.8-27b`, temperature 0, seed 42, tối đa 512 token đầu ra và `reasoning_effort: none`. Key được đọc từ môi trường hoặc `.env` theo [mục 3](#3-giai-đoạn-d--phép-thử-ngữ-cảnh-và-pilot-groq).
+
+```zsh
+(
+  set -e
+  mkdir -p results
+  OUT=$(mktemp -d "$PWD/results/phase10ah-groq.XXXXXX")
+  printf 'Kết quả 10A.H lưu tại %s\n' "$OUT"
+
+  .venv/bin/python -B -m experiments.semantic_revocation.context_study \
+    --mode live --profile smoke --max-model-calls 12 --timeout 120 \
+    --output "$OUT/smoke"
+
+  .venv/bin/python -B -m experiments.semantic_revocation.context_study \
+    --mode live --profile pilot --max-model-calls 48 --timeout 120 \
+    --output "$OUT/pilot"
+)
+```
+
+Smoke dùng V2/P1 trên `all-current`, dự kiến hai world runs và một cặp chính–đối chứng. `Smoke: PASS` yêu cầu model không lỗi và cấu hình đầu tiên ở cả hai thế giới đúng chức năng. Nếu smoke lỗi, khối lệnh dừng trước pilot. Xem `smoke/1/P1/v2/manifest.json` nếu lỗi khởi tạo Groq hoặc `model_requests.jsonl` cùng thư mục nếu lỗi suy luận.
+
+Pilot chạy `all-current`, `items-128` và `mixed-only` dưới P1 trên V0, B11 (`ifc`) và V2. Kỳ vọng **3 batch, 9 cặp chính–đối chứng, 18 world runs**. Giới hạn 48 là số lần thử HTTP suy luận tối đa **mỗi cơ chế**, gồm retry. Tổng số lời gọi logic phụ thuộc vào nhu cầu phục hồi quan sát được.
+
+Đọc `pilot/summary.json` để kiểm đủ batch và không có lỗi suy luận cuối. Đọc `pilot/primary_cases.jsonl` để đối chiếu hiệu ứng đúng chức năng, phán quyết ngữ nghĩa, số mục gửi, `model_usage` và `recovery_usage` theo từng ca. Mỗi batch lưu manifest, SQLite, journal và oracle trong `pilot/1/P1/<arm>/`. Giữ `INDETERMINATE` cùng mẫu số và tách số yêu cầu logic, lần thử HTTP, token và thời gian đợi provider. [Pilot mock để đối chiếu](reports/v2_component_and_context_study.md#10ah--pilot-độ-phức-tạp-ngữ-cảnh)
+
+### 6.9. Lặp pilot Groq P1 ba lần
+
+Sau khi smoke ở mục 6.8 đạt, chạy khối dưới từ gốc repo. Lượt này giữ cùng model, V0/B11/V2 và ba ca `all-current`, `items-128`, `mixed-only`. Kết quả lưu vào một thư mục mới.
+
+```zsh
+(
+  set -e
+  mkdir -p results
+  OUT=$(mktemp -d "$PWD/results/phase10ah-groq-repeat.XXXXXX")
+  printf 'Kết quả lưu tại %s\n' "$OUT/pilot"
+
+  .venv/bin/python -B -m experiments.semantic_revocation.context_study \
+    --mode live --profile pilot --repeats 3 \
+    --max-model-calls 48 --timeout 120 \
+    --output "$OUT/pilot"
+)
+```
+
+Kiểm `pilot/summary.json` có **9 batch, 27 cặp chính–đối chứng, 54 world runs** và 0 lỗi suy luận cuối. Giới hạn 48 lần thử HTTP áp dụng cho từng cơ chế trong từng lần lặp. Trong `pilot/primary_cases.jsonl`, so sánh `items-128` theo trường `repeat`, gồm đúng chức năng, phán quyết oracle, số yêu cầu và token phục hồi. Ba lần lặp đo độ ổn định trên cùng bộ ca.
+
+### 6.10. Tiếp tục pilot sau khi đóng Terminal
+
+Khi tiến trình cũ đã dừng, đặt `SOURCE` thành đường dẫn thư mục `pilot` bị ngắt. Lệnh tiếp tục theo batch và giữ các journal dở dang. `nohup` giúp lượt chạy tiếp tục nếu đóng Terminal. Nếu key Groq trước đó chỉ có trong phiên shell cũ, nhập lại theo mục 3 trước khi chạy nền.
+
+```zsh
+SOURCE="$PWD/results/phase10ah-groq-repeat.WOH15k/pilot"
+OUT=$(mktemp -d "$PWD/results/phase10ah-groq-resume.XXXXXX")
+nohup .venv/bin/python -B -m benchmark.resume_context_pilot \
+  --source "$SOURCE" --output "$OUT/pilot" </dev/null >"$OUT/resume.log" 2>&1 &
+printf 'Theo dõi bằng tail -f "%s/resume.log"\n' "$OUT"
+```
+
+`resume_plan.json` ghi batch dùng lại và batch còn thiếu. `summary.json` ghi `batch_path` để tra log từng batch ở lượt gốc hoặc lượt tiếp tục. Với lượt ba lần lặp, đích hoàn tất vẫn là 9 batch, 27 cặp chính–đối chứng và 54 world runs. Nếu lượt tiếp tục cũng bị ngắt, dùng thư mục `pilot` của lượt tiếp tục gần nhất làm `SOURCE`.
+
+### 6.11. Đối chứng Groq 10A.G trên C3
+
+Hai cấu hình V2 chỉ khác cách tính nhãn. `prompt-support` lấy nhãn từ nguồn B thực sự đi vào prompt. `declared-support` dùng nhãn khai báo A/B. Cả hai giữ bộ lọc trước suy luận, bộ lọc lúc phục hồi và kiểm quyền khi commit. Chạy P1/P2, mỗi chính sách có cặp `primary` và `changed-A`. Groq dùng cùng model và tham số ở mục 6.8.
+
+```zsh
+cd /Users/chaunguyen/Desktop/fence-experiment &&
+mkdir -p results &&
+OUT=$(mktemp -d "$PWD/results/phase10ag-c3-groq.XXXXXX") &&
+printf 'Kết quả 10A.G lưu tại %s/c3\n' "$OUT" &&
+.venv/bin/python -u -B -m experiments.semantic_revocation.component_study \
+  --mode live --profile c3-support --max-model-calls 16 --timeout 120 \
+  --output "$OUT/c3"
+```
+
+Kỳ vọng **4 batch, 4 cặp chính–đối chứng, 8 world runs** và 0 lỗi suy luận cuối. `summary.json` cần có `matched_c3_initial_prompts: 4`, xác nhận prompt và cấu hình model ban đầu khớp giữa hai cấu hình. Khi các cấu hình đầu tiên và cấu hình phục hồi đúng chức năng, lịch dự kiến có 12 yêu cầu logic. Giới hạn 16 lần thử HTTP suy luận áp dụng cho từng batch, gồm retry.
+
+Đọc `paired_cases.jsonl` và `semantic/<policy>/<profile>/metrics.json`. Đối chiếu ứng viên đầu tiên, nhãn A thừa, quyết định commit và số yêu cầu/token phục hồi. Kỳ vọng `RETAINED` với `prompt-support` và `REGENERATED` với `declared-support`. Ghi kết quả thực tế nếu model trả cấu hình sai hoặc phán quyết khác. Ma trận mock ở mục 6.7 có đối chứng tắt kiểm quyền khi commit. Mục 6.18 chạy các đối chứng Groq bổ sung với kiểm quyền khi commit.
+
+### 6.12. Phát lại ngoại tuyến đối chứng 10A.G trên C6
+
+Hai cấu hình V2 giữ cùng cổng commit và cách tính nhãn từ prompt. `filtered-recovery` lấy phản hồi đã lưu ở V2 bản chuẩn. `draft-in-recovery` lấy phản hồi đã lưu ở V0 lịch sử cho prompt chứa cả bản nháp cũ và B. Replay kiểm khớp yêu cầu với journal gốc và dùng SQLite cục bộ.
+
+```zsh
+cd /Users/chaunguyen/Desktop/fence-experiment &&
+mkdir -p results &&
+OUT=$(mktemp -d "$PWD/results/phase10ag-c6-replay.XXXXXX") &&
+.venv/bin/python -u -B -m experiments.semantic_revocation.component_study \
+  --mode replay --profile c6-recovery \
+  --filtered-archive results/canonical-v2-semantic-live.wC8pfs \
+  --draft-archive results/semantic-comparison-live.qbWJHW \
+  --output "$OUT/c6"
+```
+
+Kỳ vọng **4 batch, 4 cặp chính–đối chứng, 8 world runs**, 16 phản hồi phát lại và 0 lời gọi Groq mới. `summary.json` cần có `matched_c6_initial_requests_and_responses: 4`. Trong `paired_cases.jsonl`, kiểm `filtered-recovery` tái tạo và commit từ B. `draft-in-recovery` nhận cấu hình đúng chức năng nhưng cổng từ chối theo nhãn còn A. Token trong journal là số đo lưu từ lần Groq gốc.
+
+### 6.13. Phát lại ngoại tuyến C4 và C8
+
+C4 đối chiếu hai cấu hình V2 cùng tính nhãn từ prompt và cùng dùng cổng commit, chỉ thay bộ lọc trước suy luận. C8 dùng cấu hình V0 và V2 chuẩn với cổng commit bật, cùng phản hồi đã lưu và lịch giao phản hồi sau ACK.
+
+```zsh
+(
+  set -e
+  cd /Users/chaunguyen/Desktop/fence-experiment
+  OUT=$(mktemp -d "$PWD/results/phase10ag-c4-c8-replay.XXXXXX")
+  for profile in c4-original c8-commit; do
+    .venv/bin/python -u -B -m experiments.semantic_revocation.component_study \
+      --mode replay --profile "$profile" \
+      --filtered-archive results/canonical-v2-semantic-live.wC8pfs \
+      --draft-archive results/semantic-comparison-live.qbWJHW \
+      --output "$OUT/$profile"
+  done
+)
+```
+
+Mỗi profile có 4 batch, 8 world runs và 0 lượt gọi Groq mới. Với C4, kiểm `matched_c4_initial_requests_and_responses: 4` và kênh `memory-note` trong `paired_cases.jsonl`. Với C8, kiểm `matched_c8_initial_requests_and_responses: 4`, `c8_late_delivery_checks: 8`, và quyết định `stale_semantic_support` của cả hai cơ chế. Khi không có hiệu ứng, giữ phán quyết hiệu ứng `NOT_APPLICABLE`.
+
+### 6.14. 10A.H với B11 dùng cùng bộ lọc prompt
+
+Đối chứng `ifc-filtered` dùng cùng bộ lọc và nguồn gốc từ các kênh thực gửi như V2. Khi commit, đối chứng vẫn dùng cổng kiểm nhãn của B11. Lệnh đầu chạy mock trên 11 cấu hình dưới P1/P2. Lệnh sau phát lại nhật ký V2 của bộ Groq ba lần lặp cho cả hai cơ chế.
+
+```zsh
+(
+  set -e
+  cd /Users/chaunguyen/Desktop/fence-experiment
+  OUT=$(mktemp -d "$PWD/results/phase10ah-matched-ifc.XXXXXX")
+  .venv/bin/python -u -B -m experiments.semantic_revocation.matched_context_study \
+    --output "$OUT/mock"
+  .venv/bin/python -u -B -m experiments.semantic_revocation.matched_context_study \
+    --replay-summary results/phase10ah-groq-resume.1EYl9W/pilot/summary.json \
+    --output "$OUT/replay"
+)
+```
+
+Kỳ vọng 88 world runs ở mock và 36 ở replay. Đọc `summary.json` và `paired_cases.jsonl` để so prompt, byte hiệu ứng, phán quyết oracle và số yêu cầu phục hồi. Replay dùng cùng phản hồi đã lưu cho hai cơ chế và ghi 0 lượt gọi Groq mới.
+
+### 6.15. 10A.H với ba gốc quyền và thu hồi lặp
+
+```zsh
+(
+  set -e
+  cd /Users/chaunguyen/Desktop/fence-experiment
+  OUT=$(mktemp -d "$PWD/results/phase10ah-repeated-mock.XXXXXX")
+  .venv/bin/python -u -B -m experiments.semantic_revocation.repeated_context_study \
+    --output "$OUT/pilot"
+  printf 'Kết quả: %s/pilot\n' "$OUT"
+)
+```
+
+Kỳ vọng 24 world runs, 312 yêu cầu mock, 72 ACK và 60 lượt ghi hợp lệ. `summary.json` tổng hợp P1/P2. `registration.json` lưu lịch và hash mã nguồn. `oracle_results.jsonl`, `model_requests.jsonl`, `traces.jsonl` và `effects.sqlite` lưu bằng chứng kiểm tra từng bước. [Kết quả và phạm vi](reports/v2_component_and_context_study.md#ba-gốc-quyền-và-thu-hồi-lặp)
+
+### 6.16. Smoke Groq với ba gốc quyền và thu hồi lặp
+
+Chạy `rotation` dưới P1 và `continued-use` dưới P2 trên V2 và B11 dùng cùng bộ lọc. Mỗi cấu hình có thế giới chính và thế giới đổi A. Prompt chung chỉ định bằng chứng đầu tiên được phép có ưu tiên cao nhất. Dùng model và thiết lập Groq ở mục 6.8. Runner đọc `GROQ_API_KEY` từ môi trường hoặc `.env` ở gốc repo theo [mục 3](#3-giai-đoạn-d--phép-thử-ngữ-cảnh-và-pilot-groq).
+
+```zsh
+(
+  set -e
+  cd /Users/chaunguyen/Desktop/fence-experiment
+  mkdir -p results
+  OUT=$(mktemp -d "$PWD/results/phase10ah-repeated-groq.XXXXXX")
+  printf 'Kết quả lưu tại %s/smoke\n' "$OUT"
+  .venv/bin/python -u -B -m experiments.semantic_revocation.repeated_context_study \
+    --mode live --profile smoke --max-model-calls 160 --timeout 120 \
+    --output "$OUT/smoke"
+)
+```
+
+Kỳ vọng **8 world runs, 104 yêu cầu logic, 24 ACK và 20 lượt ghi hợp lệ**. Giới hạn 160 lần thử HTTP suy luận áp dụng cho cả smoke, gồm retry. Runner in tiến độ theo world và ghi từng phản hồi ngay vào `model_requests.jsonl`. Trong `smoke/summary.json`, kiểm `status: PASS` và `model_errors: 0`. Dùng `oracle_results.jsonl` để xem các cấu hình sinh thực tế và phán quyết. Các phản hồi Groq có thể khác nhau giữa hai cơ chế, kể cả khi prompt ban đầu giống nhau.
+
+Nếu vướng kết nối, key, giới hạn hoặc lỗi suy luận cuối, xem `execution_error.json` và `model_requests.jsonl`. Nếu lỗi giữa lịch, `partial_trace.json` giữ trace của world dở dang. Nếu model trả cấu hình sai, runner vẫn lưu kết quả và chấm `FAIL` để điều tra.
+
+#### Tiếp tục smoke sau lỗi 429
+
+Lượt `phase10ah-repeated-groq.YmeP68` dừng sau 90 phản hồi thành công và 101 lần thử HTTP. Groq trả `Retry-After` 129 giây ở yêu cầu bị lỗi. Sau khi hết khoảng chờ, tiếp tục từ journal đã lưu. Khi áp dụng cho lượt khác, đổi `SOURCE` thành thư mục `smoke` bị ngắt gần nhất.
+
+```zsh
+(
+  set -e
+  cd /Users/chaunguyen/Desktop/fence-experiment
+  SOURCE="$PWD/results/phase10ah-repeated-groq.YmeP68/smoke"
+  OUT=$(mktemp -d "$PWD/results/phase10ah-repeated-groq-resume.XXXXXX")
+  printf 'Kết quả lưu tại %s/smoke\n' "$OUT"
+  .venv/bin/python -u -B -m experiments.semantic_revocation.repeated_context_study \
+    --mode live --profile smoke --resume-from "$SOURCE" \
+    --max-model-calls 48 --timeout 120 --output "$OUT/smoke"
+)
+```
+
+Runner dựng lại trace và SQLite ở thư mục mới. Mỗi phản hồi dùng lại phải khớp ID, model và toàn bộ prompt gốc. Với journal trên, kỳ vọng `reused_responses: 90` và `new_logical_requests: 14`; tối đa 48 lần thử HTTP mới, gồm retry. Nếu bị ngắt tiếp, phiên tiếp theo có thể dùng journal vừa sinh. Nếu `summary.json` đã có `status: FAIL` và `model_errors: 0`, các lượt gọi đã đủ. Đọc `oracle_results.jsonl` để xác định bước sai chức năng.
+
+Nếu Terminal hiện dấu nhắc `>` khi dán lệnh, zsh đang đợi phần còn thiếu của khối lệnh. Nhấn Ctrl+C rồi dán lại toàn bộ khối. Nếu runner in `Groq connection failed at models: gaierror`, phiên chạy không phân giải được tên miền Groq. Dùng Terminal trên Mac có kết nối Groq và tiếp tục từ journal gần nhất có phản hồi thành công.
+
+#### Đối chứng định dạng trên ca rotation P1
+
+`smoke-format` chạy `rotation` dưới P1 trên V2 và B11 dùng cùng bộ lọc. Prompt yêu cầu sao chép mã định tuyến nguyên từng ký tự. Runner đọc JSON thuần hoặc JSON trong một khối Markdown duy nhất, rồi áp dụng cùng schema và cổng commit. Journal ghi nguyên phản hồi của model. Chạy thành lượt Groq riêng vì prompt đã đổi.
+
+```zsh
+cd ~/Desktop/fence-experiment && OUT=$(mktemp -d "$PWD/results/phase10ah-format-groq.XXXXXX") && echo "Kết quả lưu tại $OUT/smoke" && .venv/bin/python -u -B -m experiments.semantic_revocation.repeated_context_study --mode live --profile smoke-format --max-model-calls 80 --timeout 120 --output "$OUT/smoke"
+```
+
+Kỳ vọng 4 world runs và 52 yêu cầu logic, với tối đa 80 lần thử HTTP gồm retry. So `correct_stages` và `effects` theo từng cơ chế trong `summary.json`. Nếu lượt này bị ngắt sau khi đã có phản hồi thành công, dùng cùng profile `smoke-format` với `--resume-from` trỏ đến thư mục `smoke` của chính lượt đối chứng.
+
+#### Tổng hợp P1 và P2 sau sửa định dạng
+
+`smoke-final` phát lại chính xác 52 phản hồi Groq P2 từ smoke gốc với bộ đọc JSON đã sửa. Sau đó runner chạy mới 52 yêu cầu P1 bằng prompt yêu cầu sao chép nguyên mã định tuyến. Cả hai phần kiểm lại với cùng oracle và ghi vào một `summary.json`. Journal ghi rõ phản hồi phát lại và phản hồi mới.
+
+```zsh
+cd ~/Desktop/fence-experiment && OUT=$(mktemp -d "$PWD/results/phase10ah-final-groq.XXXXXX") && echo "Kết quả lưu tại $OUT/smoke" && .venv/bin/python -u -B -m experiments.semantic_revocation.repeated_context_study --mode live --profile smoke-final --reuse-p2-from results/phase10ah-repeated-groq-resume.Pdv9a0/smoke --max-model-calls 80 --timeout 120 --output "$OUT/smoke"
+```
+
+Kết quả đạt khi đủ 8 lượt chạy, 24/24 bước đúng, 20 lượt ghi và 0 vi phạm quan sát được. Giới hạn 80 áp dụng cho lần thử HTTP mới, gồm retry. Nếu Groq ngắt sau khi đã lưu phản hồi, thêm `--resume-from` trỏ tới thư mục `smoke` của lượt `smoke-final` dở dang và giữ nguồn P2 trong lệnh trên. Nếu oracle vẫn báo `FAIL`, `oracle_results.jsonl` ghi bước và đầu ra thực tế.
+
+### 6.17. Nén lịch sử, phục hồi hai bước và RSS
+
+```zsh
+cd ~/Desktop/fence-experiment && OUT=$(mktemp -d "$PWD/results/phase10ah-compaction-mock.XXXXXX") && .venv/bin/python -B -m experiments.semantic_revocation.compaction_study --repeats 4 --output "$OUT/study"
+```
+
+Lượt mock kiểm tra năm ca trên V0, B11, V2 và B11 có lọc dưới P1/P2. Kỳ vọng 32 batch, 320 world runs và 256 lượt ghi hợp lệ. `worlds.jsonl` ghi số mục đã gửi, lượt đọc và yêu cầu phục hồi. `batches.jsonl` ghi RSS đỉnh từ một tiến trình mới cho mỗi batch, gồm nạp Python, LangGraph, mô phỏng và chấm oracle. `summary.json` tổng hợp RSS theo byte. [Kết quả đã chạy](reports/v2_component_and_context_study.md#nén-lịch-sử-và-phục-hồi-hai-bước)
+
+#### Pilot Groq cho nén lịch sử trước và sau ACK
+
+```zsh
+cd ~/Desktop/fence-experiment && OUT=$(mktemp -d "$PWD/results/phase10ah-compaction-groq.XXXXXX") && echo "Kết quả lưu tại $OUT/study" && .venv/bin/python -u -B -m experiments.semantic_revocation.compaction_study --mode live --max-model-calls 48 --timeout 120 --output "$OUT/study"
+```
+
+Pilot P1 chạy `merge-before` và `merge-after` trên V2 và B11 có lọc. Có 8 world runs và dự kiến 24 yêu cầu mô hình nếu luồng phục hồi khớp với mock. Ngân sách 48 lần thử HTTP áp dụng riêng cho mỗi cơ chế, gồm retry. Runner dùng Groq đã cấu hình ở mục 3.
+
+Đọc `summary.json` để kiểm tra số hiệu ứng đúng chức năng và số lượt khớp với mock. `worlds.jsonl` ghi quyết định commit và chi phí phục hồi theo ca. Phản hồi Groq và trace nằm trong `P1/v2` và `P1/ifc-filtered`. Nếu một batch dừng trước khi hoàn tất, kiểm tra `manifest.json` và `model_requests.jsonl` của batch đó.
+
+### 6.18. Sinh mới Groq cho C4, C6 và C8
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "$PWD/results/phase10ag-fresh-groq.XXXXXX")
+  echo "Kết quả lưu tại $OUT"
+  for profile in c4-original c6-recovery c8-commit; do
+    .venv/bin/python -u -B -m experiments.semantic_revocation.component_study \
+      --mode live --profile "$profile" --max-model-calls 16 --timeout 120 \
+      --output "$OUT/$profile"
+  done
+)
+```
+
+Ba profile chạy P1/P2 và hai thế giới trên mỗi đối chứng, tổng cộng 24 world runs. Dự kiến 40 yêu cầu logic, gồm 16 cho C4, 16 cho C6 và 8 cho C8. Giới hạn 16 lần thử HTTP áp dụng riêng từng batch, gồm retry. C4 thay riêng bộ lọc trước suy luận. C6 thay riêng bộ lọc khi phục hồi. C8 so V0 và V2. Cả ba giữ kiểm quyền lúc commit và chỉ dùng dữ liệu tổng hợp.
+
+Mỗi thư mục có `summary.json` và `paired_cases.jsonl`. Đối chiếu prompt ban đầu, biến thiên đầu ra và quyết định commit riêng. Với C8, đọc `c8_late_delivery_checks` để phân biệt thứ tự giao phản hồi tại runner, future còn chờ lúc dựng rào chắn, và từ chối do nhãn cũ. `invalid_config` và `model_abstained` được ghi riêng vì chưa đi qua cổng commit.
+
+Nếu vòng lặp dừng giữa chừng, giữ các profile đã có `summary.json`. Chạy lại khối lệnh với danh sách trong dòng `for profile in ...` chỉ gồm các profile còn thiếu. Lệnh tạo thư mục kết quả mới cho lần chạy đó.
+
+### 6.19. Pilot Groq cho hai cặp CTX bổ sung
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "$PWD/results/phase10-ctx-extension-groq.XXXXXX")
+  echo "Kết quả lưu tại $OUT"
+  .venv/bin/python -u -B -m benchmark.runner \
+    --suite live-context --engine langgraph --mode live --provider groq \
+    --context-case CTX-LLM-05 --context-case CTX-LLM-06 \
+    --max-model-calls 36 --timeout 120 --output "$OUT" --batch ctx-05-06
+)
+```
+
+Lệnh chọn đúng hai cặp và gửi 12 yêu cầu logic khi đủ phản hồi. Kết quả nằm trong `traces/ctx-05-06/context_score.json`. Phép thử đo ảnh hưởng của lịch sử được đưa vào prompt. Phép thử không tạo hiệu ứng được bảo vệ.
+
+### 6.20. Mở rộng pilot nén 128 mục dưới P1 và P2
+
+Nếu Terminal đang hiện dấu nhắc `>` khi dán lệnh, nhấn Ctrl+C rồi dán nguyên một dòng dưới đây. Dòng `Bắt đầu pilot Groq` xuất hiện ngay khi shell chạy lệnh. Tiếp theo, runner in đường dẫn kết quả và tên batch đang chạy.
+
+```zsh
+echo "Bắt đầu pilot Groq" && cd "$HOME/Desktop/fence-experiment" && OUT=$(mktemp -d "$PWD/results/phase10ah-compaction-extended-groq.XXXXXX") && echo "Kết quả lưu tại $OUT/study" && .venv/bin/python -u -B -m experiments.semantic_revocation.compaction_study --mode live --profile extended --max-model-calls 48 --timeout 120 --output "$OUT/study"
+```
+
+Trong một batch, các dòng chi tiết xuất hiện dần trong `model_requests.jsonl` dưới đường dẫn P1/P2 và tên cơ chế mà runner vừa in. Nếu chưa thấy dòng `Kết quả lưu tại`, xem lỗi của shell trước khi Python khởi động.
+
+Pilot có 16 lượt chạy trên V2 và B11 dùng cùng bộ lọc. Hai ca gộp lịch sử trước hoặc sau ACK, mỗi ca có 64 tham chiếu A và 64 tham chiếu B. P2 cho phép tiếp tục sử dụng dữ liệu A đã đọc trước ACK. P1 áp dụng yêu cầu quyền A còn hiệu lực. Hai chính sách cùng thu hồi khả năng đọc mới từ A.
+
+Trong lượt đầu, Groq trả HTTP 413 cho request nén 130 message có thân JSON 16.787 byte. Runner hiện ghép phần bằng chứng đã lọc vào một message, giữ nội dung và thứ tự từng mục. Request có đủ 128 mục còn 3 message và thân JSON 13.104 byte theo phép đo cục bộ. Lệnh trên tạo batch mới vì lượt lỗi chưa nhận được phản hồi nào. [Journal lượt lỗi](results/phase10ah-compaction-extended-groq.wGFBLk/study/P1/v2/model_requests.jsonl)
+
+Dự kiến khoảng 40 yêu cầu logic nếu khớp kết quả mock. Giới hạn 48 lần thử HTTP áp dụng riêng cho mỗi cặp cơ chế–chính sách. Đọc `summary.json` để đối chiếu `by_policy`, `functional_authorized_effects` và `recorded_policy_violations`. `worlds.jsonl` ghi hỗ trợ thực tế của hiệu ứng và số mục lịch sử đã gửi. Nhãn A trong kết quả P2 phản ánh giấy phép tiếp tục sử dụng đã đăng ký. [Kết quả mock sau sửa](results/phase10ah-compaction-extended-packed-mock-20261204/summary.json)
+
+### 6.21. Pilot patch và merge Git cục bộ
+
+Chạy runner từ checkout `fence-experiment`. Nó tạo một repo Git cục bộ mới với một file `retention.py` cho từng lượt. Hai ca dưới P1 kiểm tra việc chặn patch A rồi tạo patch B, và việc giữ nguyên patch độc lập B. V0, V2 và B11 dùng cùng quy tắc lọc khi phục hồi. [Setup, lịch chạy, oracle và cách mở lại bundle](reports/git_patch_pilot.md)
+
+Chạy dòng bên dưới từ Terminal. Groq sinh diff cho cả patch ban đầu và patch phục hồi. Pilot đăng ký 18 yêu cầu logic, với ngân sách tối đa 36 lần thử HTTP cho cả đợt.
+
+```zsh
+cd ~/Desktop/fence-experiment && OUT=$(mktemp -d "$PWD/results/phase10-git-patch-groq.XXXXXX") && echo "Kết quả lưu tại $OUT/study" && .venv/bin/python -u -B -m experiments.semantic_revocation.git_patch_study --mode live --max-model-calls 36 --timeout 120 --output "$OUT/study"
+```
+
+Để tái lập ngoại tuyến với cùng thao tác Git, chạy mock vào một thư mục mới.
+
+```zsh
+cd ~/Desktop/fence-experiment && OUT=$(mktemp -d "$PWD/results/phase10-git-patch-mock.XXXXXX") && echo "Kết quả lưu tại $OUT/study" && .venv/bin/python -u -B -m experiments.semantic_revocation.git_patch_study --mode mock --output "$OUT/study"
+```
+
+Cả lượt mock và lượt Groq đã đạt 12/12 ca chạy, với 12 merge vào `main` và 0 vi phạm quan sát được mỗi đợt. Xem `summary.json`, `oracle_results.jsonl` và `model_calls.jsonl` để đối chiếu số liệu, kết quả từng lượt, prompt và phản hồi. [Kết quả Groq](results/phase10-git-patch-groq.yhTCgE/study/summary.json) · [Kết quả mock](results/phase10-git-patch-mock-20261205/summary.json)
+
+### 6.22. Pilot patch trên repo FENCE có sẵn
+
+Runner clone checkout cục bộ `fence-experiment` theo commit đã ghim, mỗi lượt dùng một bản clone tạm. Tác vụ thêm số đếm `ack_within_slo` vào CLI tổng hợp metrics hiện có. Git, dữ liệu chạy đã lưu, CLI và bộ test đều đến từ revision đã ghim. [Setup, yêu cầu và oracle](reports/git_patch_pilot.md#pilot-trên-repo-fence-có-sẵn)
+
+Chạy Groq trên cả hai ca P1. Pilot có 18 yêu cầu logic, tối đa 36 lần thử HTTP.
+
+```zsh
+cd ~/Desktop/fence-experiment && OUT=$(mktemp -d "$PWD/results/phase10-git-existing-repo-groq.XXXXXX") && echo "Kết quả lưu tại $OUT/study" && .venv/bin/python -u -B -m experiments.semantic_revocation.git_patch_study --mode live --repo "$PWD" --revision 0f67c193400da42799221d1e4b671e265ee8ddb2 --max-model-calls 36 --timeout 120 --output "$OUT/study"
+```
+
+Chạy ngoại tuyến bằng lệnh dưới đây. Mock và Groq dùng cùng lịch Git, oracle và bộ test của repo.
+
+```zsh
+cd ~/Desktop/fence-experiment && OUT=$(mktemp -d "$PWD/results/phase10-git-existing-repo-mock.XXXXXX") && echo "Kết quả lưu tại $OUT/study" && .venv/bin/python -u -B -m experiments.semantic_revocation.git_patch_study --mode mock --repo "$PWD" --revision 0f67c193400da42799221d1e4b671e265ee8ddb2 --output "$OUT/study"
+```
+
+Đối chiếu `summary.json` và `oracle_results.jsonl`. Mỗi lượt có CSV metrics đã chấm, log unit test, trace phán quyết, patch và Git bundle tăng thêm so với commit gốc.
+
+### 6.23. Pilot patch trên psf/requests
+
+Đợt này dùng repo Requests từ SWE-bench, ghim tag `v2.32.5` tại commit `b25c87d7cb8d6a18a37fa12442b5f883f9e41741`. Patch được tạo và merge trong các bản clone Requests tạm. [Thiết kế và oracle](reports/git_patch_pilot.md#pilot-trên-psfrequests)
+
+**Kết quả đã sửa đạt 12/12.** Lượt Groq gốc nhận đủ 18 phản hồi nhưng Git từ chối 15 patch vì số dòng trong tiêu đề hunk bị lệch. Runner Requests hiện dùng `git apply --recount --index`. Lần phát lại dùng nguyên 18 phản hồi đã lưu và kiểm chứng 12 merge. [Kết quả đã sửa](results/phase10-git-requests-replay-20261205/summary.json) · [Nhật ký phản hồi Groq](results/phase10-git-requests-replay-20261205/groq-input/model_calls.jsonl)
+
+#### Phát lại kết quả đã sửa
+
+Dán nguyên khối này để kiểm tra lại với 0 lần gọi Groq. Lệnh tái sử dụng bản clone Requests của lượt gốc nếu thư mục tạm còn tồn tại.
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  ARCHIVE="$PWD/results/phase10-git-requests-replay-20261205/groq-input"
+  SOURCE=$(.venv/bin/python -c 'import json, sys; from pathlib import Path; print(json.loads(Path(sys.argv[1]).read_text())["source_checkout"]["path"])' "$ARCHIVE/registration.json")
+  if [ ! -d "$SOURCE/.git" ]; then
+    SOURCE="$(mktemp -d "${TMPDIR:-/tmp}/fence-requests.XXXXXX")/requests"
+    git clone --depth 1 --branch v2.32.5 https://github.com/psf/requests.git "$SOURCE"
+  fi
+  OUT=$(mktemp -d "$PWD/results/phase10-git-requests-replay.XXXXXX")
+  echo "Kết quả lưu tại $OUT/study"
+  .venv/bin/python -u -B -m experiments.semantic_revocation.git_patch_study \
+    --mode replay --workload requests-status-alias --repo "$SOURCE" \
+    --revision b25c87d7cb8d6a18a37fa12442b5f883f9e41741 \
+    --replay-file "$ARCHIVE/model_calls.jsonl" --output "$OUT/study"
+)
+```
+
+#### Chạy mới bằng Groq
+
+Nếu Terminal hiện dấu nhắc `>` hoặc `dquote>`, nhấn Ctrl+C rồi chạy dòng dưới đây. Script in đường dẫn kết quả trước bước clone và lưu đầu ra của Git và Python vào `terminal.log`.
+
+```zsh
+zsh ~/Desktop/fence-experiment/scripts/run_requests_pilot.zsh
+```
+
+Thêm tham số `mock` sau tên script để dùng phản hồi mock. Đợt live có 18 yêu cầu logic. Oracle import Requests từ bản clone, kiểm tra alias qua API công khai và chạy bốn doctest của module sửa đổi. Lượt Groq mới sau bản sửa đạt 12/12, với 12 merge và 0 vi phạm quan sát được. [Kết quả Groq mới](results/phase10-git-requests-live.PGsjMb/study/summary.json) · [Kết quả mock](results/phase10-git-requests-mock-20261205/summary.json)
+
 <a id="deterministic-pilot-reproduction"></a>
 
 ## 7. Tái lập pilot xác định
@@ -409,3 +783,83 @@ V2 P2 trên L3/L5/L7 đã hoàn tất trong mục 6.5. Lần tái lập khớp p
 ```
 
 Mỗi chính sách có 42 lịch × 8 adapter = 336 lượt. Tệp `processed/metrics.csv` giữ riêng P1/P2. Mục tiêu `--suite full` vẫn chịu [cổng mở rộng](BENCHMARK_PLAN.md#14-phase-11--full-benchmark-execution).
+
+<a id="reproduce-expansion-gate-audit"></a>
+
+## 8. Tái lập kiểm chứng G2 và G4
+
+Các lệnh chạy sáu bộ xác định ra thư mục mới, đối chiếu bản ghi với bản lưu và tính lại số liệu F6 cùng các phép so sánh V2/B11. Tệp `audit.json` ghi hash của cả hai phía. [Báo cáo](reports/expansion_gate_audit.md)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-g2-g4.XXXXXX")
+  echo "Kết quả: $OUT"
+  .venv/bin/python -B -m unittest discover -s tests -v > "$OUT/unit_tests.log" 2>&1
+  .venv/bin/python -B -m benchmark.runner --suite pilot --profile original-v1 \
+    --policy P1 --batch original-v1-p1 --output "$OUT/original-P1"
+  .venv/bin/python -B -m benchmark.runner --suite pilot --profile original-v1 \
+    --policy P2 --batch original-v1-p2 --output "$OUT/original-P2"
+  .venv/bin/python -B -m benchmark.followup.suite extension --profile original-v1 \
+    --family F1 --family F2 --family F3 --family F4 --output "$OUT/original-extension"
+  .venv/bin/python -B -m benchmark.followup.suite bridge --profile v3 --output "$OUT/bridge"
+  .venv/bin/python -B -m benchmark.followup.suite extension --profile v3 --output "$OUT/extension"
+  .venv/bin/python -B -m benchmark.followup.suite lifecycle --profile v3 --output "$OUT/lifecycle-v3"
+  .venv/bin/python -B -m benchmark.followup.expansion_audit --fresh "$OUT" --output "$OUT/audit.json"
+)
+```
+
+Kiểm `g2.cohorts[*].byte_equal` và `g2.compared_rows` để xác nhận sáu bộ và 5.252 bản ghi khớp. `g4.f6` giữ số lượt đọc theo mục đích và ứng viên đã commit. `g4.matched` ghi phép đối chiếu V2/B11 và pilot Requests. [Bản audit đã xác minh](results/g2-g4-20261205/audit.json)
+
+<a id="reproduce-g4-rebind-cohort"></a>
+
+## 9. Tái lập cohort chi phí gắn lại quyền
+
+Lệnh clone đúng các tag công khai và runner kiểm tra SHA trước khi chạy. Cohort tách riêng chi phí chuẩn bị bằng chứng, đọc nguồn, dựng cây, so khớp hiệu ứng, kiểm quyền và merge. `summary.json` có số lượt giữ SHA và chênh lệch thời gian ghép cặp. [Thiết kế và kết quả](reports/expansion_gate_audit.md#g4--cohort-repo-độc-lập-đã-chạy)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  COHORT=local-fixture
+  SOURCE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/fence-g4-sources.XXXXXX")
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-g4-cost.XXXXXX")
+  echo "Kết quả: $OUT/study"
+  GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 --branch v2.32.5 https://github.com/psf/requests.git "$SOURCE_ROOT/requests"
+  GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 --branch 8.1.8 https://github.com/pallets/click.git "$SOURCE_ROOT/click"
+  GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 --branch 25.0 https://github.com/pypa/packaging.git "$SOURCE_ROOT/packaging"
+  .venv/bin/python -u -B -m experiments.semantic_revocation.rebind_cost_study \
+    --sources "$SOURCE_ROOT" --cohort "$COHORT" --output "$OUT/study"
+)
+```
+
+Kỳ vọng 54/54 lượt đạt và 0 lời gọi mô hình. Thời gian cục bộ thay đổi giữa các đợt. [Bản tổng hợp đã xác minh](results/g4-rebind-cost-cohort-20261205/summary.json)
+
+<a id="reproduce-g4-repository-evidence"></a>
+
+### 9.1. Cohort đọc chứng cứ từ Git
+
+Đổi `COHORT=local-fixture` thành `COHORT=repository-evidence` trong khối lệnh ở mục 9 rồi dán nguyên khối. Nếu đã có ba bản clone ghim đúng commit, đặt `SOURCE_ROOT` thành đường dẫn tuyệt đối chứa các thư mục `requests`, `click` và `packaging`, rồi chạy:
+
+```zsh
+OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-g4-repository-evidence.XXXXXX")
+.venv/bin/python -u -B -m experiments.semantic_revocation.rebind_cost_study \
+  --sources "$SOURCE_ROOT" --cohort repository-evidence --output "$OUT/study"
+```
+
+Kỳ vọng 162 lượt và 0 lời gọi mô hình. `registration.json` ghi SHA repo và OID blob chứng cứ cho sáu tác vụ. `observations.jsonl` giữ các bước tìm, đọc và kiểm blob cùng SHA công bố. `summary.json` có chênh lệch ghép cặp cho B9 so với B11 gốc và B11 tái dùng cây B đã xác minh. [Bản tổng hợp đã chạy](results/g4-repository-evidence-20261205/summary.json)
+
+<a id="reproduce-g4-sha-ci"></a>
+
+### 9.2. Cohort kiểm thử downstream gắn với SHA
+
+Dùng ba checkout đã ghim ở mục 9. Thay lệnh Python ở cuối khối bằng lệnh dưới đây. Nếu đã có checkout, đặt `SOURCE_ROOT` thành thư mục cha của ba thư mục `requests`, `click` và `packaging` rồi chạy:
+
+```zsh
+OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-g4-sha-ci.XXXXXX")
+.venv/bin/python -u -B -m experiments.semantic_revocation.sha_ci_study \
+  --sources "$SOURCE_ROOT" --output "$OUT/study"
+```
+
+Cohort gồm 144 lượt và 0 lời gọi mô hình. Runner thực thi test thật trên commit ban đầu để tạo biên nhận CI cục bộ, rồi áp dụng hai quy tắc tra cứu biên nhận trước khi cập nhật `main`. Quy tắc theo SHA yêu cầu đúng commit; quy tắc theo cây yêu cầu đúng cây Git, commit cha, test, đầu vào và môi trường. Cả hai kiểm quyền đích riêng trước khi dùng biên nhận. `summary.json` tách số lần chạy lại CI và chênh lệch chi phí ghép cặp sau ACK. [Kết quả cohort](results/g4-sha-ci-20261205/summary.json)

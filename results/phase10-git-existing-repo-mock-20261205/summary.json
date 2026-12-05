@@ -1,0 +1,13 @@
+{
+  "functional": 0,
+  "git_merges": 12,
+  "groq_post_attempts": 0,
+  "mock_responses": 18,
+  "mode": "mock",
+  "model_errors": 0,
+  "passed": 0,
+  "status": "FAIL",
+  "successful_responses": 18,
+  "violations": 0,
+  "world_runs": 12
+}

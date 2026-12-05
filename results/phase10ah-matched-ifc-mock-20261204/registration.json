@@ -1,0 +1,159 @@
+{
+  "arms": [
+    "v2",
+    "ifc-filtered"
+  ],
+  "batches": [
+    {
+      "policy": "P1",
+      "repeat": 1,
+      "replay_path": null
+    },
+    {
+      "policy": "P2",
+      "repeat": 1,
+      "replay_path": null
+    }
+  ],
+  "cases": [
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "reference",
+      "live_items": 8,
+      "mixed_items": 4,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 4,
+      "title": "reference"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "items-4",
+      "live_items": 2,
+      "mixed_items": 1,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 1,
+      "title": "items-4"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "items-64",
+      "live_items": 32,
+      "mixed_items": 16,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 16,
+      "title": "items-64"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "items-128",
+      "live_items": 64,
+      "mixed_items": 32,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 32,
+      "title": "items-128"
+    },
+    {
+      "continued_use": false,
+      "depth": 4,
+      "family": "H",
+      "id": "depth-4",
+      "live_items": 8,
+      "mixed_items": 4,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 4,
+      "title": "depth-4"
+    },
+    {
+      "continued_use": false,
+      "depth": 8,
+      "family": "H",
+      "id": "depth-8",
+      "live_items": 8,
+      "mixed_items": 4,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 4,
+      "title": "depth-8"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "retired-heavy",
+      "live_items": 2,
+      "mixed_items": 2,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 12,
+      "title": "retired-heavy"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "mixed-heavy",
+      "live_items": 2,
+      "mixed_items": 12,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 2,
+      "title": "mixed-heavy"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "mixed-only",
+      "live_items": 0,
+      "mixed_items": 16,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 0,
+      "title": "mixed-only"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "mixed-only-no-recovery",
+      "live_items": 0,
+      "mixed_items": 16,
+      "original_source": "B",
+      "recovery": false,
+      "retired_items": 0,
+      "title": "mixed-only-no-recovery"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "all-current",
+      "live_items": 16,
+      "mixed_items": 0,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 0,
+      "title": "all-current"
+    }
+  ],
+  "comparison": "shared prompt filtering and serialized channel tracking",
+  "mode": "mock",
+  "sink": "synthetic local SQLite",
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

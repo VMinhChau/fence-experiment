@@ -1,0 +1,10 @@
+{"epoch": 0, "event": "source", "name": "original", "root": "B", "seq": 1, "slo_ticks": 3}
+{"event": "request", "name": "original", "request_hash": "011e31bfcb7233da14e7a8cf13f717231970fbc4130b5eefce38acab90898737", "request_id": "retain-independent/v0/changed-A/original", "seq": 2}
+{"base": "0f67c193400da42799221d1e4b671e265ee8ddb2", "commit": "e55ed64fcdc8a3f173455335304ef63a10251d84", "event": "queued", "name": "original", "seq": 3}
+{"epoch": 1, "event": "cut", "root": "A", "seq": 4}
+{"event": "barrier", "seq": 5, "target": "refs/heads/main"}
+{"contract": "sink", "event": "ack", "seq": 6}
+{"allowed": true, "event": "decision", "name": "original", "reason": "branch_join_and_current_support", "seq": 7, "witness_id": null}
+{"after": "e55ed64fcdc8a3f173455335304ef63a10251d84", "before": "0f67c193400da42799221d1e4b671e265ee8ddb2", "event": "ref", "name": "original", "seq": 8}
+{"archived_rows": 546, "checked_groups": 67, "event": "functional_check", "name": "original", "passed": true, "requirement": 3, "seq": 9}
+{"archived_rows": 546, "checked_groups": 67, "event": "functional_check", "name": "main", "passed": true, "requirement": 3, "seq": 10}

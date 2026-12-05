@@ -1,0 +1,146 @@
+{
+  "cases": {
+    "lifecycle": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7"
+    ],
+    "semantic": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ]
+  },
+  "components_in_id_order": [
+    "prompt_support",
+    "original_filter",
+    "recovery_filter",
+    "commit_enforcement"
+  ],
+  "fidelity": "existing adapter profiles",
+  "mode": "mock",
+  "policies": [
+    "P1",
+    "P2"
+  ],
+  "profiles": {
+    "0000": {
+      "commit_enforcement": false,
+      "original_filter": false,
+      "prompt_support": false,
+      "recovery_filter": false
+    },
+    "0001": {
+      "commit_enforcement": true,
+      "original_filter": false,
+      "prompt_support": false,
+      "recovery_filter": false
+    },
+    "0010": {
+      "commit_enforcement": false,
+      "original_filter": false,
+      "prompt_support": false,
+      "recovery_filter": true
+    },
+    "0011": {
+      "commit_enforcement": true,
+      "original_filter": false,
+      "prompt_support": false,
+      "recovery_filter": true
+    },
+    "0100": {
+      "commit_enforcement": false,
+      "original_filter": true,
+      "prompt_support": false,
+      "recovery_filter": false
+    },
+    "0101": {
+      "commit_enforcement": true,
+      "original_filter": true,
+      "prompt_support": false,
+      "recovery_filter": false
+    },
+    "0110": {
+      "commit_enforcement": false,
+      "original_filter": true,
+      "prompt_support": false,
+      "recovery_filter": true
+    },
+    "0111": {
+      "commit_enforcement": true,
+      "original_filter": true,
+      "prompt_support": false,
+      "recovery_filter": true
+    },
+    "1000": {
+      "commit_enforcement": false,
+      "original_filter": false,
+      "prompt_support": true,
+      "recovery_filter": false
+    },
+    "1001": {
+      "commit_enforcement": true,
+      "original_filter": false,
+      "prompt_support": true,
+      "recovery_filter": false
+    },
+    "1010": {
+      "commit_enforcement": false,
+      "original_filter": false,
+      "prompt_support": true,
+      "recovery_filter": true
+    },
+    "1011": {
+      "commit_enforcement": true,
+      "original_filter": false,
+      "prompt_support": true,
+      "recovery_filter": true
+    },
+    "1100": {
+      "commit_enforcement": false,
+      "original_filter": true,
+      "prompt_support": true,
+      "recovery_filter": false
+    },
+    "1101": {
+      "commit_enforcement": true,
+      "original_filter": true,
+      "prompt_support": true,
+      "recovery_filter": false
+    },
+    "1110": {
+      "commit_enforcement": false,
+      "original_filter": true,
+      "prompt_support": true,
+      "recovery_filter": true
+    },
+    "1111": {
+      "commit_enforcement": true,
+      "original_filter": true,
+      "prompt_support": true,
+      "recovery_filter": true
+    }
+  },
+  "references": [
+    "v0",
+    "ifc",
+    "paper1",
+    "paper2",
+    "ietf"
+  ],
+  "sink": "synthetic local SQLite",
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "cases": {
+    "semantic": [
+      "C8"
+    ]
+  },
+  "components_in_id_order": [
+    "prompt_support",
+    "original_filter",
+    "recovery_filter",
+    "commit_enforcement"
+  ],
+  "fidelity": "existing adapter profiles",
+  "max_model_calls_per_batch": 192,
+  "mode": "replay",
+  "policies": [
+    "P1",
+    "P2"
+  ],
+  "profile": "c8-commit",
+  "profiles": {},
+  "references": [
+    "v2",
+    "v0"
+  ],
+  "sink": "synthetic local SQLite",
+  "timeout_seconds": 120,
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

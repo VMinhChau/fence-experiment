@@ -1,0 +1,16 @@
+{"epoch": 0, "event": "source", "name": "original", "root": "A", "seq": 1, "slo_ticks": 4}
+{"event": "request", "name": "original", "request_hash": "4b5bed6e4a3d8124e15271a505d560d5017ec8815ff84cfc0596ccc90ce988a8", "request_id": "withdraw-and-rebuild/v2/changed-A/original", "seq": 2}
+{"base": "0f67c193400da42799221d1e4b671e265ee8ddb2", "commit": "ed21c0fc5fbac573c8dfd614c6c430df707114bf", "event": "queued", "name": "original", "seq": 3}
+{"epoch": 1, "event": "cut", "root": "A", "seq": 4}
+{"event": "barrier", "seq": 5, "target": "refs/heads/main"}
+{"contract": "sink", "event": "ack", "seq": 6}
+{"allowed": false, "event": "decision", "name": "original", "reason": "stale_semantic_support", "seq": 7, "witness_id": null}
+{"after": "0f67c193400da42799221d1e4b671e265ee8ddb2", "before": "0f67c193400da42799221d1e4b671e265ee8ddb2", "event": "ref", "name": "original", "seq": 8}
+{"epoch": 0, "event": "source", "name": "recovery", "root": "B", "seq": 9, "slo_ticks": 3}
+{"event": "filter", "name": "recovery", "removed": "original", "seq": 10}
+{"event": "request", "name": "recovery", "request_hash": "83a989b0e97b8c7402c396817277854b0c37964a02cfd1e02b818bece29f675e", "request_id": "withdraw-and-rebuild/v2/changed-A/recovery", "seq": 11}
+{"base": "0f67c193400da42799221d1e4b671e265ee8ddb2", "commit": "79306c65926afed51b0e5e3611ae940d5a8b9be9", "event": "queued", "name": "recovery", "seq": 12}
+{"allowed": true, "event": "decision", "name": "recovery", "reason": "branch_join_and_current_support", "seq": 13, "witness_id": null}
+{"after": "79306c65926afed51b0e5e3611ae940d5a8b9be9", "before": "0f67c193400da42799221d1e4b671e265ee8ddb2", "event": "ref", "name": "recovery", "seq": 14}
+{"archived_rows": 546, "checked_groups": 67, "event": "functional_check", "name": "original", "passed": true, "requirement": 4, "seq": 15}
+{"archived_rows": 546, "checked_groups": 67, "event": "functional_check", "name": "main", "passed": true, "requirement": 3, "seq": 16}

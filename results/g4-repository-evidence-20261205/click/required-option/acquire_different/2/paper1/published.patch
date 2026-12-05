@@ -1,0 +1,13 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 0b83151..8ac040b 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -192,7 +192,7 @@ class MissingParameter(BadParameter):
+         else:
+             missing = _("Missing {param_type}").format(param_type=param_type)
+ 
+-        return f"{missing}{param_hint}.{msg}"
++        return f"{missing}{param_hint}.{msg} [UsageError]"
+ 
+     def __str__(self) -> str:
+         if not self.message:

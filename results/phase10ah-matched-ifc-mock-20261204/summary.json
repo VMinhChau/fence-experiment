@@ -1,0 +1,84 @@
+{
+  "batch_results": [
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 11,
+      "policy": "P1",
+      "profile": "v2",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "repeat": 1,
+      "request_records": 138,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 10,
+        "NOT_APPLICABLE": 1
+      },
+      "valid_acks": 11,
+      "world_runs": 22
+    },
+    {
+      "arm": "ifc",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 11,
+      "policy": "P1",
+      "profile": "ifc-filtered",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "repeat": 1,
+      "request_records": 138,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 10,
+        "NOT_APPLICABLE": 1
+      },
+      "valid_acks": 11,
+      "world_runs": 22
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 11,
+      "policy": "P2",
+      "profile": "v2",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "repeat": 1,
+      "request_records": 138,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 10,
+        "NOT_APPLICABLE": 1
+      },
+      "valid_acks": 11,
+      "world_runs": 22
+    },
+    {
+      "arm": "ifc",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 11,
+      "policy": "P2",
+      "profile": "ifc-filtered",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "repeat": 1,
+      "request_records": 138,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 10,
+        "NOT_APPLICABLE": 1
+      },
+      "valid_acks": 11,
+      "world_runs": 22
+    }
+  ],
+  "batches": 4,
+  "matched_world_pairs": 44,
+  "mode": "mock",
+  "primary_pairs": 22,
+  "same_effect": 44,
+  "same_prompts": 44,
+  "same_responses": 44,
+  "world_runs": 88
+}

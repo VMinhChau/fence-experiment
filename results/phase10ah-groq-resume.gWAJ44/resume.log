@@ -1,0 +1,4 @@
+/Users/chaunguyen/Desktop/fence-experiment/.venv/lib/python3.13/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Context pilot resume error: [Errno 2] No such file or directory: '/Users/chaunguyen/Desktop/fence-experiment/results/phase10ah-groq-repeat.JwMLSl/pilot/registration.json'
+Results: /Users/chaunguyen/Desktop/fence-experiment/results/phase10ah-groq-resume.gWAJ44/pilot

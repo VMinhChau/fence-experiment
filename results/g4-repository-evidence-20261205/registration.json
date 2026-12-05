@@ -1,0 +1,134 @@
+{
+  "cached_comparator": "Regenerate a commit from the verified B tree if cached",
+  "cohort": "repository-evidence",
+  "effect": "exact commit sha, same protected ref; independent support checked over full tree and pinned parent",
+  "exclusions": "none; stop on unregistered source or evidence",
+  "factory": "deterministic patch",
+  "metrics": [
+    "source reads",
+    "patch renders",
+    "git tree derivation",
+    "witness work",
+    "retained SHA",
+    "functional"
+  ],
+  "policy": "P1",
+  "profiles": {
+    "ifc": {
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "ifc-cached": {
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "paper1": {
+      "fidelity": "APPROXIMATION",
+      "version": "B9-reservation-local-v3"
+    }
+  },
+  "regimes": [
+    "cached_exact",
+    "acquire_exact",
+    "acquire_different"
+  ],
+  "repeats_per_pair": 3,
+  "tasks": {
+    "click/numeric-diagnostic": {
+      "alternate": "input",
+      "anchor": "{value!r} is not a valid {number_type}.",
+      "evidence": {
+        "locator": "``int`` / :data:`click.INT`:",
+        "path": "docs/parameters.rst",
+        "pattern": ":data:`click\\.(INT)`:",
+        "search_root": "docs"
+      },
+      "evidence_git_oid": "6ce19b6ca0e665f7cb43a11386f9d01b85c61369",
+      "path": "src/click/types.py",
+      "reference": "INT",
+      "revision": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "tag": "8.1.8",
+      "upstream": "pallets/click"
+    },
+    "click/required-option": {
+      "alternate": "InputError",
+      "anchor": "return f\"{missing}{param_hint}.{msg}",
+      "evidence": {
+        "locator": ":exc:`UsageError` to inform the user",
+        "path": "docs/exceptions.rst",
+        "pattern": ":exc:`(UsageError)` to inform the user",
+        "search_root": "docs"
+      },
+      "evidence_git_oid": "06ede94bce3f42135bfcdf220144a1342506ada3",
+      "path": "src/click/exceptions.py",
+      "reference": "UsageError",
+      "revision": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "tag": "8.1.8",
+      "upstream": "pallets/click"
+    },
+    "packaging/specifier-diagnostic": {
+      "alternate": "Specifier",
+      "anchor": "Invalid specifier: {spec!r}",
+      "evidence": {
+        "locator": "from packaging.specifiers import SpecifierSet",
+        "path": "docs/specifiers.rst",
+        "pattern": "from packaging\\.specifiers import (SpecifierSet)\\b",
+        "search_root": "docs"
+      },
+      "evidence_git_oid": "934d9f6f8496111775a490baf5c38d7965caf3fb",
+      "path": "src/packaging/specifiers.py",
+      "reference": "SpecifierSet",
+      "revision": "f58537628042c7f29780b9d33f31597e7fc9d664",
+      "tag": "25.0",
+      "upstream": "pypa/packaging"
+    },
+    "packaging/version-diagnostic": {
+      "alternate": "input",
+      "anchor": "Invalid version: {version!r}",
+      "evidence": {
+        "locator": "from packaging.version import Version, parse",
+        "path": "docs/version.rst",
+        "pattern": "from packaging\\.version import (Version), parse",
+        "search_root": "docs"
+      },
+      "evidence_git_oid": "2adf336e5a09e67d7146d3b0c48d88f63d1d8da8",
+      "path": "src/packaging/version.py",
+      "reference": "Version",
+      "revision": "f58537628042c7f29780b9d33f31597e7fc9d664",
+      "tag": "25.0",
+      "upstream": "pypa/packaging"
+    },
+    "requests/response-repr": {
+      "alternate": "Result",
+      "anchor": "return f\"<Response [{self.status_code}]>",
+      "evidence": {
+        "locator": "Request and Response Objects",
+        "path": "docs/user/advanced.rst",
+        "pattern": "^Request and (Response) Objects$",
+        "search_root": "docs/user"
+      },
+      "evidence_git_oid": "2ff0c7dfbf42e2010f10ae9771934bf809589cb8",
+      "path": "src/requests/models.py",
+      "reference": "Response",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "tag": "v2.32.5",
+      "upstream": "psf/requests"
+    },
+    "requests/status-alias": {
+      "alternate": "201",
+      "anchor": "",
+      "evidence": {
+        "locator": "But, since our ``status_code`` for ``r`` was ``",
+        "path": "docs/user/quickstart.rst",
+        "pattern": "But,\\ since\\ our\\ ``status_code``\\ for\\ ``r``\\ was\\ ``(\\d+)``",
+        "search_root": "docs/user"
+      },
+      "evidence_git_oid": "3755d26239f1a3e23db5b33d7421d97f06546cf7",
+      "path": "src/requests/status_codes.py",
+      "reference": "200",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "tag": "v2.32.5",
+      "upstream": "psf/requests"
+    }
+  }
+}

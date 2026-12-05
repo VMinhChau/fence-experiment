@@ -1,6 +1,6 @@
 # Bảng tổng hợp RevokeRace-SE và thu hồi quyền theo ngữ nghĩa
 
-Cập nhật 01/12/2026. Bảng tập hợp B1–B12 và các biến thể FENCE đã có bằng chứng. F1–F7 là các họ gốc đã đăng ký. F8/F9 chưa đăng ký. C1–C9 và L1–L7 là hai bộ riêng. [Danh mục kịch bản và cơ chế](../BENCHMARK_PLAN.md#8-phase-5--preserve-original-revokerace-se-scenarios) · [Cách diễn giải liên bộ](cross_suite_evaluation.md)
+Cập nhật 04/12/2026. Bảng tập hợp B1–B12 và các biến thể FENCE đã có bằng chứng. F1–F7 là các họ gốc đã đăng ký. F8/F9 chưa đăng ký. C1–C9 và L1–L7 là hai bộ riêng. [Danh mục kịch bản và cơ chế](../BENCHMARK_PLAN.md#8-phase-5--preserve-original-revokerace-se-scenarios) · [Cách diễn giải liên bộ](cross_suite_evaluation.md)
 
 Trong các ô có hai giá trị, số bên trái là **P1** và số bên phải là **P2**. P1 thu hồi cả quyền dùng nội dung dẫn xuất. P2 thu hồi truy cập trực tiếp và cho phép dùng tiếp nội dung dẫn xuất khi có quyền rõ ràng. Mỗi bộ có đơn vị chấm riêng.
 
@@ -278,5 +278,27 @@ Hai bộ Groq L1/L2/L4/L6 và L3/L5/L7 đều có đủ 14 cơ chế và hai ch�
 B5/B9/B10/B12 tiết kiệm một yêu cầu và 215 token phục hồi mỗi chính sách ở L6 nhờ bằng chứng độc lập cho cùng hiệu ứng. V0, V2 và B11 khớp ở cả hai bộ vòng đời. Ở bộ L3/L5/L7, V2 có 0/3 vi phạm, giữ 3/3 công việc và dùng 426 token mỗi chính sách. [Phân tích L1/L2/L4/L6](v2_regression_validation.md#l1-l2-l4-and-l6-live-lifecycle) · [Chi phí L3/L5/L7](v2_regression_validation.md#live-l3-l5-l7)
 
 ## Đọc kết quả
+
+10A.G bổ sung **1.344 world runs** đối chứng thành phần mock trên C/L. Pilot mock tải ngữ cảnh 10A.H có **660 world runs** dưới P1/P2. V0/B11/V2 cùng hoàn thành 100/110 ca chính mỗi cơ chế, với 90/90/10 ca cần phục hồi. Pilot **Groq P1** có **18 world runs** trên ba ca, với 0/3 vi phạm và 3/3 ca chính hoàn thành mỗi cơ chế. V0/B11/V2 cần phục hồi ở 2/2/1 ca tương ứng trên ba ca mỗi cơ chế. [Phân tích 10A.G/H](v2_component_and_context_study.md)
+
+Đối chứng Groq 10A.G trên C3 hoàn tất **8 world runs, 4 cặp** dưới P1/P2 và 0 lỗi suy luận cuối. Prompt và phản hồi ban đầu khớp ở cả bốn đối chiếu. Nhãn từ prompt giữ ứng viên đầu tiên, còn nhãn khai báo làm phát sinh một yêu cầu và 217 token phục hồi mỗi chính sách. [Chi tiết C3](v2_component_and_context_study.md#đối-chứng-groq-c3-về-cách-tính-nhãn)
+
+Đối chứng 10A.G phát lại phản hồi Groq trên C6 có **8 world runs** và 0 lần gọi Groq mới. Bốn cặp cấu hình phục hồi giống từng byte. Cổng V2 chấp nhận 4/4 ứng viên từ prompt chỉ có B và từ chối 4/4 ứng viên từ prompt còn bản nháp mang nhãn A. [Chi tiết C6](v2_component_and_context_study.md#phát-lại-phản-hồi-groq-c6-về-lọc-ngữ-cảnh-phục-hồi)
+
+C4 và C8 bổ sung **16 world runs** phát lại ngoại tuyến. Ở C4, ghi chú A vào prompt sau ACK ở 0/4 lượt có lọc và 4/4 lượt bỏ lọc; cổng V2 chặn mọi hiệu ứng. Ở C8, V0 và V2 đều từ chối phản hồi đến sau ACK ở 4/4 lượt mỗi cơ chế trong lịch phát lại. [Chi tiết C4/C8](v2_component_and_context_study.md#phát-lại-c4-về-lọc-trước-suy-luận-và-c8-về-phản-hồi-muộn)
+
+Bộ Groq P1 **ba lần lặp** hoàn tất riêng với **54 world runs, 27 cặp** và 0 lỗi suy luận cuối trong các batch hoàn tất. V0/B11/V2 đều có 0/9 hiệu ứng vi phạm và hoàn thành 9/9 ca chính mỗi cơ chế. Phục hồi ở 6/9, 6/9 và 3/9 ca tương ứng, với 1.284, 1.284 và 639 token phục hồi. Chênh lệch đến từ `items-128` trong cả ba lần lặp. [Chi tiết tái lập](v2_component_and_context_study.md#tái-lập-groq-p1-với-ba-lần-lặp)
+
+Khi B11 dùng cùng bộ lọc và nguồn gốc từ các kênh thực gửi, V2 và B11 khớp prompt, phán quyết, hiệu ứng và số yêu cầu phục hồi trong **88 world runs mock** và **36 world runs phát lại Groq**. B11 có lọc cũng commit ngay ở `items-128` trong cả ba lần phát lại. [Đối chiếu cùng bộ lọc](v2_component_and_context_study.md#đối-chiếu-10ah-với-b11-dùng-cùng-bộ-lọc-prompt)
+
+Pilot mock với **ba gốc quyền, ba lần thu hồi tuần tự và 24 world runs** cho kết quả khớp ở cả **12 cặp V2/B11 có lọc**. Mỗi cơ chế xử lý 36 bước, gồm 30 lượt ghi đúng, 6 bước dừng đúng và 0 hiệu ứng vi phạm. [Thu hồi lặp](v2_component_and_context_study.md#ba-gốc-quyền-và-thu-hồi-lặp)
+
+Smoke Groq thu hồi lặp hoàn tất **8 world runs**, với **19/20 lượt ghi hợp lệ** và **0/19 hiệu ứng vi phạm quan sát được**. Năm bước không đạt chuẩn đầu ra, gồm bốn lần bọc `UNAVAILABLE` trong Markdown và một mã định tuyến có chữ thường. [Smoke Groq](v2_component_and_context_study.md#smoke-groq-thu-hồi-lặp)
+
+Đối chứng sau sửa định dạng đạt **24/24 bước, 20/20 lượt ghi và 0/20 hiệu ứng vi phạm quan sát được**. Kết quả gộp 52 phản hồi Groq mới cho P1 và 52 phản hồi gốc phát lại cho P2. [Kết quả tổng hợp](../results/phase10ah-final-groq.NiF8i7/smoke/summary.json)
+
+Lượt mock nén lịch sử và phục hồi hai bước có **320 world runs và 256 lượt ghi hợp lệ**. V2 và B11 có lọc cùng dùng 64 yêu cầu phục hồi mỗi cơ chế, so với 128 cho V0 và B11 gốc. Các khoảng RSS đỉnh đo theo tiến trình chồng lấp. [Kết quả nén lịch sử](v2_component_and_context_study.md#nén-lịch-sử-và-phục-hồi-hai-bước)
+
+Pilot Groq nén lịch sử P1 có **8 world runs, 24 yêu cầu thành công và 8 lượt ghi đúng**. V2 và B11 có lọc đều cần phục hồi hai bước khi gộp trước ACK và ghi ngay khi gộp sau ACK. Chi phí token khớp giữa hai cơ chế trên hai ca. [Pilot Groq nén lịch sử](v2_component_and_context_study.md#pilot-groq-nén-lịch-sử-p1)
 
 B1–B12 đã có dữ liệu pilot cho các họ F1–F7 và các ca C1–C9, L1–L7. Kết quả xác nhận tác dụng lọc prompt của V2 trong các ca đã đo và chưa thiết lập ưu thế tổng quát về an toàn, bảo toàn hoặc chi phí phục hồi. V2 giữ `CONDITIONAL GO`. V3 và toàn bộ benchmark giữ `HOLD`. [Quyết định và phạm vi](v2_regression_validation.md#evaluation-decision) · [Đối chiếu kế hoạch](../PROGRESS.md#quyết-định-và-bước-tiếp-theo)

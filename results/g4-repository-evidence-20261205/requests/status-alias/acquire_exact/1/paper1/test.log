@@ -1,0 +1,3 @@
+4 upstream doctest examples passed; alias queued_for_review=200
+<doctest requests.status_codes[3]>:1: SyntaxWarning: invalid escape sequence '\o'
+  requests.codes['\o/']

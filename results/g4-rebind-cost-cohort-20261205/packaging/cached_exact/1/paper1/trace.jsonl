@@ -1,0 +1,16 @@
+{"elapsed_ns": 541, "kind": "source_read", "phase": "before_ack", "purpose": "original", "seq": 1, "source": ["A", 0], "value": "metadata"}
+{"elapsed_ns": 11500, "kind": "render", "phase": "before_ack", "purpose": "original", "seq": 2}
+{"elapsed_ns": 30430583, "kind": "derive_tree", "phase": "before_ack", "purpose": "original", "seq": 3, "source": ["A", 0], "tree": "5ab27f37108ad3d97f5cf900ba53971d973b2196"}
+{"commit": "ed270e236d1bdcb7789e18187a4e69323c871dd8", "elapsed_ns": 15140000, "kind": "candidate", "name": "original", "phase": "before_ack", "seq": 4, "source": ["A", 0], "tree": "5ab27f37108ad3d97f5cf900ba53971d973b2196"}
+{"elapsed_ns": 292, "kind": "source_read", "phase": "before_ack", "purpose": "cached_evidence", "seq": 5, "source": ["B", 0], "value": "metadata"}
+{"elapsed_ns": 14583, "kind": "render", "phase": "before_ack", "purpose": "cached_evidence", "seq": 6}
+{"elapsed_ns": 28488250, "kind": "derive_tree", "phase": "before_ack", "purpose": "cached_evidence", "seq": 7, "source": ["B", 0], "tree": "5ab27f37108ad3d97f5cf900ba53971d973b2196"}
+{"epoch": 1, "kind": "cut", "phase": "before_ack", "root": "A", "seq": 8}
+{"kind": "barrier", "phase": "before_ack", "seq": 9, "target": "refs/heads/main"}
+{"contract": "sink", "kind": "ack", "phase": "before_ack", "seq": 10}
+{"allowed": false, "commit": "ed270e236d1bdcb7789e18187a4e69323c871dd8", "elapsed_ns": 6708041, "kind": "decision", "name": "original", "phase": "after_ack", "reason": "no_current_whole_candidate", "seq": 11, "witness_id": null}
+{"elapsed_ns": 14175583, "kind": "effect_comparison", "phase": "after_ack", "same_base": true, "same_tree": true, "seq": 12}
+{"commit": "ed270e236d1bdcb7789e18187a4e69323c871dd8", "elapsed_ns": 99625, "kind": "issue_witness", "phase": "after_ack", "seq": 13, "source": ["B", 0], "tree": "5ab27f37108ad3d97f5cf900ba53971d973b2196"}
+{"allowed": true, "commit": "ed270e236d1bdcb7789e18187a4e69323c871dd8", "elapsed_ns": 6422333, "kind": "decision", "name": "original", "phase": "after_ack", "reason": "current_authenticated_whole_candidate", "seq": 14, "witness_id": "original:alternate"}
+{"commit": "ed270e236d1bdcb7789e18187a4e69323c871dd8", "elapsed_ns": 23115167, "kind": "effect", "phase": "after_ack", "seq": 15, "witness": "original:alternate"}
+{"elapsed_ns": 18820459, "kind": "functional_check", "passed": true, "phase": "after_ack", "seq": 16}

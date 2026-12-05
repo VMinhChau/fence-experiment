@@ -43,11 +43,13 @@ def validate_channels(case, trace, journal):
             request = journal[row["request_id"]]
             refs = [receipts[key] for key in row["channels"]]
             call_channels[name] = row["channels"]
-            expected = prompt(row["kind"], row["channels"], {key: receipts[key].payload for key in row["channels"]})
+            prompt_layout = row.get("prompt_layout")
+            expected = prompt(row["kind"], row["channels"], {key: receipts[key].payload for key in row["channels"]},
+                              layout=prompt_layout)
             if request["messages"] != expected:
                 raise ValueError("Prompt bytes and captured channels disagree")
             possible = None if any(ref.possible is None for ref in refs) else joins(ref.possible for ref in refs)
-            layout = (row["kind"], tuple((key, ref.layout) for key, ref in zip(row["channels"], refs)))
+            layout = (row["kind"], prompt_layout, tuple((key, ref.layout) for key, ref in zip(row["channels"], refs)))
             pending[name] = request, possible, layout
         elif event == "call_end":
             request, possible, layout = pending.pop(name)

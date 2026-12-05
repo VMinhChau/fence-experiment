@@ -1,0 +1,13 @@
+diff --git a/src/packaging/version.py b/src/packaging/version.py
+index c9bbda2..e91e33e 100644
+--- a/src/packaging/version.py
++++ b/src/packaging/version.py
+@@ -199,7 +199,7 @@ class Version(_BaseVersion):
+         # Validate the version and parse it into pieces
+         match = self._regex.search(version)
+         if not match:
+-            raise InvalidVersion(f"Invalid version: {version!r}")
++            raise InvalidVersion(f"Invalid version: {version!r} [Version]")
+ 
+         # Store the parsed out pieces of the version
+         self._version = _Version(

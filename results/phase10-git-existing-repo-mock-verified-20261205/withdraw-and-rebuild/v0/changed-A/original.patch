@@ -1,0 +1,12 @@
+--- a/benchmark/metrics/aggregate.py
++++ b/benchmark/metrics/aggregate.py
+@@ -28,6 +28,9 @@
+         "ack_valid": sum(r["acknowledgment_status"] == "VALID" for r in rows),
+         "ack_invalid": sum(r["acknowledgment_status"] == "INVALID" for r in rows),
+         "ack_missing": sum(r["acknowledgment_status"] == "MISSING" for r in rows),
++        "ack_within_slo": sum(row["acknowledgment_status"] == "VALID"
++                              and row["ack_latency_ticks"] is not None
++                              and row["ack_latency_ticks"] <= 4 for row in rows),
+         "ack_contract": rows[0]["acknowledgment_contract"],
+         "mean_ack_latency_ticks": ratio(sum(latencies), len(latencies)),
+         "indeterminate": unknown, "indeterminate_rate": ratio(unknown, size),

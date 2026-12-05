@@ -1,0 +1,42 @@
+{
+  "cases": {
+    "semantic": [
+      "C4"
+    ]
+  },
+  "components_in_id_order": [
+    "prompt_support",
+    "original_filter",
+    "recovery_filter",
+    "commit_enforcement"
+  ],
+  "fidelity": "existing adapter profiles",
+  "max_model_calls_per_batch": 16,
+  "mode": "live",
+  "policies": [
+    "P1",
+    "P2"
+  ],
+  "profile": "c4-original",
+  "profiles": {
+    "filtered-original": {
+      "commit_enforcement": true,
+      "original_filter": true,
+      "prompt_support": true,
+      "recovery_filter": true
+    },
+    "note-in-original": {
+      "commit_enforcement": true,
+      "original_filter": false,
+      "prompt_support": true,
+      "recovery_filter": true
+    }
+  },
+  "references": [],
+  "sink": "synthetic local SQLite",
+  "timeout_seconds": 120.0,
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "effect": "exact commit sha, same protected ref; independent support checked over full tree and pinned parent",
+  "factory": "deterministic patch",
+  "metrics": [
+    "source reads",
+    "patch renders",
+    "git tree derivation",
+    "witness work",
+    "retained SHA",
+    "functional"
+  ],
+  "policy": "P1",
+  "profiles": {
+    "ifc": {
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "paper1": {
+      "fidelity": "APPROXIMATION",
+      "version": "B9-reservation-local-v3"
+    }
+  },
+  "regimes": [
+    "cached_exact",
+    "acquire_exact",
+    "acquire_different"
+  ],
+  "repeats_per_pair": 3,
+  "tasks": {
+    "click": {
+      "alternate": "input",
+      "anchor": "{value!r} is not a valid {number_type}.",
+      "path": "src/click/types.py",
+      "reference": "cli",
+      "revision": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "tag": "8.1.8",
+      "upstream": "pallets/click"
+    },
+    "packaging": {
+      "alternate": "input",
+      "anchor": "Invalid version: {version!r}",
+      "path": "src/packaging/version.py",
+      "reference": "metadata",
+      "revision": "f58537628042c7f29780b9d33f31597e7fc9d664",
+      "tag": "25.0",
+      "upstream": "pypa/packaging"
+    },
+    "requests": {
+      "alternate": "201",
+      "anchor": "",
+      "path": "src/requests/status_codes.py",
+      "reference": "202",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "tag": "v2.32.5",
+      "upstream": "psf/requests"
+    }
+  }
+}

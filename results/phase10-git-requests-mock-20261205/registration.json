@@ -1,0 +1,31 @@
+{
+  "arms": [
+    "v0",
+    "v2",
+    "ifc-filtered"
+  ],
+  "call_limit": 36,
+  "cases": {
+    "retain-independent": "B",
+    "withdraw-and-rebuild": "A"
+  },
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "identity": {
+    "model": "fixture-v1",
+    "provider": "mock"
+  },
+  "mode": "mock",
+  "policy": "P1",
+  "registered_requests": 18,
+  "source_checkout": {
+    "patch_file": "src/requests/status_codes.py",
+    "path": "/private/var/folders/c2/7pxm7vln51327w3jrm00s_km0000gn/T/fence-swe-requests.yNagvH/requests",
+    "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+    "workload": "requests-status-alias"
+  },
+  "target": "refs/heads/main",
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

@@ -1,0 +1,13 @@
+diff --git a/src/requests/models.py b/src/requests/models.py
+index c4b25fa..5225910 100644
+--- a/src/requests/models.py
++++ b/src/requests/models.py
+@@ -725,7 +725,7 @@ class Response:
+         setattr(self, "raw", None)
+ 
+     def __repr__(self):
+-        return f"<Response [{self.status_code}]>"
++        return f"<Response [{self.status_code}]> [Response]"
+ 
+     def __bool__(self):
+         """Returns True if :attr:`status_code` is less than 400.

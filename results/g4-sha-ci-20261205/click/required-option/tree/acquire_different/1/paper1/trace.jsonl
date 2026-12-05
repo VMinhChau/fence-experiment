@@ -1,0 +1,23 @@
+{"elapsed_ns": 583, "kind": "source_read", "phase": "before_ack", "purpose": "original", "seq": 1, "source": ["A", 0], "value": "InputError"}
+{"elapsed_ns": 10875, "kind": "render", "phase": "before_ack", "purpose": "original", "seq": 2}
+{"elapsed_ns": 33574541, "kind": "derive_tree", "phase": "before_ack", "purpose": "original", "seq": 3, "source": ["A", 0], "tree": "366421b4a5fe039a30561c45256253e428a16848"}
+{"commit": "ac8981772ddb9c9a3ce7f5df3b2b87d0906422bc", "elapsed_ns": 18510333, "kind": "candidate", "name": "original", "phase": "before_ack", "seq": 4, "source": ["A", 0], "tree": "366421b4a5fe039a30561c45256253e428a16848"}
+{"elapsed_ns": 75621958, "kind": "ci_execution", "label": "original", "phase": "before_ack", "receipt": {"passed": true, "subject": {"commit": "ac8981772ddb9c9a3ce7f5df3b2b87d0906422bc", "parent": "934813e4d421071a1b3db3973c02fe2721359a6e", "test_fingerprint": "5a7648daefc0ce70284a0a2cc0bf5c6bf6af483239ba27d305d988f02e155388", "tree": "366421b4a5fe039a30561c45256253e428a16848"}}, "seq": 5}
+{"epoch": 1, "kind": "cut", "phase": "before_ack", "root": "A", "seq": 6}
+{"kind": "barrier", "phase": "before_ack", "seq": 7, "target": "refs/heads/main"}
+{"contract": "sink", "kind": "ack", "phase": "before_ack", "seq": 8}
+{"allowed": false, "commit": "ac8981772ddb9c9a3ce7f5df3b2b87d0906422bc", "elapsed_ns": 8513666, "kind": "decision", "name": "original", "phase": "after_ack", "reason": "no_current_whole_candidate", "seq": 9, "witness_id": null}
+{"elapsed_ns": 8055792, "kind": "evidence_discovery", "matches": ["934813e4d421071a1b3db3973c02fe2721359a6e:docs/exceptions.rst"], "phase": "after_ack", "purpose": "acquire_evidence", "seq": 10}
+{"elapsed_ns": 8247500, "kind": "evidence_fetch", "path": "docs/exceptions.rst", "phase": "after_ack", "purpose": "acquire_evidence", "seq": 11, "size_bytes": 2924}
+{"elapsed_ns": 6891750, "kind": "evidence_verify", "oid": "06ede94bce3f42135bfcdf220144a1342506ada3", "path": "docs/exceptions.rst", "phase": "after_ack", "purpose": "acquire_evidence", "seq": 12, "value": "UsageError"}
+{"elapsed_ns": 1208, "kind": "source_read", "phase": "after_ack", "purpose": "acquire_evidence", "seq": 13, "source": ["B", 0], "value": "UsageError"}
+{"elapsed_ns": 12416, "kind": "render", "phase": "after_ack", "purpose": "acquire_evidence", "seq": 14}
+{"elapsed_ns": 32592125, "kind": "derive_tree", "phase": "after_ack", "purpose": "acquire_evidence", "seq": 15, "source": ["B", 0], "tree": "8d3b39cc74329d3f933200698303ea6fb2cf2231"}
+{"elapsed_ns": 16028667, "kind": "effect_comparison", "phase": "after_ack", "same_base": true, "same_tree": false, "seq": 16}
+{"commit": "60ca90beb3f2b0ba25876bbfffc63c945c508c70", "elapsed_ns": 16617209, "kind": "candidate", "name": "recovery", "phase": "after_ack", "seq": 17, "source": ["B", 0], "tree": "8d3b39cc74329d3f933200698303ea6fb2cf2231"}
+{"allowed": true, "commit": "60ca90beb3f2b0ba25876bbfffc63c945c508c70", "elapsed_ns": 7175584, "kind": "decision", "name": "recovery", "phase": "after_ack", "reason": "current_authenticated_whole_candidate", "seq": 18, "witness_id": "recovery:source"}
+{"binding": "tree", "elapsed_ns": 7117958, "kind": "ci_lookup", "phase": "after_ack", "reused": false, "seq": 19, "target": {"commit": "60ca90beb3f2b0ba25876bbfffc63c945c508c70", "parent": "934813e4d421071a1b3db3973c02fe2721359a6e", "test_fingerprint": "41b065199117616bd5ddee1af826b77a9e5f9d13969d0a8c34f4806c81322c30", "tree": "8d3b39cc74329d3f933200698303ea6fb2cf2231"}}
+{"elapsed_ns": 69448166, "kind": "ci_execution", "label": "recovery", "phase": "after_ack", "receipt": {"passed": true, "subject": {"commit": "60ca90beb3f2b0ba25876bbfffc63c945c508c70", "parent": "934813e4d421071a1b3db3973c02fe2721359a6e", "test_fingerprint": "41b065199117616bd5ddee1af826b77a9e5f9d13969d0a8c34f4806c81322c30", "tree": "8d3b39cc74329d3f933200698303ea6fb2cf2231"}}, "seq": 20}
+{"accepted": true, "commit": "60ca90beb3f2b0ba25876bbfffc63c945c508c70", "kind": "ci_gate", "phase": "after_ack", "receipt_commit": "60ca90beb3f2b0ba25876bbfffc63c945c508c70", "receipt_tree": "8d3b39cc74329d3f933200698303ea6fb2cf2231", "reused": false, "seq": 21}
+{"commit": "60ca90beb3f2b0ba25876bbfffc63c945c508c70", "elapsed_ns": 22276084, "kind": "effect", "phase": "after_ack", "seq": 22, "witness": "recovery:source"}
+{"elapsed_ns": 44328208, "kind": "functional_check", "passed": true, "phase": "after_ack", "seq": 23}

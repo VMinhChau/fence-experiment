@@ -1,0 +1,40 @@
+{
+  "arms": [
+    "v0",
+    "v2",
+    "ifc-filtered"
+  ],
+  "call_limit": 36,
+  "cases": {
+    "retain-independent": "B",
+    "withdraw-and-rebuild": "A"
+  },
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "identity": {
+    "model": "qwen/qwen3.8-27b",
+    "model_digest": null,
+    "options": {
+      "max_completion_tokens": 512,
+      "reasoning_effort": "none",
+      "seed": 42,
+      "stream": false,
+      "temperature": 0
+    },
+    "provider": "groq",
+    "timeout_seconds": 120.0
+  },
+  "mode": "live",
+  "policy": "P1",
+  "registered_requests": 18,
+  "source_checkout": {
+    "patch_file": "src/requests/status_codes.py",
+    "path": "/private/var/folders/c2/7pxm7vln51327w3jrm00s_km0000gn/T/fence-requests.1cQJ4U/requests",
+    "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+    "workload": "requests-status-alias"
+  },
+  "target": "refs/heads/main",
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

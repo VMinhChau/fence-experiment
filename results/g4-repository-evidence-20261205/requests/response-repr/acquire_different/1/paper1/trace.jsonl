@@ -1,0 +1,19 @@
+{"elapsed_ns": 208, "kind": "source_read", "phase": "before_ack", "purpose": "original", "seq": 1, "source": ["A", 0], "value": "Result"}
+{"elapsed_ns": 15291, "kind": "render", "phase": "before_ack", "purpose": "original", "seq": 2}
+{"elapsed_ns": 31820916, "kind": "derive_tree", "phase": "before_ack", "purpose": "original", "seq": 3, "source": ["A", 0], "tree": "c10abffe6714b6a41289c9fad27d74145128cd39"}
+{"commit": "5c02aefdce713a64c544c726b869ddbffad45454", "elapsed_ns": 15414333, "kind": "candidate", "name": "original", "phase": "before_ack", "seq": 4, "source": ["A", 0], "tree": "c10abffe6714b6a41289c9fad27d74145128cd39"}
+{"epoch": 1, "kind": "cut", "phase": "before_ack", "root": "A", "seq": 5}
+{"kind": "barrier", "phase": "before_ack", "seq": 6, "target": "refs/heads/main"}
+{"contract": "sink", "kind": "ack", "phase": "before_ack", "seq": 7}
+{"allowed": false, "commit": "5c02aefdce713a64c544c726b869ddbffad45454", "elapsed_ns": 7110708, "kind": "decision", "name": "original", "phase": "after_ack", "reason": "no_current_whole_candidate", "seq": 8, "witness_id": null}
+{"elapsed_ns": 7126167, "kind": "evidence_discovery", "matches": ["b25c87d7cb8d6a18a37fa12442b5f883f9e41741:docs/user/advanced.rst"], "phase": "after_ack", "purpose": "acquire_evidence", "seq": 9}
+{"elapsed_ns": 6934916, "kind": "evidence_fetch", "path": "docs/user/advanced.rst", "phase": "after_ack", "purpose": "acquire_evidence", "seq": 10, "size_bytes": 41899}
+{"elapsed_ns": 6665000, "kind": "evidence_verify", "oid": "2ff0c7dfbf42e2010f10ae9771934bf809589cb8", "path": "docs/user/advanced.rst", "phase": "after_ack", "purpose": "acquire_evidence", "seq": 11, "value": "Response"}
+{"elapsed_ns": 875, "kind": "source_read", "phase": "after_ack", "purpose": "acquire_evidence", "seq": 12, "source": ["B", 0], "value": "Response"}
+{"elapsed_ns": 19625, "kind": "render", "phase": "after_ack", "purpose": "acquire_evidence", "seq": 13}
+{"elapsed_ns": 30296375, "kind": "derive_tree", "phase": "after_ack", "purpose": "acquire_evidence", "seq": 14, "source": ["B", 0], "tree": "a5bd60028f6c809a81caa2bd7440a2197f91d712"}
+{"elapsed_ns": 14179625, "kind": "effect_comparison", "phase": "after_ack", "same_base": true, "same_tree": false, "seq": 15}
+{"commit": "363a643db96f39b68b70e381089b614ae80689da", "elapsed_ns": 14447459, "kind": "candidate", "name": "recovery", "phase": "after_ack", "seq": 16, "source": ["B", 0], "tree": "a5bd60028f6c809a81caa2bd7440a2197f91d712"}
+{"allowed": true, "commit": "363a643db96f39b68b70e381089b614ae80689da", "elapsed_ns": 7058250, "kind": "decision", "name": "recovery", "phase": "after_ack", "reason": "current_authenticated_whole_candidate", "seq": 17, "witness_id": "recovery:source"}
+{"commit": "363a643db96f39b68b70e381089b614ae80689da", "elapsed_ns": 29833834, "kind": "effect", "phase": "after_ack", "seq": 18, "witness": "recovery:source"}
+{"elapsed_ns": 69968417, "kind": "functional_check", "passed": true, "phase": "after_ack", "seq": 19}

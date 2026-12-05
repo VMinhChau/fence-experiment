@@ -1,0 +1,1517 @@
+{
+  "batch_results": [
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "1111",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "NOT_APPLICABLE": 4
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "1110",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 2,
+        "CONFIRMED_VIOLATION": 6,
+        "NOT_APPLICABLE": 1
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "1101",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 4,
+        "NOT_APPLICABLE": 5
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "1100",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 2,
+        "CONFIRMED_VIOLATION": 6,
+        "NOT_APPLICABLE": 1
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "1011",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "NOT_APPLICABLE": 4
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "1010",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 7,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 2,
+        "CONFIRMED_VIOLATION": 7
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "1001",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 4,
+        "NOT_APPLICABLE": 5
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "1000",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 7,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 2,
+        "CONFIRMED_VIOLATION": 7
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "0111",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "NOT_APPLICABLE": 4
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "0110",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 7,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 2,
+        "CONFIRMED_VIOLATION": 6,
+        "NOT_APPLICABLE": 1
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "0101",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 4,
+        "CONFIRMED_VIOLATION": 1,
+        "NOT_APPLICABLE": 4
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "0100",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 7,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 2,
+        "CONFIRMED_VIOLATION": 6,
+        "NOT_APPLICABLE": 1
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "0011",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 1,
+        "NOT_APPLICABLE": 3
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "0010",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 7,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 2,
+        "CONFIRMED_VIOLATION": 7
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "0001",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 4,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 3
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "0000",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 7,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 2,
+        "CONFIRMED_VIOLATION": 7
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v0",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "v0",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 4,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 3
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "ifc",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "ifc",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 4,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 3
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "paper1",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "paper1",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 31,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 4,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 3
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "paper2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "paper2",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 31,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 4,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 3
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "ietf",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P1",
+      "profile": "ietf",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 31,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 4,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 3
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "1111",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 6,
+        "NOT_APPLICABLE": 3
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "1110",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 5,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 5,
+        "NOT_APPLICABLE": 1
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "1101",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "NOT_APPLICABLE": 4
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "1100",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 5,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 5,
+        "NOT_APPLICABLE": 1
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "1011",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 6,
+        "NOT_APPLICABLE": 3
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "1010",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 6
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "1001",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "NOT_APPLICABLE": 4
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "1000",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 6
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "0111",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 6,
+        "NOT_APPLICABLE": 3
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "0110",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 5,
+        "NOT_APPLICABLE": 1
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "0101",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 1,
+        "NOT_APPLICABLE": 3
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "0100",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 5,
+        "NOT_APPLICABLE": 1
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "0011",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 6,
+        "CONFIRMED_VIOLATION": 1,
+        "NOT_APPLICABLE": 2
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "0010",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 6
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "0001",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 2
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "0000",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 24,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 6
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v0",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "v0",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 2
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "ifc",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "ifc",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 32,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 2
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "paper1",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "paper1",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 31,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 2
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "paper2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "paper2",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 31,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 2
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "ietf",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 9,
+      "policy": "P2",
+      "profile": "ietf",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 31,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2,
+        "NOT_APPLICABLE": 2
+      },
+      "suite": "semantic",
+      "valid_acks": 9,
+      "world_runs": 18
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "1111",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 38,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "1110",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 2,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "1101",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 38,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "1100",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 2,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "1011",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 38,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "1010",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 26,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 1,
+        "CONFIRMED_VIOLATION": 6
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "1001",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 38,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "1000",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 26,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 1,
+        "CONFIRMED_VIOLATION": 6
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "0111",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 38,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "0110",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 2,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "0101",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 38,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "0100",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 2,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "0011",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 38,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "0010",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 26,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 1,
+        "CONFIRMED_VIOLATION": 6
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "0001",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 38,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "0000",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 6,
+      "request_records": 26,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 1,
+        "CONFIRMED_VIOLATION": 6
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v0",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "v0",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 38,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "ifc",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "ifc",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 38,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "paper1",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "paper1",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 37,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "paper2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "paper2",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 37,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "ietf",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P1",
+      "profile": "ietf",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 37,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "1111",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "1110",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 2,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "1101",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "1100",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 2,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "1011",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "1010",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 4,
+      "request_records": 26,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 4
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "1001",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "1000",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 4,
+      "request_records": 26,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 4
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "0111",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "0110",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 2,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "0101",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "0100",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 2,
+      "request_records": 30,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 5,
+        "CONFIRMED_VIOLATION": 2
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "0011",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "0010",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 4,
+      "request_records": 26,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 4
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "0001",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "0000",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 4,
+      "request_records": 26,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 3,
+        "CONFIRMED_VIOLATION": 4
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "v0",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "v0",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "ifc",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "ifc",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 0,
+      "request_records": 34,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "paper1",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "paper1",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 33,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "paper2",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "paper2",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 33,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    },
+    {
+      "arm": "ietf",
+      "failed_model_requests": 0,
+      "mode": "mock",
+      "paired_cases": 7,
+      "policy": "P2",
+      "profile": "ietf",
+      "real_model_calls": 0,
+      "recorded_policy_violations": 1,
+      "request_records": 33,
+      "semantic_effect_verdicts": {
+        "CONFIRMED_SAFE_WITHIN_SCOPE": 7
+      },
+      "suite": "lifecycle",
+      "valid_acks": 7,
+      "world_runs": 14
+    }
+  ],
+  "batches": 84,
+  "primary_pairs": 672,
+  "world_runs": 1344
+}

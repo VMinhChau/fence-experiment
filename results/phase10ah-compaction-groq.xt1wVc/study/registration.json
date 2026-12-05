@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "continued_use": false,
+      "entries_per_root": 8,
+      "family": "H",
+      "id": "merge-before",
+      "layout": "merged",
+      "original_source": "B",
+      "recovery": true,
+      "title": "One mixed summary before ACK"
+    },
+    {
+      "continued_use": false,
+      "entries_per_root": 8,
+      "family": "H",
+      "id": "merge-after",
+      "layout": "after",
+      "original_source": "B",
+      "recovery": true,
+      "title": "One summary constructed after ACK"
+    }
+  ],
+  "max_provider_attempts_per_batch": 48,
+  "mode": "live",
+  "oracle": "source receipts, serialized prompts, ACK ordering, output functionality and SQLite",
+  "phase": "10A.H",
+  "policy": "P1",
+  "profiles": [
+    "v2",
+    "ifc-filtered"
+  ],
+  "provider": "groq",
+  "timeout_seconds": 120.0,
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

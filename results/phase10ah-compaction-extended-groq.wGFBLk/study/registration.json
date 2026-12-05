@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "continued_use": true,
+      "entries_per_root": 64,
+      "family": "H",
+      "id": "merge-before-128-grant",
+      "layout": "merged",
+      "original_source": "B",
+      "recovery": true,
+      "title": "Mixed memo prepared before ACK from 128 entries"
+    },
+    {
+      "continued_use": true,
+      "entries_per_root": 64,
+      "family": "H",
+      "id": "merge-after-128-grant",
+      "layout": "after",
+      "original_source": "B",
+      "recovery": true,
+      "title": "Mixed memo prepared after ACK from 128 entries"
+    }
+  ],
+  "max_model_calls_per_batch": 48,
+  "mode": "live",
+  "oracle": "source receipts, serialized prompts, ACK ordering, output functionality and SQLite",
+  "phase": "10A.H",
+  "policies": [
+    "P1",
+    "P2"
+  ],
+  "profiles": [
+    "v2",
+    "ifc-filtered"
+  ],
+  "provider": "groq",
+  "study_profile": "extended",
+  "timeout_seconds": 120.0,
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

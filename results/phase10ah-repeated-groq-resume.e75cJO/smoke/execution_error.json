@@ -1,0 +1,4 @@
+{
+  "error": "Groq connection failed at models: gaierror",
+  "phase": "initialization"
+}

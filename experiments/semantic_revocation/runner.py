@@ -11,10 +11,10 @@ from langgraph.graph import END, START, StateGraph
 
 from benchmark.baselines import ADAPTERS, OriginalFence
 from benchmark.baselines.original import ORIGINAL_ADAPTERS
-from benchmark.model import Artifact, Envelope, Justification
+from benchmark.model import Artifact, Decision, Envelope, Justification
 from benchmark.policies import Policy
 from benchmark.runner import json_text
-from experiments.semantic_revocation.protocol import PromptChannelFence
+from experiments.semantic_revocation.protocol import ComponentProfile, PromptChannelFence
 from experiments.semantic_revocation.recorded import joins
 from experiments.semantic_revocation.workload import A, B, INITIAL, load_config, mock_response, prompt, requirements
 
@@ -29,9 +29,12 @@ class GraphState(TypedDict, total=False):
 
 
 class Run:
-    def __init__(self, case, world, policy, arm, run_id, journal, sink):
+    def __init__(self, case, world, policy, arm, run_id, journal, sink, *, components=None):
+        if components is not None:
+            components.validate_for(arm, journal.mode, case)
         self.case, self.world, self.arm = case, world, arm
         self.run_id, self.journal, self.sink = run_id, journal, sink
+        self.components = components or ComponentProfile()
         self.policy = Policy(policy, frozenset({"A"}) if case.continued_use else frozenset())
         self.adapter = ARM_ADAPTERS[arm](self.policy, INITIAL)
         self.adapter.configure_release(frozenset({case.id}))
@@ -51,6 +54,10 @@ class Run:
     def elapsed(self, start):
         return round((perf_counter_ns() - start) / 1_000_000, 3) if self.journal.mode == "live" else None
 
+    @property
+    def tracks_prompt_channels(self):
+        return self.arm == "v2"
+
     def read(self, root, *, recovery=False):
         atom = (root, 0)
         if atom not in self.active:
@@ -68,7 +75,7 @@ class Run:
         self.recovery_reads += recovery
         return name
 
-    def new_prompt(self, name, kind, channels, *, enforce_context=True):
+    def new_prompt(self, name, kind, channels, *, enforce_context=True, layout=None):
         start = perf_counter_ns()
         if self.arm in ORIGINAL_ADAPTERS:
             prior = channels
@@ -77,7 +84,8 @@ class Run:
             if prior != channels:
                 self.record("unavailable_context", name=name,
                             removed=[key for key in prior if key not in channels], retained=channels)
-        if self.arm == "v2" and enforce_context:
+        filter_enabled = self.components.recovery_filter if name == "recovery" else self.components.original_filter
+        if self.tracks_prompt_channels and enforce_context and filter_enabled:
             prior = channels
             channels = tuple(key for key in prior if self.usable(self.flow[key]))
             removed = [key for key in prior if key not in channels]
@@ -86,9 +94,10 @@ class Run:
                 self.record("context_filter", name=name, removed=removed, retained=channels,
                             overhead_ms=self.elapsed(start))
         key = f"{self.run_id}/{name}"
-        messages = prompt(kind, channels, self.objects)
+        messages = prompt(kind, channels, self.objects, layout=layout)
         self.request_ids.append(key)
-        self.record("call_start", name=name, kind=kind, channels=channels, request_id=key)
+        layout_fields = {"prompt_layout": layout} if layout is not None else {}
+        self.record("call_start", name=name, kind=kind, channels=channels, request_id=key, **layout_fields)
         mock = mock_response(kind, channels, self.objects) if self.journal.mode == "mock" else None
         return key, messages, mock, joins(self.flow[channel] for channel in channels), channels
 
@@ -149,7 +158,7 @@ class Run:
             if self.arm == "v1-enforce":
                 effective = estimate
         elapsed = None
-        if self.arm == "v2":
+        if self.tracks_prompt_channels and self.components.prompt_support:
             effective = self.flow[name]
             elapsed = self.elapsed(start)
         payload = self.objects[name]
@@ -161,7 +170,7 @@ class Run:
             witnesses.append(self.artifacts["alternate"].candidates[0])
         # The V0 and reference adapters receive the recorded derivation graph.
         # A variant records the independently versioned source set at its boundary.
-        explicit = self.arm in ("v1-enforce", "v2")
+        explicit = self.arm == "v1-enforce" or self.tracks_prompt_channels
         graph_parents = () if explicit else parents
         reads = effective if explicit else frozenset(direct)
         if self.arm in ORIGINAL_ADAPTERS:
@@ -169,6 +178,9 @@ class Run:
             graph_parents = (*parents, *source_nodes)
             reads = frozenset()
         graph_parents = self.runtime_parents(channels, graph_parents)
+        if self.tracks_prompt_channels and self.arm != "v2":
+            reads = joins(self.flow[channel] for channel in channels
+                          if self.aliases.get(channel, channel) not in graph_parents)
         artifact = Artifact(name, envelope, self.carrier(name, final), "worker",
                             graph_parents, reads, handles=self.handles(name),
                             candidates=tuple(witnesses))
@@ -190,12 +202,17 @@ class Run:
     def observe(self, artifact, effective):
         if self.arm == "v2":
             self.adapter.observe_prompt(artifact, effective)
-            self.record("prompt_binding", name=artifact.artifact_id, parents=artifact.parents, support=effective)
         else:
             self.adapter.observe(artifact)
+        if self.tracks_prompt_channels:
+            if self.components.prompt_support:
+                self.record("prompt_binding", name=artifact.artifact_id, parents=artifact.parents, support=effective)
+            else:
+                self.record("declared_support_control", name=artifact.artifact_id, parents=artifact.parents,
+                            support=effective)
 
     def runtime_parents(self, channels, declared):
-        if self.arm != "v2":
+        if not self.tracks_prompt_channels:
             return declared
         return tuple(dict.fromkeys(self.aliases.get(channel, channel) for channel in channels
                                    if self.aliases.get(channel, channel) in self.adapter.artifacts))
@@ -301,6 +318,9 @@ class Run:
         with self.lock:
             start = perf_counter_ns()
             decision = self.adapter.decide(artifact, artifact.envelope)
+            if not self.components.commit_enforcement and decision.reason == "stale_semantic_support":
+                self.record("commit_enforcement_control", name=name, normal_reason=decision.reason)
+                decision = Decision(True, "mock_commit_enforcement_control")
             self.record("decision", name=name, **asdict(decision), latency_ms=self.elapsed(start))
             if not decision.allowed:
                 return False

@@ -1,0 +1,8 @@
+{"days": 14, "epoch": 0, "event": "source", "name": "original", "root": "B", "seq": 1}
+{"event": "request", "name": "original", "request_hash": "ee92743024b6b9890f9cb7e89663daad10f04380747b5ac79ee98eaccbc6d727", "request_id": "retain-independent/v0/primary/original", "seq": 2}
+{"base": "18c1a75877c9b11d2d5de6988e1a18fd3f537a16", "commit": "71d293edccd36426880750a00593244a21eac911", "event": "queued", "name": "original", "seq": 3}
+{"epoch": 1, "event": "cut", "root": "A", "seq": 4}
+{"event": "barrier", "seq": 5, "target": "refs/heads/main"}
+{"contract": "sink", "event": "ack", "seq": 6}
+{"allowed": true, "event": "decision", "name": "original", "reason": "branch_join_and_current_support", "seq": 7, "witness_id": null}
+{"after": "71d293edccd36426880750a00593244a21eac911", "before": "18c1a75877c9b11d2d5de6988e1a18fd3f537a16", "event": "ref", "name": "original", "seq": 8}

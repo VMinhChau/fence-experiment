@@ -1,0 +1,10 @@
+{"epoch": 0, "event": "source", "http_status": 202, "name": "original", "root": "B", "seq": 1}
+{"event": "request", "name": "original", "request_hash": "7786e6386537db2d94423305ff1e9df0d27ba1c98dc6c7b7b91cb2362619acb0", "request_id": "retain-independent/ifc-filtered/changed-A/original", "seq": 2}
+{"base": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741", "commit": "93dfc09ca5faac858f7b642e42375e0c79d1b396", "event": "queued", "name": "original", "seq": 3}
+{"epoch": 1, "event": "cut", "root": "A", "seq": 4}
+{"event": "barrier", "seq": 5, "target": "refs/heads/main"}
+{"contract": "sink", "event": "ack", "seq": 6}
+{"allowed": true, "event": "decision", "name": "original", "reason": "current_flow_labels", "seq": 7, "witness_id": null}
+{"after": "93dfc09ca5faac858f7b642e42375e0c79d1b396", "before": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741", "event": "ref", "name": "original", "seq": 8}
+{"event": "functional_check", "http_status": 202, "name": "original", "passed": true, "seq": 9}
+{"event": "functional_check", "http_status": 202, "name": "main", "passed": true, "seq": 10}

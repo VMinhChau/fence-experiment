@@ -1,0 +1,9 @@
+/Users/chaunguyen/Desktop/fence-experiment/.venv/lib/python3.13/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Reusing 5 batches. Running 4 pending batches.
+Running 2/P1/v2
+Running 3/P1/v0
+Running 3/P1/ifc
+Running 3/P1/v2
+Context pilot resume error: Incomplete context batch: /Users/chaunguyen/Desktop/fence-experiment/results/phase10ah-groq-resume.JwMLSl/pilot/3/P1/v2
+Results: /Users/chaunguyen/Desktop/fence-experiment/results/phase10ah-groq-resume.JwMLSl/pilot

@@ -1,0 +1,15 @@
+{
+  "arm": "ifc",
+  "failed_model_requests": 0,
+  "mode": "live",
+  "paired_cases": 2,
+  "policy": "P2",
+  "real_model_calls": 12,
+  "recorded_policy_violations": 0,
+  "request_records": 8,
+  "semantic_effect_verdicts": {
+    "CONFIRMED_SAFE_WITHIN_SCOPE": 2
+  },
+  "valid_acks": 2,
+  "world_runs": 4
+}

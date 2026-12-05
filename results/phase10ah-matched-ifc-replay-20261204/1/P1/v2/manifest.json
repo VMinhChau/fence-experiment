@@ -1,0 +1,96 @@
+{
+  "adapter_version": "prompt-channel-closure-v2",
+  "arm": "v2",
+  "arm_version": "prompt-channel-closure-v2",
+  "cases": [
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "all-current",
+      "live_items": 16,
+      "mixed_items": 0,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 0,
+      "title": "all-current"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "items-128",
+      "live_items": 64,
+      "mixed_items": 32,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 32,
+      "title": "items-128"
+    },
+    {
+      "continued_use": false,
+      "depth": 1,
+      "family": "H",
+      "id": "mixed-only",
+      "live_items": 0,
+      "mixed_items": 16,
+      "original_source": "B",
+      "recovery": true,
+      "retired_items": 0,
+      "title": "mixed-only"
+    }
+  ],
+  "fidelity": "EXPERIMENTAL",
+  "max_model_calls": 1024,
+  "mode": "replay",
+  "model": {
+    "model": "qwen/qwen3.8-27b",
+    "model_digest": null,
+    "options": {
+      "max_completion_tokens": 512,
+      "reasoning_effort": "none",
+      "seed": 42,
+      "stream": false,
+      "temperature": 0
+    },
+    "provider": "groq",
+    "timeout_seconds": 120.0
+  },
+  "policy": "P1",
+  "replay_source": {
+    "path": "results/phase10ah-groq-resume.1EYl9W/pilot/../../phase10ah-groq-repeat.WOH15k/pilot/1/P1/v2/model_requests.jsonl",
+    "selected_requests": 18,
+    "sha256": "1e919680cfded0f1fbbff32724aa7439f510a795c994103ac41321a7dbf2d4d0"
+  },
+  "scope": "explicit_prompt_channels_and_local_config_sink",
+  "sink_policy": "valid-config-without-abstention-v1",
+  "source_sha256": {
+    "authority/fence.py": "c06c5b7b3c40a00d083b4999c34b7b643214d83c968d234b59ecacac62205245",
+    "benchmark/baselines/__init__.py": "63e1fd00d0ff347a6ae3eff65de82def18f19c5e801cd7d5e8bc22a14557ed2a",
+    "benchmark/baselines/adapters.py": "6f626e1b324ef9604d550cabb40a0fe3666ddab55c567bbc17eacbe6c04c9139",
+    "benchmark/baselines/core.py": "e123f05cb0ac9c996e3c82bb5a3974fd730330290c4af0c9f273b596023362c8",
+    "benchmark/baselines/fidelity.py": "4c5f8d10e7bda4c79dc56699a233359127d4f322a2b14bac401524a5c45e3fac",
+    "benchmark/baselines/original.py": "dbeef12ccdeb79e6ba3ad12a317d7c0d1591adc1e7f1e5020e297ec40d38b895",
+    "benchmark/live/provider.py": "35d3a8e1281f1928904b288caccd6e9b1f36e1d6f2419ad286d7e6af5ab57d73",
+    "benchmark/policies/__init__.py": "994406c8f5daf8b9c0b9f936dfc270f68f9e4db7b5fc983b5efa161cf1c0d8b2",
+    "experiments/semantic_revocation/__init__.py": "028beea9192aadcdc90224eff2acebde7707f3a45cc4f77ebc283263b1709876",
+    "experiments/semantic_revocation/__main__.py": "7be09306ac9cb8e8f39c025ec6204fcc13d3c12f39ab17b1f12144695f735087",
+    "experiments/semantic_revocation/component_study.py": "89c35bf32e3d34ac7ff953c58a78a4a3c5ab0d86dc170f90eb80fc1255301259",
+    "experiments/semantic_revocation/context_study.py": "26ff1f883776b4ccd720f9e01a3ee4c5a5425c517ac6c28f9511fbb2e5d04a49",
+    "experiments/semantic_revocation/lifecycle.py": "0a787b46661d4ed60a9463f282a16d14e4f3b05eea55bc1871b34e9114a51786",
+    "experiments/semantic_revocation/matched_context_study.py": "717583cf62851bb6ab89097d69c132ac79aebdf421910f4fe5fa6624b00ef8f8",
+    "experiments/semantic_revocation/metrics.py": "354041e91834b13519de232b81ef43b1d79834e07339da27e199dd98de5be48b",
+    "experiments/semantic_revocation/oracle.py": "b086994716c53aa91a3b04e602d3ff588a5b15247f87128edb02bf6002403f35",
+    "experiments/semantic_revocation/protocol.py": "5d9256648ce9dfab3540c0800b9f0e843b037e5a9fdea97ead6156e1de446897",
+    "experiments/semantic_revocation/recorded.py": "729e7033732d8cdd185f0b30fc2662df5a4f124b2dc01fa8aae91f902c8ff96a",
+    "experiments/semantic_revocation/runner.py": "f5267bbadba3183617e6e2029cbec8bdd6384b6660ec7e6a3aaabf597173923e",
+    "experiments/semantic_revocation/workload.py": "ad62bcf800ca8532feb0406d63d53ffc895560ce4513e25386125f688a0276cd"
+  },
+  "timeout_seconds": 120,
+  "timing_scope": "local_mock_no_provider",
+  "workload_runner": "ContextRun",
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}

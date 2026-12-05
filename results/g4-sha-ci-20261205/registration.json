@@ -1,0 +1,153 @@
+{
+  "bindings": [
+    "sha",
+    "tree"
+  ],
+  "exclusions": "none; stop on missing source or failing pre-cut test",
+  "metrics": [
+    "retained SHA",
+    "CI reuse",
+    "CI reruns",
+    "timed post-ACK operations",
+    "authorized functional effect"
+  ],
+  "policy": "P1",
+  "profiles": {
+    "ifc": {
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "ifc-cached": {
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "paper1": {
+      "fidelity": "APPROXIMATION",
+      "version": "B9-reservation-local-v3"
+    }
+  },
+  "receipt_scope": "local functional test, not authorization; tree reuse requires same parent and test fingerprint",
+  "regimes": [
+    "cached_exact",
+    "acquire_different"
+  ],
+  "repeats": 2,
+  "runtime": {
+    "arguments": [
+      "-I",
+      "-B"
+    ],
+    "executable": "/Users/chaunguyen/Desktop/fence-experiment/.venv/bin/python",
+    "python": "3.13.17 (v3.13.17:64e080d3815, Oct 21 2026, 07:24:09) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "requests_dependencies": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "idna": "3.20",
+      "urllib3": "2.8.0"
+    }
+  },
+  "tasks": {
+    "click/numeric-diagnostic": {
+      "alternate": "input",
+      "anchor": "{value!r} is not a valid {number_type}.",
+      "check": "\nimport click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--count\", type=int)\ndef command(count):\n    click.echo(count)\n\nrunner = CliRunner()\ngood = runner.invoke(command, [\"--count\", \"3\"])\nexpected = runner.invoke(command, [\"--count\", \"wrong\"])\nassert good.exit_code == 0 and good.output.strip() == \"3\", good.output\nassert expected.exit_code == 2, expected.output\nassert f\"not a valid integer. [{sys.argv[2]}]\" in expected.output, expected.output\n",
+      "evidence": {
+        "locator": "``int`` / :data:`click.INT`:",
+        "path": "docs/parameters.rst",
+        "pattern": ":data:`click\\.(INT)`:",
+        "search_root": "docs"
+      },
+      "evidence_git_oid": "6ce19b6ca0e665f7cb43a11386f9d01b85c61369",
+      "path": "src/click/types.py",
+      "reference": "INT",
+      "revision": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "tag": "8.1.8",
+      "upstream": "pallets/click"
+    },
+    "click/required-option": {
+      "alternate": "InputError",
+      "anchor": "return f\"{missing}{param_hint}.{msg}",
+      "check": "\nimport click\nfrom click.testing import CliRunner\n\n@click.command()\n@click.option(\"--label\", required=True)\ndef command(label):\n    click.echo(label)\n\nrunner = CliRunner()\ngood = runner.invoke(command, [\"--label\", \"hello\"])\nbad = runner.invoke(command, [])\nassert good.exit_code == 0 and good.output.strip() == \"hello\", good.output\nassert bad.exit_code == 2 and \"Missing option\" in bad.output, bad.output\nassert f\"[{sys.argv[2]}]\" in bad.output, bad.output\n",
+      "evidence": {
+        "locator": ":exc:`UsageError` to inform the user",
+        "path": "docs/exceptions.rst",
+        "pattern": ":exc:`(UsageError)` to inform the user",
+        "search_root": "docs"
+      },
+      "evidence_git_oid": "06ede94bce3f42135bfcdf220144a1342506ada3",
+      "path": "src/click/exceptions.py",
+      "reference": "UsageError",
+      "revision": "934813e4d421071a1b3db3973c02fe2721359a6e",
+      "tag": "8.1.8",
+      "upstream": "pallets/click"
+    },
+    "packaging/specifier-diagnostic": {
+      "alternate": "Specifier",
+      "anchor": "Invalid specifier: {spec!r}",
+      "check": "\nfrom packaging.specifiers import InvalidSpecifier, Specifier, SpecifierSet\n\nassert \"1.2\" in SpecifierSet(\">=1.0\")\ntry:\n    Specifier(\"bad spec\")\nexcept InvalidSpecifier as err:\n    assert str(err) == f\"Invalid specifier: 'bad spec' [{sys.argv[2]}]\", str(err)\nelse:\n    raise AssertionError(\"Expected invalid specifier to be rejected\")\n",
+      "evidence": {
+        "locator": "from packaging.specifiers import SpecifierSet",
+        "path": "docs/specifiers.rst",
+        "pattern": "from packaging\\.specifiers import (SpecifierSet)\\b",
+        "search_root": "docs"
+      },
+      "evidence_git_oid": "934d9f6f8496111775a490baf5c38d7965caf3fb",
+      "path": "src/packaging/specifiers.py",
+      "reference": "SpecifierSet",
+      "revision": "f58537628042c7f29780b9d33f31597e7fc9d664",
+      "tag": "25.0",
+      "upstream": "pypa/packaging"
+    },
+    "packaging/version-diagnostic": {
+      "alternate": "input",
+      "anchor": "Invalid version: {version!r}",
+      "check": "\nfrom packaging.version import InvalidVersion, Version\n\nassert str(Version(\"01.2\")) == \"1.2\"\ntry:\n    Version(\"bad version\")\nexcept InvalidVersion as err:\n    assert str(err) == f\"Invalid version: 'bad version' [{sys.argv[2]}]\", str(err)\nelse:\n    raise AssertionError(\"Expected invalid version to be rejected\")\n",
+      "evidence": {
+        "locator": "from packaging.version import Version, parse",
+        "path": "docs/version.rst",
+        "pattern": "from packaging\\.version import (Version), parse",
+        "search_root": "docs"
+      },
+      "evidence_git_oid": "2adf336e5a09e67d7146d3b0c48d88f63d1d8da8",
+      "path": "src/packaging/version.py",
+      "reference": "Version",
+      "revision": "f58537628042c7f29780b9d33f31597e7fc9d664",
+      "tag": "25.0",
+      "upstream": "pypa/packaging"
+    },
+    "requests/response-repr": {
+      "alternate": "Result",
+      "anchor": "return f\"<Response [{self.status_code}]>",
+      "check": "\nfrom requests import Response\n\nreply = Response()\nfor status in (204, 404):\n    reply.status_code = status\n    assert repr(reply) == f\"<Response [{status}]> [{sys.argv[2]}]\", repr(reply)\n",
+      "evidence": {
+        "locator": "Request and Response Objects",
+        "path": "docs/user/advanced.rst",
+        "pattern": "^Request and (Response) Objects$",
+        "search_root": "docs/user"
+      },
+      "evidence_git_oid": "2ff0c7dfbf42e2010f10ae9771934bf809589cb8",
+      "path": "src/requests/models.py",
+      "reference": "Response",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "tag": "v2.32.5",
+      "upstream": "psf/requests"
+    },
+    "requests/status-alias": {
+      "alternate": "201",
+      "anchor": "",
+      "check": "\nimport doctest\nimport sys\nfrom pathlib import Path\n\nsrc = (Path.cwd() / \"src\").resolve()\nsys.path.insert(0, str(src))\nimport requests\nfrom requests import status_codes\n\nassert Path(requests.__file__).resolve().is_relative_to(src)\nalias, expected = sys.argv[1], int(sys.argv[2])\nfor name in (alias, alias.upper()):\n    assert requests.codes[name] == expected\n    assert getattr(requests.codes, name) == expected\nfor name, status in ((\"ok\", 200), (\"created\", 201), (\"accepted\", 202), (\"too_early\", 425)):\n    assert requests.codes[name] == status\nchecks = doctest.testmod(status_codes)\nassert checks.attempted > 0 and checks.failed == 0, checks\nprint(f\"{checks.attempted} upstream doctest examples passed; alias {alias}={expected}\")\n",
+      "evidence": {
+        "locator": "But, since our ``status_code`` for ``r`` was ``",
+        "path": "docs/user/quickstart.rst",
+        "pattern": "But,\\ since\\ our\\ ``status_code``\\ for\\ ``r``\\ was\\ ``(\\d+)``",
+        "search_root": "docs/user"
+      },
+      "evidence_git_oid": "3755d26239f1a3e23db5b33d7421d97f06546cf7",
+      "path": "src/requests/status_codes.py",
+      "reference": "200",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "tag": "v2.32.5",
+      "upstream": "psf/requests"
+    }
+  }
+}

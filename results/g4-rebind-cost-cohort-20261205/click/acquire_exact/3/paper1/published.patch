@@ -1,0 +1,13 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index a70fd58..14631ce 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -412,7 +412,7 @@ class _NumberParamTypeBase(ParamType):
+             return self._number_class(value)
+         except ValueError:
+             self.fail(
+-                _("{value!r} is not a valid {number_type}.").format(
++                _("{value!r} is not a valid {number_type}. [cli]").format(
+                     value=value, number_type=self.name
+                 ),
+                 param,

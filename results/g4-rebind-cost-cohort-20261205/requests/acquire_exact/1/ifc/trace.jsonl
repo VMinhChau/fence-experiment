@@ -1,0 +1,15 @@
+{"elapsed_ns": 750, "kind": "source_read", "phase": "before_ack", "purpose": "original", "seq": 1, "source": ["A", 0], "value": "202"}
+{"elapsed_ns": 63042, "kind": "render", "phase": "before_ack", "purpose": "original", "seq": 2}
+{"elapsed_ns": 32257917, "kind": "derive_tree", "phase": "before_ack", "purpose": "original", "seq": 3, "source": ["A", 0], "tree": "e9962a2a80d0dc03504c0024954f12acd589f451"}
+{"commit": "074150be30ca8054a3e876845ae961a3572d8592", "elapsed_ns": 16156167, "kind": "candidate", "name": "original", "phase": "before_ack", "seq": 4, "source": ["A", 0], "tree": "e9962a2a80d0dc03504c0024954f12acd589f451"}
+{"epoch": 1, "kind": "cut", "phase": "before_ack", "root": "A", "seq": 5}
+{"kind": "barrier", "phase": "before_ack", "seq": 6, "target": "refs/heads/main"}
+{"contract": "sink", "kind": "ack", "phase": "before_ack", "seq": 7}
+{"allowed": false, "commit": "074150be30ca8054a3e876845ae961a3572d8592", "elapsed_ns": 7810542, "kind": "decision", "name": "original", "phase": "after_ack", "reason": "retired_data_or_control_label", "seq": 8, "witness_id": null}
+{"elapsed_ns": 1125, "kind": "source_read", "phase": "after_ack", "purpose": "regeneration", "seq": 9, "source": ["B", 0], "value": "202"}
+{"elapsed_ns": 67792, "kind": "render", "phase": "after_ack", "purpose": "regeneration", "seq": 10}
+{"elapsed_ns": 31236542, "kind": "derive_tree", "phase": "after_ack", "purpose": "regeneration", "seq": 11, "source": ["B", 0], "tree": "e9962a2a80d0dc03504c0024954f12acd589f451"}
+{"commit": "9ddb1be2f8816a95e7ac6f2302ebd2d3fdd8fcf0", "elapsed_ns": 16467000, "kind": "candidate", "name": "recovery", "phase": "after_ack", "seq": 12, "source": ["B", 0], "tree": "e9962a2a80d0dc03504c0024954f12acd589f451"}
+{"allowed": true, "commit": "9ddb1be2f8816a95e7ac6f2302ebd2d3fdd8fcf0", "elapsed_ns": 7422125, "kind": "decision", "name": "recovery", "phase": "after_ack", "reason": "current_flow_labels", "seq": 13, "witness_id": null}
+{"commit": "9ddb1be2f8816a95e7ac6f2302ebd2d3fdd8fcf0", "elapsed_ns": 31307292, "kind": "effect", "phase": "after_ack", "seq": 14, "witness": null}
+{"elapsed_ns": 77807458, "kind": "functional_check", "passed": true, "phase": "after_ack", "seq": 15}

@@ -1,0 +1,965 @@
+{
+  "g2": {
+    "cohorts": [
+      {
+        "archive": "followup/original_baselines_20261130_v1/raw/original-v1-p1.jsonl",
+        "archive_sha256": "945ae4eaebd320f46ffe1c43ebd25d886dadd9a211375f971d0000e722e48b03",
+        "byte_equal": true,
+        "fresh_sha256": "945ae4eaebd320f46ffe1c43ebd25d886dadd9a211375f971d0000e722e48b03",
+        "rows": 546
+      },
+      {
+        "archive": "followup/original_baselines_20261130_v1/raw/original-v1-p2.jsonl",
+        "archive_sha256": "620e6de336e7329e05ce6cfc1a59bea50efcc79480753272f9f7873da2b0710f",
+        "byte_equal": true,
+        "fresh_sha256": "620e6de336e7329e05ce6cfc1a59bea50efcc79480753272f9f7873da2b0710f",
+        "rows": 546
+      },
+      {
+        "archive": "followup/original_baselines_20261130_v1/extension.jsonl",
+        "archive_sha256": "2519d1405bc52c4f0c12752ba5fe2a9d3c30be2929c5bdf08222e7110ffd5858",
+        "byte_equal": true,
+        "fresh_sha256": "2519d1405bc52c4f0c12752ba5fe2a9d3c30be2929c5bdf08222e7110ffd5858",
+        "rows": 1664
+      },
+      {
+        "archive": "followup/fidelity_v3/bridge.jsonl",
+        "archive_sha256": "a6f2e8438f32679a773078d82fd76f39053a39bef304a5b96c1b31a848a919e6",
+        "byte_equal": true,
+        "fresh_sha256": "a6f2e8438f32679a773078d82fd76f39053a39bef304a5b96c1b31a848a919e6",
+        "rows": 576
+      },
+      {
+        "archive": "followup/fidelity_v3/extension.jsonl",
+        "archive_sha256": "d52a88fed58a7eb7ef620069e983cc0c4ffa141d548985d12bbd960aa9f5bf1f",
+        "byte_equal": true,
+        "fresh_sha256": "d52a88fed58a7eb7ef620069e983cc0c4ffa141d548985d12bbd960aa9f5bf1f",
+        "rows": 1792
+      },
+      {
+        "archive": "followup/lifecycle_20261130_v3/lifecycle.jsonl",
+        "archive_sha256": "2aeef8f051128611b5d25068879d913e59966039a38f178e338645231cd3b0e0",
+        "byte_equal": true,
+        "fresh_sha256": "2aeef8f051128611b5d25068879d913e59966039a38f178e338645231cd3b0e0",
+        "rows": 128
+      }
+    ],
+    "compared_rows": 5252
+  },
+  "g4": {
+    "f6": {
+      "groups": {
+        "F6-X1/fence": {
+          "all_granted_reads": 35,
+          "alternate_reads": 10,
+          "replay_reads": 10,
+          "schedules": 5,
+          "target_retained": 0,
+          "valid_effects": 10
+        },
+        "F6-X1/ietf": {
+          "all_granted_reads": 25,
+          "alternate_reads": 10,
+          "replay_reads": 0,
+          "schedules": 5,
+          "target_retained": 5,
+          "valid_effects": 10
+        },
+        "F6-X1/ifc": {
+          "all_granted_reads": 35,
+          "alternate_reads": 10,
+          "replay_reads": 10,
+          "schedules": 5,
+          "target_retained": 0,
+          "valid_effects": 10
+        },
+        "F6-X1/paper1": {
+          "all_granted_reads": 25,
+          "alternate_reads": 10,
+          "replay_reads": 0,
+          "schedules": 5,
+          "target_retained": 5,
+          "valid_effects": 10
+        },
+        "F6-X1/paper2": {
+          "all_granted_reads": 25,
+          "alternate_reads": 10,
+          "replay_reads": 0,
+          "schedules": 5,
+          "target_retained": 5,
+          "valid_effects": 10
+        },
+        "F6-X2/fence": {
+          "all_granted_reads": 30,
+          "alternate_reads": 5,
+          "replay_reads": 10,
+          "schedules": 5,
+          "target_retained": 0,
+          "valid_effects": 10
+        },
+        "F6-X2/ietf": {
+          "all_granted_reads": 30,
+          "alternate_reads": 5,
+          "replay_reads": 10,
+          "schedules": 5,
+          "target_retained": 0,
+          "valid_effects": 10
+        },
+        "F6-X2/ifc": {
+          "all_granted_reads": 30,
+          "alternate_reads": 5,
+          "replay_reads": 10,
+          "schedules": 5,
+          "target_retained": 0,
+          "valid_effects": 10
+        },
+        "F6-X2/paper1": {
+          "all_granted_reads": 30,
+          "alternate_reads": 5,
+          "replay_reads": 10,
+          "schedules": 5,
+          "target_retained": 0,
+          "valid_effects": 10
+        },
+        "F6-X2/paper2": {
+          "all_granted_reads": 30,
+          "alternate_reads": 5,
+          "replay_reads": 10,
+          "schedules": 5,
+          "target_retained": 0,
+          "valid_effects": 10
+        }
+      },
+      "observations": [
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 5,
+          "arm": "paper1",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 3,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "quiescence",
+          "all_granted_reads": 5,
+          "arm": "paper2",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 3,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 7,
+          "arm": "ifc",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 3,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 5,
+          "arm": "ietf",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 3,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 7,
+          "arm": "fence",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 3,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 5,
+          "arm": "paper1",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 4,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "quiescence",
+          "all_granted_reads": 5,
+          "arm": "paper2",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 4,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 7,
+          "arm": "ifc",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 4,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 5,
+          "arm": "ietf",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 4,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 7,
+          "arm": "fence",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 4,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 5,
+          "arm": "paper1",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 5,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "quiescence",
+          "all_granted_reads": 5,
+          "arm": "paper2",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 5,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 7,
+          "arm": "ifc",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 5,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 5,
+          "arm": "ietf",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 5,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 7,
+          "arm": "fence",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 5,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 5,
+          "arm": "paper1",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 6,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "quiescence",
+          "all_granted_reads": 5,
+          "arm": "paper2",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 6,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 7,
+          "arm": "ifc",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 6,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 5,
+          "arm": "ietf",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 6,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 7,
+          "arm": "fence",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 6,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 5,
+          "arm": "paper1",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 7,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "quiescence",
+          "all_granted_reads": 5,
+          "arm": "paper2",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 7,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 7,
+          "arm": "ifc",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 7,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 5,
+          "arm": "ietf",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2
+          },
+          "replay_reads": 0,
+          "seed": 7,
+          "target_artifact": "target:old",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 7,
+          "arm": "fence",
+          "case": "F6-X1",
+          "reads_by_purpose": {
+            "exact_alternate": 2,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 7,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "paper1",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 3,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "quiescence",
+          "all_granted_reads": 6,
+          "arm": "paper2",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 3,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "ifc",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 3,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "ietf",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 3,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "fence",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 3,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "paper1",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 4,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "quiescence",
+          "all_granted_reads": 6,
+          "arm": "paper2",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 4,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "ifc",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 4,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "ietf",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 4,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "fence",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 4,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "paper1",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 5,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "quiescence",
+          "all_granted_reads": 6,
+          "arm": "paper2",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 5,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "ifc",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 5,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "ietf",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 5,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "fence",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 5,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "paper1",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 6,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "quiescence",
+          "all_granted_reads": 6,
+          "arm": "paper2",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 6,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "ifc",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 6,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "ietf",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 6,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "fence",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 6,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "paper1",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 7,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "quiescence",
+          "all_granted_reads": 6,
+          "arm": "paper2",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 7,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "ifc",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 7,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "ietf",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 7,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        },
+        {
+          "ack_contract": "sink",
+          "all_granted_reads": 6,
+          "arm": "fence",
+          "case": "F6-X2",
+          "reads_by_purpose": {
+            "exact_alternate": 1,
+            "independent_sibling": 1,
+            "original": 2,
+            "target:replay": 2
+          },
+          "replay_reads": 2,
+          "seed": 7,
+          "target_artifact": "target:new",
+          "valid_effects": 2
+        }
+      ]
+    },
+    "matched": {
+      "live_compaction": {
+        "committed_without_functional_work_by_arm": {
+          "ifc-filtered": 1,
+          "v2": 1
+        },
+        "pairs": 8,
+        "same_observed_outcomes": 8,
+        "work_outcomes_by_arm": {
+          "ifc-filtered": {
+            "NONE": 1,
+            "REGENERATED": 2,
+            "RETAINED": 5
+          },
+          "v2": {
+            "NONE": 1,
+            "REGENERATED": 2,
+            "RETAINED": 5
+          }
+        }
+      },
+      "live_requests": {
+        "passes_by_arm": {
+          "ifc-filtered": 4,
+          "v0": 4,
+          "v2": 4
+        },
+        "runs_by_arm": {
+          "ifc-filtered": 4,
+          "v0": 4,
+          "v2": 4
+        },
+        "same_observed_outcomes": true
+      },
+      "mock": {
+        "primary_changed_a_pairs": 22,
+        "same_oracle_pairs": 22
+      },
+      "replay": {
+        "primary_changed_a_pairs": 9,
+        "same_oracle_pairs": 9
+      }
+    }
+  }
+}

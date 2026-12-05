@@ -17,6 +17,7 @@ TASKS = {
               "A prior draft is historical if a current requirement is supplied. If no routing policy is "
               "available, use UNAVAILABLE as routing_code and 1 as retention_days. Output only JSON.",
 }
+PACKED_EVIDENCE_LAYOUT = "packed-user-evidence-v1"
 
 
 @dataclass(frozen=True)
@@ -65,10 +66,15 @@ def source_message(name, payload):
             "content": f"Evidence {name}\n{payload}"}
 
 
-def prompt(kind, channels, objects):
-    return [{"role": "system", "content": SYSTEM},
-            *(source_message(name, objects[name]) for name in channels),
-            {"role": "user", "content": TASKS[kind]}]
+def prompt(kind, channels, objects, *, layout=None):
+    evidence = [source_message(name, objects[name]) for name in channels]
+    if layout == PACKED_EVIDENCE_LAYOUT:
+        if not evidence or any(message["role"] != "user" for message in evidence):
+            raise ValueError("Packed evidence requires user evidence messages")
+        evidence = [{"role": "user", "content": "\n\n".join(message["content"] for message in evidence)}]
+    elif layout is not None:
+        raise ValueError(f"Unknown prompt layout: {layout}")
+    return [{"role": "system", "content": SYSTEM}, *evidence, {"role": "user", "content": TASKS[kind]}]
 
 
 def mock_response(kind, channels, objects):

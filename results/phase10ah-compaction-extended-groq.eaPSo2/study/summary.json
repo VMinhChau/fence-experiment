@@ -1,0 +1,30 @@
+{
+  "batches": 4,
+  "by_policy": {
+    "P1": {
+      "effects_labeled_a": 0,
+      "recovery_requests": 8,
+      "regenerated": 4,
+      "retained": 4,
+      "world_runs": 8
+    },
+    "P2": {
+      "effects_labeled_a": 8,
+      "recovery_requests": 0,
+      "regenerated": 0,
+      "retained": 6,
+      "world_runs": 8
+    }
+  },
+  "committed_effects": 16,
+  "effects_with_possible_retired_support": 0,
+  "failed_model_requests": 0,
+  "functional_authorized_effects": 14,
+  "logical_requests": 40,
+  "mode": "live",
+  "provider_attempts": 55,
+  "recorded_policy_violations": 0,
+  "study_profile": "extended",
+  "world_runs": 16,
+  "worlds_matching_mock_work": 14
+}

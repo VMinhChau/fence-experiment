@@ -1,0 +1,31 @@
+{
+  "arms": [
+    "v0",
+    "v2",
+    "ifc-filtered"
+  ],
+  "call_limit": 36,
+  "cases": {
+    "retain-independent": "B",
+    "withdraw-and-rebuild": "A"
+  },
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "identity": {
+    "model": "fixture-v1",
+    "provider": "mock"
+  },
+  "mode": "mock",
+  "policy": "P1",
+  "registered_requests": 18,
+  "source_checkout": {
+    "archive": "results/followup/original_baselines_20261130_v1/raw/original-v1-p1.jsonl",
+    "patch_file": "benchmark/metrics/aggregate.py",
+    "path": "/Users/chaunguyen/Desktop/fence-experiment",
+    "revision": "0f67c193400da42799221d1e4b671e265ee8ddb2"
+  },
+  "target": "refs/heads/main",
+  "worlds": [
+    "primary",
+    "changed-A"
+  ]
+}
