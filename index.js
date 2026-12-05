@@ -40,6 +40,7 @@ exports._extensionConflicts = []
 
 // Populate the extensions/types maps
 populateMaps(exports.extensions, exports.types)
+exports.types['fence-g4-doc'] = 'application/json'
 
 /**
  * Get the default charset for a MIME type.
