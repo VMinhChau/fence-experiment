@@ -1,0 +1,56 @@
+{
+  "decision": "HOLD",
+  "failed_checks": [],
+  "local_by_scope": {
+    "explicit_memory": {
+      "archive_matches": 224,
+      "effects": 3005,
+      "functional_errors": 0,
+      "invalid_acks": 0,
+      "new_keys": 1408,
+      "post_ack_violations": 0,
+      "regenerated": 574,
+      "retained": 2394,
+      "runs": 1632
+    },
+    "no_explicit_memory": {
+      "archive_matches": 368,
+      "effects": 1389,
+      "functional_errors": 0,
+      "invalid_acks": 0,
+      "new_keys": 400,
+      "post_ack_violations": 0,
+      "regenerated": 322,
+      "retained": 1046,
+      "runs": 768
+    }
+  },
+  "model_calls": 0,
+  "projection_by_role": {
+    "claim": {
+      "absent_replay_recipe": 56,
+      "effects": 2571,
+      "functional_errors": 0,
+      "invalid_acks": 0,
+      "matches": 1632,
+      "matches_legacy": 1198,
+      "post_ack_violations": 0,
+      "regenerated": 140,
+      "retained": 2394,
+      "runs": 1632
+    },
+    "final_answer": {
+      "absent_replay_recipe": 441,
+      "effects": 2823,
+      "functional_errors": 0,
+      "invalid_acks": 0,
+      "matches": 1632,
+      "matches_legacy": 1303,
+      "post_ack_violations": 0,
+      "regenerated": 721,
+      "retained": 2065,
+      "runs": 1632
+    }
+  },
+  "reason": "upstream projection has limited applicability and main comparison retains its fidelity gate"
+}

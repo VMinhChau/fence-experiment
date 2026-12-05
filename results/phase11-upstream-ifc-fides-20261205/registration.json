@@ -1,0 +1,95 @@
+{
+  "model_calls": 0,
+  "notebook_revision": "669c046c4adbc56ee49c9672fdd30c54937ea062",
+  "notebook_sha256": "1772a3b8604f874974e06c47d2e2e1ebd268f7de6c11a5545f7187f75c35a19c",
+  "phases": {
+    "after_cut": [
+      [
+        [
+          "A",
+          0
+        ],
+        [
+          "B",
+          0
+        ]
+      ],
+      [
+        [
+          "B",
+          0
+        ]
+      ]
+    ],
+    "after_rotation": [
+      [
+        [
+          "A",
+          0
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          0
+        ]
+      ],
+      [
+        [
+          "A",
+          1
+        ],
+        [
+          "B",
+          0
+        ]
+      ]
+    ],
+    "before_cut": [
+      [
+        [
+          "A",
+          0
+        ],
+        [
+          "B",
+          0
+        ]
+      ],
+      [
+        [
+          "A",
+          0
+        ],
+        [
+          "B",
+          0
+        ]
+      ]
+    ]
+  },
+  "policies": {
+    "P1": [
+      "P1",
+      false
+    ],
+    "P2_continue_A": [
+      "P2",
+      true
+    ],
+    "P2_without_continuation": [
+      "P2",
+      false
+    ]
+  },
+  "projection": "local epoch permissions supplied to the FIDES lattice or destination principal set",
+  "scope": "per-item filter and join on two explicit synthetic channels",
+  "sdk_revision": "567e4d458b59b83ac9b19088a43a2853094c6df1",
+  "sdk_sha256": "afed32374786889539e06594aa618c6aa8b9f39db5334f39ec9aa29df15d4160",
+  "stages": [
+    "original",
+    "recovery"
+  ]
+}

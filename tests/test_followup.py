@@ -3,6 +3,7 @@ from dataclasses import replace
 
 from benchmark.baselines.adapters import ProtectedDisclosure, RootQuiescence, TypedCommitGate
 from benchmark.followup.analysis import context_score, f6_original_policy_recheck
+from benchmark.followup.coverage import COVERAGE_CASES
 from benchmark.followup.formal_boundary import run
 from benchmark.followup.lifecycle import LIFECYCLE_CASES
 from benchmark.followup.suite import FIXTURES, record_run
@@ -66,6 +67,29 @@ class LifecycleChecks(unittest.TestCase):
         self.assertEqual(crash["checkpoint"]["recorded_reads"], [["A", 0], ["C", 0]])
         self.assertIn("target", trace["oracle"].regenerated)
         self.assertIn("sibling", trace["oracle"].retained)
+
+
+class CoverageChecks(unittest.TestCase):
+    def run_case(self, scenario, policy, mechanism):
+        plan = next(plan for plan in COVERAGE_CASES if plan.scenario == scenario)
+        return record_run(plan, 3, policy, mechanism, "coverage", profile="original-v1")
+
+    def test_continued_use_applies_to_the_rotated_d_root(self):
+        strict, strict_trace = self.run_case("F7-X3", "P1", "fence")
+        continued, continued_trace = self.run_case("F7-X3", "P2", "fence")
+        self.assertIn("target", strict_trace["oracle"].regenerated)
+        self.assertIn("target", continued_trace["oracle"].retained)
+        self.assertEqual(continued["replay_source_reads"], 0)
+        self.assertEqual(strict["ack"], "VALID")
+        self.assertFalse(continued["post_ack_violation"])
+
+    def test_no_replay_requires_an_exact_live_alternative_to_preserve_the_target(self):
+        _, conservative = self.run_case("F4-X4", "P1", "ifc")
+        _, rebind = self.run_case("F4-X4", "P1", "paper1")
+        self.assertIsNone(conservative["gold"].units["target"].replay)
+        self.assertIn("target", conservative["oracle"].unnecessary_invalidation)
+        self.assertIn("target", rebind["oracle"].retained)
+        self.assertEqual(rebind["oracle"].regenerated, [])
 
 
 class UpstreamProfileChecks(unittest.TestCase):

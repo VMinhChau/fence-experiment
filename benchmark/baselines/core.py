@@ -27,6 +27,9 @@ class Adapter:
     def configure_release(self, targets):
         pass
 
+    def configure_readers(self, source_readers, value_readers):
+        """Expose registered reader metadata to adapters that implement this contract."""
+
     def observe_read(self, atom, value, agent):
         pass
 

@@ -1,0 +1,30 @@
+{
+  "by_role": {
+    "claim": {
+      "effects": 100,
+      "matches": 64,
+      "matches_legacy": 50,
+      "pairs": 64,
+      "replay_attempts": 0,
+      "replayed_targets": 0,
+      "retained_targets": 36,
+      "unavailable_targets": 28
+    },
+    "final_answer": {
+      "effects": 100,
+      "matches": 64,
+      "matches_legacy": 50,
+      "pairs": 64,
+      "replay_attempts": 42,
+      "replayed_targets": 14,
+      "retained_targets": 22,
+      "unavailable_targets": 28
+    }
+  },
+  "decision": "HOLD",
+  "legacy_runs": 64,
+  "mismatches": [],
+  "model_calls": 0,
+  "native_release_runs": 128,
+  "reason": "pilot roles and replay behavior need a shared main workload contract"
+}

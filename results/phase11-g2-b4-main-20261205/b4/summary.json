@@ -1,0 +1,297 @@
+{
+  "controls": [
+    {
+      "after": {
+        "foreign_key_errors": [],
+        "head": 0,
+        "versions": [
+          {
+            "active": {},
+            "version": null
+          }
+        ]
+      },
+      "before": {
+        "foreign_key_errors": [],
+        "head": 2,
+        "versions": [
+          {
+            "active": {},
+            "version": null
+          },
+          {
+            "active": {
+              "one": "v0"
+            },
+            "version": "v0"
+          },
+          {
+            "active": {
+              "one": "v0",
+              "two": "v1"
+            },
+            "version": "v1"
+          }
+        ]
+      },
+      "expected_head": 0,
+      "expected_map": {},
+      "next_write_matches": true,
+      "pass": true,
+      "scenario": "empty-preimage"
+    },
+    {
+      "after": {
+        "foreign_key_errors": [],
+        "head": 1,
+        "versions": [
+          {
+            "active": {},
+            "version": null
+          },
+          {
+            "active": {
+              "one": "v0"
+            },
+            "version": "v0"
+          }
+        ]
+      },
+      "before": {
+        "foreign_key_errors": [],
+        "head": 3,
+        "versions": [
+          {
+            "active": {},
+            "version": null
+          },
+          {
+            "active": {
+              "one": "v0"
+            },
+            "version": "v0"
+          },
+          {
+            "active": {
+              "one": "v1"
+            },
+            "version": "v1"
+          },
+          {
+            "active": {
+              "one": "v1",
+              "two": "v2"
+            },
+            "version": "v2"
+          }
+        ]
+      },
+      "expected_head": 1,
+      "expected_map": {
+        "one": "v0"
+      },
+      "next_write_matches": true,
+      "pass": true,
+      "scenario": "overwrite-and-insert"
+    },
+    {
+      "after": {
+        "foreign_key_errors": [],
+        "head": 2,
+        "versions": [
+          {
+            "active": {},
+            "version": null
+          },
+          {
+            "active": {
+              "one": "v0"
+            },
+            "version": "v0"
+          },
+          {
+            "active": {
+              "one": "v0",
+              "two": "v1"
+            },
+            "version": "v1"
+          }
+        ]
+      },
+      "before": {
+        "foreign_key_errors": [],
+        "head": 4,
+        "versions": [
+          {
+            "active": {},
+            "version": null
+          },
+          {
+            "active": {
+              "one": "v0"
+            },
+            "version": "v0"
+          },
+          {
+            "active": {
+              "one": "v0",
+              "two": "v1"
+            },
+            "version": "v1"
+          },
+          {
+            "active": {
+              "one": "v0",
+              "two": "v2"
+            },
+            "version": "v2"
+          },
+          {
+            "active": {
+              "one": "v3",
+              "two": "v2"
+            },
+            "version": "v3"
+          }
+        ]
+      },
+      "expected_head": 2,
+      "expected_map": {
+        "one": "v0",
+        "two": "v1"
+      },
+      "next_write_matches": true,
+      "pass": true,
+      "scenario": "preserve-prefix"
+    },
+    {
+      "after": {
+        "foreign_key_errors": [],
+        "head": 1,
+        "versions": [
+          {
+            "active": {},
+            "version": null
+          },
+          {
+            "active": {
+              "one": "v0"
+            },
+            "version": "v0"
+          }
+        ]
+      },
+      "before": {
+        "foreign_key_errors": [],
+        "head": 4,
+        "versions": [
+          {
+            "active": {},
+            "version": null
+          },
+          {
+            "active": {
+              "one": "v0"
+            },
+            "version": "v0"
+          },
+          {
+            "active": {
+              "one": "v1"
+            },
+            "version": "v1"
+          },
+          {
+            "active": {
+              "one": "v2"
+            },
+            "version": "v2"
+          },
+          {
+            "active": {
+              "one": "v2",
+              "two": "v3"
+            },
+            "version": "v3"
+          }
+        ]
+      },
+      "expected_head": 1,
+      "expected_map": {
+        "one": "v0"
+      },
+      "next_write_matches": true,
+      "pass": true,
+      "scenario": "repeated-overwrite"
+    },
+    {
+      "after": {
+        "foreign_key_errors": [],
+        "head": 2,
+        "versions": [
+          {
+            "active": {},
+            "version": null
+          },
+          {
+            "active": {
+              "one": "v0"
+            },
+            "version": "v0"
+          },
+          {
+            "active": {
+              "one": "v0",
+              "two": "v1"
+            },
+            "version": "v1"
+          }
+        ]
+      },
+      "before": {
+        "foreign_key_errors": [],
+        "head": 2,
+        "versions": [
+          {
+            "active": {},
+            "version": null
+          },
+          {
+            "active": {
+              "one": "v0"
+            },
+            "version": "v0"
+          },
+          {
+            "active": {
+              "one": "v0",
+              "two": "v1"
+            },
+            "version": "v1"
+          }
+        ]
+      },
+      "expected_head": 2,
+      "expected_map": {
+        "one": "v0",
+        "two": "v1"
+      },
+      "next_write_matches": true,
+      "pass": true,
+      "scenario": "no-matching-update"
+    }
+  ],
+  "decision": "CALIBRATED_MAIN_PROFILE",
+  "failed_checks": [],
+  "model_calls": 0,
+  "totals": {
+    "archived_matches": 592,
+    "effects": 4688,
+    "equal_pairs": 2400,
+    "memory_writes": 1648,
+    "pairs": 2400,
+    "persisted_matches": 2400,
+    "post_ack_violation_runs": 979,
+    "restores": 858
+  }
+}

@@ -98,7 +98,9 @@ Giai đoạn 10A đánh giá V0, hai chế độ V1 và V2 trên C1–C9. L1–L
 
 ## 7. Quyết định mở rộng — Giai đoạn 11
 
-**HOLD.** G1 và G3 có bằng chứng trong phạm vi tuần tự tổng hợp và các biên ACK đã khai báo. G2 có bằng chứng theo adapter đã kiểm thử, với các giới hạn ở mục 3. G4 vẫn mở. Trước khi chạy đủ quy mô, kiểm tra:
+**G2 `GO` cho so sánh mô tả cục bộ 150 ca.** Phạm vi dùng 13 adapter đã đăng ký và hiệu chỉnh trên sổ phát hành tổng hợp, 1.200 tổ hợp ca–lịch và hai chính sách P1/P2. Kết quả được gắn với phiên bản adapter và hợp đồng ACK đã ghi. So sánh đại diện cho hệ thống upstream giữ `HOLD`. G4 đã xác định được điều kiện cần phân tầng khi đo chi phí chứng cứ trên Git. [Quyết định và số liệu](reports/expansion_gate_audit.md#phase11-local-full-scope) · [Lệnh tái lập](RUNBOOK.md#reproduce-phase11-local-full)
+
+Trước khi chạy đủ quy mô, kiểm tra:
 
 - **G1** — Oracle độc lập đã xác thực trong phạm vi đề xuất.
 - **G2** — Độ trung thực của cơ chế vượt các kiểm thử đối chiếu áp dụng được.
@@ -106,6 +108,44 @@ Giai đoạn 10A đánh giá V0, hai chế độ V1 và V2 trên C1–C9. L1–L
 - **G4** — Pilot cho thấy câu hỏi và bằng chứng đủ để biện minh cho mở rộng.
 
 Kiểm chứng 05/12/2026 chạy lại 103 test và đối chiếu 5.252 bản ghi khớp bản lưu. G2 đạt trong phạm vi các adapter cục bộ đã kiểm. Cohort G4 trên Requests, Click và Packaging đạt 54/54 lượt. Cohort mở rộng dùng nguồn Git đã ghim đạt 162/162 trên sáu tác vụ. B9 giữ đúng SHA khi chứng cứ khớp, còn B11 tái dùng cây B đã xác minh đạt thời gian gần B9 trong điều kiện có cache. Độ bao phủ của benchmark đầy đủ và đối chiếu upstream vẫn mở. [Kết quả và phạm vi](reports/expansion_gate_audit.md#g4--chứng-cứ-đọc-trực-tiếp-từ-git)
+
+Cohort downstream đạt 144/144 lượt. Khi có cây khớp và CI gắn SHA, B9 giữ lại biên nhận test trong 12/12 lượt. B11 tái dùng cây tạo SHA mới và phải chạy lại test 12/12. Khi CI được phép tái dùng biên nhận theo cây và cùng ngữ cảnh test, cả hai đều tránh chạy lại. Đăng ký kiểu ràng buộc này khi đo công downstream ở bộ mở rộng. [Chi phí downstream](reports/expansion_gate_audit.md#g4-sha-ci-results)
+
+Sáu ca F5–F7 bổ sung đã chạy với 13 adapter, tám lịch mỗi ca và P1/P2. Tất cả 1.248 lượt có ACK hợp lệ theo biên đã đăng ký và 0 lỗi chức năng. Báo sáu ca và 48 lịch này riêng với pilot đóng băng. [Kiểm thử độ bao phủ](reports/expansion_gate_audit.md#phase11-f5-f7-coverage)
+
+Đợt bổ sung F1–F7 tiếp theo có 14 ca mới và 112 tổ hợp ca–lịch đã chạy qua 13 cơ chế với P1/P2. Bản ghi và trace tái lập khớp từng byte. Danh mục ứng viên hiện đã chạy đạt 37/150 ca và 260/1.200 tổ hợp ca–lịch khi tính gộp hai đợt bổ sung. Mẫu số pilot đóng băng là 17 ca và 100 lịch. [Đợt bổ sung F1–F7](reports/expansion_gate_audit.md#phase11-coverage-wave2)
+
+Đợt kiểm chứng trước khi mở rộng đã bổ sung bốn lịch mỗi ca cho chín ca pilot F5–F7 và 24 phép thử CTX xác định. Danh mục có **37/150 ca, 296/1.200 tổ hợp ca–lịch và 30/30 phép thử CTX riêng**. Đối chiếu mã tác giả B5 phát hiện khác biệt ở chế độ lọc độ tin cậy và quyết định chạy lại câu trả lời cuối. `benchmark.runner --suite full` giữ `HOLD`. Còn **113 ca cơ sở × tám lịch** và đối chiếu upstream áp dụng được cho B4–B7, B9, B10 và B12. [Kiểm chứng trước mở rộng](reports/expansion_gate_audit.md#phase11-qualification)
+
+Đã đăng ký thêm **113 ca × tám lịch**, đưa danh mục sổ phát hành tổng hợp lên **150 ca và 1.200 tổ hợp ca–lịch**. FENCE đã chạy kiểm chứng 904 tổ hợp mới dưới P1/P2, với ACK, lịch, sự kiện đặc trưng và oracle hiệu ứng khớp trong **1.808/1.808 lượt**. Độ bao phủ đã chạy qua cả 13 cơ chế vẫn ở **296/1.200 tổ hợp**. B5 có phép đối chiếu mới tại biên lập kế hoạch sửa lỗi, khớp 72/72 hành động với mã tác giả trên các đồ thị được gán kiểu. Việc ánh xạ các vai trò này vào workload so sánh và các đối chiếu G2 còn thiếu giữ benchmark đầy đủ ở `HOLD`. [Bằng chứng và tái lập](reports/expansion_gate_audit.md#phase11-catalog-validation)
+
+Kiểm kê từng khóa ca–lịch–chính sách–cơ chế xác nhận **9.504/31.200 lượt chính đã có**, còn **21.696 lượt** của 12 cơ chế trên 904 tổ hợp đã chạy FENCE. 780 lượt CTX thuộc mẫu số riêng. Các phép kiểm B4/B6 và B9/B10/B12 mới xác nhận từng thành phần cục bộ. Đối chiếu trực tiếp CaMeL xác nhận B7 thiếu biểu diễn điều kiện quyền đọc theo dữ liệu. Artifact B9 vẫn trả HTTP 401. Quyết định toàn bộ giữ `HOLD` theo G2. [Kiểm kê trước mở rộng](reports/expansion_gate_audit.md#phase11-source-preflight)
+
+Đợt tiếp theo hoàn tất so sánh cục bộ trên **1.200 tổ hợp ca–lịch cho V0, B1, B2, B3, B8 và B11**. Có **18.544/31.200 lượt chính**, còn **12.656 lượt** của B4–B7, B9, B10 và B12. FENCE và B11 trùng 2.400/2.400 cặp theo bảy chỉ số quan sát. G2 của cả 13 cơ chế vẫn `HOLD`. B7 thử nghiệm khớp 10/10 phép kiểm quyền đọc CaMeL và còn cần xác định cách đưa metadata quyền đọc vào profile dùng chung. [Đợt tiếp tục G2 và kết quả](reports/expansion_gate_audit.md#phase11-g2-continuation)
+
+Đợt G2 tiếp theo đưa metadata quyền đọc vào workload chung của hai phiên bản B7 trên tám ca F1–F7. Oracle độc lập xác nhận 640 cặp dùng cùng đầu vào và B7 thử nghiệm giữ 868 hiệu ứng đủ quyền đọc trong phạm vi đó. B9 cục bộ khớp 2.048/2.048 phép đối chiếu hữu hạn theo quy tắc chứng cứ trọn bộ công bố ở CommitGate v2. Các lượt này kiểm chứng từng cơ chế, có mẫu số riêng với 31.200 lượt chính. Benchmark đầy đủ giữ `HOLD` trong khi đối chiếu upstream và việc đưa quyền đọc vào toàn bộ profile vẫn mở. [Kết quả G2](reports/expansion_gate_audit.md#phase11-g2-shared-readers-and-witnesses)
+
+Hồ sơ cấu hình cục bộ có B7 đã hiệu chỉnh ghi **20.352/31.200 lượt chính**. Bản B7 có quyền đọc chạy đủ 2.400 lượt trên danh mục chính, khớp 592/592 số liệu đã lưu. Còn **10.848 lượt** của B4, B5, B6, B9, B10 và B12 theo cấu hình này. B12 có đối chứng sink SQLite một đích đạt 9/9 phép kiểm qua mở lại cơ sở dữ liệu. Benchmark 13 cơ chế vẫn `HOLD` theo G2. [Hiệu chỉnh B7 và lưu bền B12](reports/expansion_gate_audit.md#phase11-g2-main-calibration)
+
+Đợt B12 tiếp theo gắn sink SQLite vào đường ghi hiệu ứng và rào chắn của runner chính. Có **2.400/2.400 cặp** khớp ledger, quyết định và trạng thái bền, trong đó **592/592** lượt khớp số liệu đã lưu. Cấu hình cục bộ có B7 và B12 đã hiệu chỉnh đạt **22.160/31.200 lượt chính**. Còn **9.040 lượt** của B4, B5, B6, B9 và B10. B12 mang nhãn `APPROXIMATION` cho một đích trực tuyến. Benchmark 13 cơ chế vẫn `HOLD` theo G2. [Kết quả và phạm vi B12](reports/expansion_gate_audit.md#phase11-g2-b12-main)
+
+Pilot B5 nối planner từ mã tác giả vào bước ghi hiệu ứng trên bốn ca F1, với **128/128 lượt** khớp kỳ vọng. Cách gán đầu ra là `claim` hoặc `final_answer` làm thay đổi quyết định giữ và chạy lại. B5 cần hợp đồng chung về vai trò đầu ra và công thức chạy lại trước khi tính thêm lượt vào ma trận chính. Benchmark 13 cơ chế vẫn `HOLD` ở 22.160/31.200 lượt. [Kết quả B5](reports/expansion_gate_audit.md#phase11-g2-b5-release)
+
+Đợt B5 tiếp theo kiểm chứng **1.056/1.056 lượt** F2/F6 ở cả hai vai trò đã đăng ký. Cấu hình chính của pilot dùng `claim` cho đầu ra phát hành độc lập và cấu hình độ nhạy dùng `final_answer`. Rà ma trận còn **48/150 ca thiếu nút bộ nhớ thượng nguồn**. Phạm vi áp dụng B5 trên các ca này còn mở, nên kiểm kê chính giữ 22.160/31.200 lượt và benchmark đầy đủ vẫn `HOLD`. [Kết quả F2/F6](reports/expansion_gate_audit.md#phase11-g2-b5-carriers)
+
+Đối chiếu B5 toàn danh mục đã chạy 2.400 lượt adapter cục bộ, khớp 592 lượt đã lưu. Phép ánh xạ planner khớp **3.264/3.264** kỳ vọng trên 102 ca có bộ nhớ nguồn và có kết quả khác adapter cục bộ. 48 ca thiếu bộ nhớ được đăng ký ngoài phạm vi planner. Các lượt B5 mới có bằng chứng cục bộ riêng, còn kiểm kê theo profile chính vẫn `HOLD` ở **22.160/31.200 lượt**. [Phạm vi B5](reports/expansion_gate_audit.md#phase11-g2-b5-applicability)
+
+B6 tích hợp map bộ nhớ lưu bền trong SQLite WAL, khớp ledger và quyết định ở **2.400/2.400 cặp**. Hai phép kiểm phục hồi khi giao dịch lỗi và từ chối ghi theo phiên bản cũ đều đạt. Ca đảo thứ tự đến cho thấy adapter vẫn thiếu bộ phân giải theo thời điểm khai báo của MemTxn. B6 giữ nhãn `APPROXIMATION`. Kiểm kê cục bộ đạt **23.968/31.200 lượt chính** và benchmark đầy đủ giữ `HOLD`. [Kết quả B6](reports/expansion_gate_audit.md#phase11-g2-b6-main)
+
+B4 có kho snapshot SQLite khớp quyết định và lịch sử ở **2.400/2.400 cặp**. Đối chứng độc lập xác nhận phiên bản được chọn bằng truy nguyên khi thu hồi và trạng thái sau phục hồi. B4 giữ nhãn `APPROXIMATION`, với chọn phiên bản từ ngôn ngữ tự nhiên nằm ngoài phép thử. Kiểm kê cục bộ đạt **25.776/31.200 lượt**, còn **5.424 lượt** của B5, B9 và B10 trong profile chính. Benchmark đầy đủ giữ `HOLD`. [Kết quả B4](reports/expansion_gate_audit.md#phase11-g2-b4-main)
+
+B10 lưu bền chứng cứ một kênh và khớp **2.400/2.400 cặp**, gồm 592 lượt đã lưu. Đối chứng thiếu chứng cứ xác nhận ACK bị giữ. B10 giữ nhãn `APPROXIMATION` trong cấu hình một kênh và một đích. Kiểm kê cục bộ đạt **27.584/31.200 lượt chính** và còn **3.616 lượt** của B5 và B9. Benchmark đầy đủ giữ `HOLD` theo G2. [Kết quả B10](reports/expansion_gate_audit.md#phase11-g2-b10-main)
+
+B9 kiểm chứng lại bộ chứng cứ tại điểm ghi SQLite và khớp **2.400/2.400 cặp**, gồm 592 lượt đã lưu. Kiểm kê profile chính đạt **29.392/31.200 lượt**. Ma trận quan sát cục bộ có **31.200/31.200 lượt** khi dùng B5 `original-v1` trên toàn danh mục với nhãn `APPROXIMATION`. Phần planner B5 đã kiểm trên 102 ca có nút bộ nhớ nguồn. Benchmark đầy đủ giữ `HOLD` theo G2. [Kết quả B9 và kiểm kê](reports/expansion_gate_audit.md#phase11-g2-b9-main)
+
+Đối chiếu trực tiếp bộ chọn chứng cứ trong snapshot CommitGate khớp **2.048/2.048 phép kiểm** và **2.400/2.400 lượt chính**. Phạm vi là bộ chọn tác giả trên trình phân giải và sink cục bộ của RevokeRace-SE. [Kết quả upstream B9](reports/expansion_gate_audit.md#phase11-g2-b9-upstream)
+
+Chốt phạm vi báo cáo G2 cho **31.200 lượt xác định** của 13 adapter cục bộ. B5 dùng `original-v1` cho toàn ma trận và phép đối chiếu planner trên 102 ca là bằng chứng thành phần. Các kết luận mô tả gồm số lượt vi phạm sau ACK, số đơn vị được giữ hoặc tái tạo, và số lần đọc lại nguồn trên cùng bộ ca. Các adapter `APPROXIMATION` được ghi phiên bản trong bảng tổng hợp. Kết luận tổng quát về các hệ thống upstream, triển khai thật và hiệu ứng ngữ nghĩa qua LLM giữ `HOLD`. [Phạm vi kết luận](reports/expansion_gate_audit.md#phase11-local-full-scope)
 
 Đánh giá lại Giai đoạn 9, các cổng S áp dụng và đóng góp trước khi mở rộng. Đăng ký giả thuyết, mẫu, tiêu chí loại trừ và cách xử lý phụ thuộc giữa lịch xen kẽ cùng ca và giữa ca cùng repo. Báo độ bất định và hạn chế kích thước mẫu. Một đóng góp benchmark có thể có giá trị dù tuyên bố cơ chế mạnh hơn gặp `NO-GO`. [Quyết định tính mới](reports/novelty_assessment.md)
 

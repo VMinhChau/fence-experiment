@@ -1,0 +1,85 @@
+{
+  "failed_checks": [],
+  "groups": {
+    "F1": {
+      "effects": 663,
+      "lost_eligible": 42,
+      "observed_family": 384,
+      "positive_controls": 384,
+      "regenerated": 168,
+      "retained": 486,
+      "runs": 384,
+      "valid_ack": 384,
+      "valid_effect_runs": 384
+    },
+    "F2": {
+      "effects": 606,
+      "lost_eligible": 28,
+      "observed_family": 352,
+      "positive_controls": 352,
+      "regenerated": 168,
+      "retained": 428,
+      "runs": 352,
+      "valid_ack": 352,
+      "valid_effect_runs": 352
+    },
+    "F3": {
+      "effects": 478,
+      "lost_eligible": 28,
+      "observed_family": 288,
+      "positive_controls": 288,
+      "regenerated": 112,
+      "retained": 356,
+      "runs": 288,
+      "valid_ack": 288,
+      "valid_effect_runs": 288
+    },
+    "F4": {
+      "effects": 442,
+      "lost_eligible": 28,
+      "observed_family": 256,
+      "positive_controls": 256,
+      "regenerated": 112,
+      "retained": 324,
+      "runs": 256,
+      "valid_ack": 256,
+      "valid_effect_runs": 256
+    },
+    "F5": {
+      "effects": 460,
+      "lost_eligible": 28,
+      "observed_family": 272,
+      "positive_controls": 272,
+      "regenerated": 112,
+      "retained": 340,
+      "runs": 272,
+      "valid_ack": 272,
+      "valid_effect_runs": 272
+    },
+    "F6": {
+      "effects": 296,
+      "lost_eligible": 56,
+      "observed_family": 176,
+      "positive_controls": 176,
+      "regenerated": 84,
+      "retained": 212,
+      "runs": 176,
+      "valid_ack": 176,
+      "valid_effect_runs": 176
+    },
+    "F7": {
+      "effects": 160,
+      "lost_eligible": 0,
+      "observed_family": 80,
+      "positive_controls": 80,
+      "regenerated": 49,
+      "retained": 111,
+      "runs": 80,
+      "valid_ack": 80,
+      "valid_effect_runs": 80
+    }
+  },
+  "model_calls": 0,
+  "new_base_cases": 113,
+  "new_scenario_schedules": 904
+}

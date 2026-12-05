@@ -1,0 +1,78 @@
+{
+  "case_schedule_pairs": 1200,
+  "main_cases": 150,
+  "mechanisms": {
+    "authority-enforcement": {
+      "ack": "source",
+      "fidelity": "APPROXIMATION",
+      "version": "b7-reader-aware-candidate-v1"
+    },
+    "chronomem": {
+      "ack": "sink",
+      "fidelity": "APPROXIMATION",
+      "version": "b4-snapshot-head-candidate-v1"
+    },
+    "dependency-rollback": {
+      "ack": "sink",
+      "fidelity": "APPROXIMATION",
+      "version": "b5-dependency-rollback-v1"
+    },
+    "epoch": {
+      "ack": "source",
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "fence": {
+      "ack": "sink",
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "ietf": {
+      "ack": "sink",
+      "fidelity": "APPROXIMATION",
+      "version": "b12-durable-online-sink-candidate-v1"
+    },
+    "ifc": {
+      "ack": "sink",
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "memtxn": {
+      "ack": "sink",
+      "fidelity": "APPROXIMATION",
+      "version": "b6-durable-active-map-candidate-v1"
+    },
+    "naive": {
+      "ack": "source",
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "paper1": {
+      "ack": "sink",
+      "fidelity": "APPROXIMATION",
+      "version": "b9-durable-direct-commit-candidate-v1"
+    },
+    "paper2": {
+      "ack": "quiescence",
+      "fidelity": "APPROXIMATION",
+      "version": "b10-durable-channel-candidate-v1"
+    },
+    "reset": {
+      "ack": "sink",
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "restart": {
+      "ack": "sink",
+      "fidelity": "REPRODUCED",
+      "version": "b3-per-agent-restart-v1"
+    }
+  },
+  "model_calls": 0,
+  "policies": [
+    "P1",
+    "P2"
+  ],
+  "preflight_summary_sha256": "593520926978a90eab0ed12a59c6edea6b66b9b7b181e483e3ea3ee6b286575b",
+  "scope": "synthetic-release-ledger"
+}

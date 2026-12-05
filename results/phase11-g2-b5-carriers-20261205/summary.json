@@ -1,0 +1,61 @@
+{
+  "by_family_and_role": {
+    "F2/claim": {
+      "absent_replay_recipe": 28,
+      "effects": 522,
+      "matches": 352,
+      "matches_legacy": 240,
+      "no_target": 182,
+      "regenerated_targets": 28,
+      "retained_targets": 142,
+      "runs": 352
+    },
+    "F2/final_answer": {
+      "absent_replay_recipe": 98,
+      "effects": 606,
+      "matches": 352,
+      "matches_legacy": 296,
+      "no_target": 98,
+      "regenerated_targets": 168,
+      "retained_targets": 86,
+      "runs": 352
+    },
+    "F6/claim": {
+      "absent_replay_recipe": 0,
+      "effects": 324,
+      "matches": 176,
+      "matches_legacy": 148,
+      "no_target": 28,
+      "regenerated_targets": 0,
+      "retained_targets": 148,
+      "runs": 176
+    },
+    "F6/final_answer": {
+      "absent_replay_recipe": 56,
+      "effects": 296,
+      "matches": 176,
+      "matches_legacy": 64,
+      "no_target": 56,
+      "regenerated_targets": 84,
+      "retained_targets": 36,
+      "runs": 176
+    }
+  },
+  "decision": "HOLD",
+  "legacy_runs": 528,
+  "main_cases_without_explicit_memory_ancestor": 48,
+  "mismatches": [],
+  "model_calls": 0,
+  "reason": "remaining main cases require a projection applicability rule and scoped controls",
+  "stage": "F2-F6-carrier-projection",
+  "totals": {
+    "absent_replay_recipe": 182,
+    "effects": 1748,
+    "matches": 1056,
+    "matches_legacy": 748,
+    "no_target": 364,
+    "regenerated_targets": 280,
+    "retained_targets": 412,
+    "runs": 1056
+  }
+}

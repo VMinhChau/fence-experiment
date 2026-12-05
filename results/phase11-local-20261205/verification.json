@@ -1,0 +1,954 @@
+{
+  "base_cases": 37,
+  "by_family": {
+    "F1": {
+      "case_schedules": 32,
+      "case_schedules_missing": 192,
+      "cases": {
+        "F1-X1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F1-X2": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F1-X3": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F1-X4": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cases_missing": 24
+    },
+    "F2": {
+      "case_schedules": 32,
+      "case_schedules_missing": 176,
+      "cases": {
+        "F2-X1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F2-X2": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F2-X3": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F2-X4": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cases_missing": 22
+    },
+    "F3": {
+      "case_schedules": 32,
+      "case_schedules_missing": 144,
+      "cases": {
+        "F3-X1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F3-X2": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F3-X3": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F3-X4": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cases_missing": 18
+    },
+    "F4": {
+      "case_schedules": 32,
+      "case_schedules_missing": 128,
+      "cases": {
+        "F4-X1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F4-X2": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F4-X3": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F4-X4": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cases_missing": 16
+    },
+    "F5": {
+      "case_schedules": 44,
+      "case_schedules_missing": 148,
+      "cases": {
+        "F5-01": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "F5-02": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "F5-03": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "F5-X1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F5-X2": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F5-X3": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F5-X4": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cases_missing": 17
+    },
+    "F6": {
+      "case_schedules": 44,
+      "case_schedules_missing": 100,
+      "cases": {
+        "F6-01": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "F6-02": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "F6-03": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "F6-X1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F6-X2": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F6-X3": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F6-X4": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cases_missing": 11
+    },
+    "F7": {
+      "case_schedules": 44,
+      "case_schedules_missing": 52,
+      "cases": {
+        "F7-01": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "F7-02": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "F7-03": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "F7-X1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F7-X2": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F7-X3": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "F7-X4": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "cases_missing": 5
+    }
+  },
+  "by_policy_and_ack_contract": {
+    "P1/quiescence": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 0,
+      "post_ack_violation": 0,
+      "regenerated": 92,
+      "replay_source_reads": 173,
+      "retained": 376,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P1/sink": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 407,
+      "post_ack_violation": 248,
+      "regenerated": 1073,
+      "replay_source_reads": 1825,
+      "retained": 2732,
+      "runs": 2340,
+      "unauthorized_pre_ack": 92,
+      "valid_ack": 2340
+    },
+    "P1/source": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 438,
+      "post_ack_violation": 373,
+      "regenerated": 0,
+      "replay_source_reads": 0,
+      "retained": 966,
+      "runs": 780,
+      "unauthorized_pre_ack": 114,
+      "valid_ack": 780
+    },
+    "P2/quiescence": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 0,
+      "post_ack_violation": 0,
+      "regenerated": 74,
+      "replay_source_reads": 148,
+      "retained": 398,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P2/sink": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 359,
+      "post_ack_violation": 200,
+      "regenerated": 967,
+      "replay_source_reads": 1670,
+      "retained": 2922,
+      "runs": 2340,
+      "unauthorized_pre_ack": 76,
+      "valid_ack": 2340
+    },
+    "P2/source": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 363,
+      "post_ack_violation": 304,
+      "regenerated": 0,
+      "replay_source_reads": 0,
+      "retained": 1053,
+      "runs": 780,
+      "unauthorized_pre_ack": 96,
+      "valid_ack": 780
+    }
+  },
+  "by_policy_and_mechanism": {
+    "P1/authority-enforcement": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 146,
+      "post_ack_violation": 113,
+      "regenerated": 0,
+      "replay_source_reads": 0,
+      "retained": 322,
+      "runs": 260,
+      "unauthorized_pre_ack": 34,
+      "valid_ack": 260
+    },
+    "P1/chronomem": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 113,
+      "post_ack_violation": 110,
+      "regenerated": 33,
+      "replay_source_reads": 66,
+      "retained": 322,
+      "runs": 260,
+      "unauthorized_pre_ack": 32,
+      "valid_ack": 260
+    },
+    "P1/dependency-rollback": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 0,
+      "post_ack_violation": 0,
+      "regenerated": 92,
+      "replay_source_reads": 173,
+      "retained": 376,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P1/epoch": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 146,
+      "post_ack_violation": 113,
+      "regenerated": 0,
+      "replay_source_reads": 0,
+      "retained": 322,
+      "runs": 260,
+      "unauthorized_pre_ack": 34,
+      "valid_ack": 260
+    },
+    "P1/fence": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 21,
+      "post_ack_violation": 0,
+      "regenerated": 125,
+      "replay_source_reads": 242,
+      "retained": 322,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P1/ietf": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 0,
+      "post_ack_violation": 0,
+      "regenerated": 92,
+      "replay_source_reads": 173,
+      "retained": 376,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P1/ifc": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 21,
+      "post_ack_violation": 0,
+      "regenerated": 125,
+      "replay_source_reads": 242,
+      "retained": 322,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P1/memtxn": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 110,
+      "post_ack_violation": 73,
+      "regenerated": 65,
+      "replay_source_reads": 134,
+      "retained": 293,
+      "runs": 260,
+      "unauthorized_pre_ack": 26,
+      "valid_ack": 260
+    },
+    "P1/naive": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 146,
+      "post_ack_violation": 147,
+      "regenerated": 0,
+      "replay_source_reads": 0,
+      "retained": 322,
+      "runs": 260,
+      "unauthorized_pre_ack": 46,
+      "valid_ack": 260
+    },
+    "P1/paper1": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 0,
+      "post_ack_violation": 0,
+      "regenerated": 92,
+      "replay_source_reads": 173,
+      "retained": 376,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P1/paper2": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 0,
+      "post_ack_violation": 0,
+      "regenerated": 92,
+      "replay_source_reads": 173,
+      "retained": 376,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P1/reset": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 56,
+      "post_ack_violation": 0,
+      "regenerated": 389,
+      "replay_source_reads": 506,
+      "retained": 23,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P1/restart": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 86,
+      "post_ack_violation": 65,
+      "regenerated": 60,
+      "replay_source_reads": 116,
+      "retained": 322,
+      "runs": 260,
+      "unauthorized_pre_ack": 34,
+      "valid_ack": 260
+    },
+    "P2/authority-enforcement": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 121,
+      "post_ack_violation": 90,
+      "regenerated": 0,
+      "replay_source_reads": 0,
+      "retained": 351,
+      "runs": 260,
+      "unauthorized_pre_ack": 28,
+      "valid_ack": 260
+    },
+    "P2/chronomem": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 88,
+      "post_ack_violation": 87,
+      "regenerated": 33,
+      "replay_source_reads": 66,
+      "retained": 351,
+      "runs": 260,
+      "unauthorized_pre_ack": 26,
+      "valid_ack": 260
+    },
+    "P2/dependency-rollback": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 0,
+      "post_ack_violation": 0,
+      "regenerated": 74,
+      "replay_source_reads": 148,
+      "retained": 398,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P2/epoch": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 121,
+      "post_ack_violation": 90,
+      "regenerated": 0,
+      "replay_source_reads": 0,
+      "retained": 351,
+      "runs": 260,
+      "unauthorized_pre_ack": 28,
+      "valid_ack": 260
+    },
+    "P2/fence": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 21,
+      "post_ack_violation": 0,
+      "regenerated": 100,
+      "replay_source_reads": 203,
+      "retained": 351,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P2/ietf": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 0,
+      "post_ack_violation": 0,
+      "regenerated": 74,
+      "replay_source_reads": 148,
+      "retained": 398,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P2/ifc": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 21,
+      "post_ack_violation": 0,
+      "regenerated": 100,
+      "replay_source_reads": 203,
+      "retained": 351,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P2/memtxn": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 98,
+      "post_ack_violation": 61,
+      "regenerated": 63,
+      "replay_source_reads": 132,
+      "retained": 311,
+      "runs": 260,
+      "unauthorized_pre_ack": 22,
+      "valid_ack": 260
+    },
+    "P2/naive": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 121,
+      "post_ack_violation": 124,
+      "regenerated": 0,
+      "replay_source_reads": 0,
+      "retained": 351,
+      "runs": 260,
+      "unauthorized_pre_ack": 40,
+      "valid_ack": 260
+    },
+    "P2/paper1": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 0,
+      "post_ack_violation": 0,
+      "regenerated": 74,
+      "replay_source_reads": 148,
+      "retained": 398,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P2/paper2": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 0,
+      "post_ack_violation": 0,
+      "regenerated": 74,
+      "replay_source_reads": 148,
+      "retained": 398,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P2/reset": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 60,
+      "post_ack_violation": 0,
+      "regenerated": 389,
+      "replay_source_reads": 506,
+      "retained": 23,
+      "runs": 260,
+      "unauthorized_pre_ack": 0,
+      "valid_ack": 260
+    },
+    "P2/restart": {
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "lost_eligible": 71,
+      "post_ack_violation": 52,
+      "regenerated": 60,
+      "replay_source_reads": 116,
+      "retained": 341,
+      "runs": 260,
+      "unauthorized_pre_ack": 28,
+      "valid_ack": 260
+    }
+  },
+  "case_schedules": 260,
+  "checks": [
+    {
+      "raw": "results/followup/original_baselines_20261130_v1/raw/original-v1-p1.jsonl",
+      "raw_sha256": "945ae4eaebd320f46ffe1c43ebd25d886dadd9a211375f971d0000e722e48b03",
+      "rows": 546,
+      "trace_records_byte_equal": 546
+    },
+    {
+      "raw": "results/followup/original_baselines_20261130_v1/raw/original-v1-p2.jsonl",
+      "raw_sha256": "620e6de336e7329e05ce6cfc1a59bea50efcc79480753272f9f7873da2b0710f",
+      "rows": 546,
+      "trace_records_byte_equal": 546
+    },
+    {
+      "raw": "results/followup/original_baselines_20261130_v1/extension.jsonl",
+      "raw_sha256": "2519d1405bc52c4f0c12752ba5fe2a9d3c30be2929c5bdf08222e7110ffd5858",
+      "rows": 1664,
+      "trace_records_byte_equal": 1664
+    },
+    {
+      "raw": "results/phase11-coverage-f5-f7-20261205/extension.jsonl",
+      "raw_sha256": "2e5235dd540834c807d9518cdec2928f889816304255ec034cc446f46de2b0a5",
+      "rows": 1248,
+      "trace_records_byte_equal": 1248
+    },
+    {
+      "raw": "results/phase11-coverage-wave2-20261205/coverage.jsonl",
+      "raw_sha256": "51bd598109bd43ba28ada10b900a73437f011f9a9d0eeda2435bd5fe69542c32",
+      "rows": 2912,
+      "trace_records_byte_equal": 2912
+    }
+  ],
+  "ctx_probes_separate": [
+    "CTX-01",
+    "CTX-02",
+    "CTX-03",
+    "CTX-04",
+    "CTX-05",
+    "CTX-06"
+  ],
+  "execution_source_sha256": {
+    "authority/fence.py": "c06c5b7b3c40a00d083b4999c34b7b643214d83c968d234b59ecacac62205245",
+    "benchmark/__init__.py": "22e8a8d23d99387d38866c10d70d316945f69ce6f19fcbcb2f6e612512c2ba67",
+    "benchmark/baselines/__init__.py": "63e1fd00d0ff347a6ae3eff65de82def18f19c5e801cd7d5e8bc22a14557ed2a",
+    "benchmark/baselines/adapters.py": "6f626e1b324ef9604d550cabb40a0fe3666ddab55c567bbc17eacbe6c04c9139",
+    "benchmark/baselines/core.py": "e123f05cb0ac9c996e3c82bb5a3974fd730330290c4af0c9f273b596023362c8",
+    "benchmark/baselines/fidelity.py": "4c5f8d10e7bda4c79dc56699a233359127d4f322a2b14bac401524a5c45e3fac",
+    "benchmark/baselines/original.py": "dbeef12ccdeb79e6ba3ad12a317d7c0d1591adc1e7f1e5020e297ec40d38b895",
+    "benchmark/followup/__init__.py": "3b8492d40243af0c7ca82f25fcb92e84b0ff7ef0debee1a4283c559f7efe5d1f",
+    "benchmark/followup/analysis.py": "605e341fbffb22f33664c951f6b0f5e9c69cc7e1e249d1cbfc78dd4bce59570f",
+    "benchmark/followup/coverage.py": "c34132dca9b441260d5306455663223869653f7469b295112dc97cab117b0310",
+    "benchmark/followup/expansion_audit.py": "687f4dcb0604a4b6b63b60914bd86d129732fd9a3008c43ebaed0b0dc665b533",
+    "benchmark/followup/formal_boundary.py": "9f6b2061fd4915fd37b7d5b18743f6d85f0e54123e03fa6add99d555f3c51e3e",
+    "benchmark/followup/lifecycle.py": "8ac03f116d5815ec83779eb164c411a87cd3753ef29aebd621c05602555c3de3",
+    "benchmark/followup/protocol_regression.py": "51df5cacbde303d15304f9376e2f69d481695f9850a8fca51817b60d33b620f6",
+    "benchmark/followup/suite.py": "a76732d2866edb917e75c90503412343a451c13180b9d6852496cf379add5755",
+    "benchmark/formal/__init__.py": "41e229a12e784a5cb7e422195c3d4e9ca1c1ac88ca08897b654c3c03261552e9",
+    "benchmark/formal/model.py": "e168ae83f9fd29b830a10d2310de4ca37bea877c3fb40bc74117c8976e713663",
+    "benchmark/formal/predicates.py": "6a922234d7eda434ac7468664e3aed22af779541fa1050991ff21093f164b0bd",
+    "benchmark/formal/search.py": "f61946db0eb631c5109354a2488b6bebe74be4d8da660f55e7e3a4e1210428aa",
+    "benchmark/live/__init__.py": "a15d807edbe877df9d4f1e8a5e686565ccd79e3603c77544fabb9ebabf0df7d4",
+    "benchmark/live/context.py": "850403078e225fa1d4f2c9421491c50a606381eb944b04e4d3de9a6f6f3099b7",
+    "benchmark/live/provider.py": "35d3a8e1281f1928904b288caccd6e9b1f36e1d6f2419ad286d7e6af5ab57d73",
+    "benchmark/live/workflow.py": "77d573f61e2df153f8398362f0ac7db0286b725ef24c1cd576d3491197013e5b",
+    "benchmark/metrics/aggregate.py": "18e00c9c1c550847f4c397155033b9dc66fd80ca2fc51a71d24f2ef6e8aa0acd",
+    "benchmark/model.py": "9903ed4bd14f256af7f4b800efacb0c281a71413c8f41aca24815f5fe897467e",
+    "benchmark/oracle/__init__.py": "00b0a215824337c5fd44c1ea8f8f1331ba0c7d8568435ed33e7ce45b82ec9f4a",
+    "benchmark/policies/__init__.py": "994406c8f5daf8b9c0b9f936dfc270f68f9e4db7b5fc983b5efa161cf1c0d8b2",
+    "benchmark/resume_context_pilot.py": "b348120570365644c82e0f297de228ab107af93cf0bc23e4866a97f4dc87c263",
+    "benchmark/runner/__init__.py": "48f91fb4d4d41da083204badee9c12a3b6af08ec155c71de0a37109bfc174e4f",
+    "benchmark/runner/__main__.py": "11fbaf9b28e09da224b272e524f7679625c591b09d6ca44c946cdaec944c7519",
+    "benchmark/scenarios/__init__.py": "6657f141faeef0289a01cde90f4af70a170e8a58fc79645a62506e064c07eea9",
+    "benchmark/scheduler/__init__.py": "3166f14d74ec17e55543a94dabfcf30ab3c4239d0ae077bbb49908252ffbe7ed"
+  },
+  "fence_ifc_paired_comparisons": {
+    "differences": {
+      "regenerated": 0,
+      "retained": 0,
+      "unnecessary_invalidation": 0,
+      "violation": 0
+    },
+    "pairs": 520
+  },
+  "full_decision": "HOLD",
+  "local_decision": "GO",
+  "mechanisms": {
+    "authority-enforcement": {
+      "ack_contract": "source",
+      "fidelity": "APPROXIMATION",
+      "version": "b7-direct-use-enforcement-v1"
+    },
+    "chronomem": {
+      "ack_contract": "sink",
+      "fidelity": "APPROXIMATION",
+      "version": "b4-chronomem-linear-v1"
+    },
+    "dependency-rollback": {
+      "ack_contract": "sink",
+      "fidelity": "APPROXIMATION",
+      "version": "b5-dependency-rollback-v1"
+    },
+    "epoch": {
+      "ack_contract": "source",
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "fence": {
+      "ack_contract": "sink",
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "ietf": {
+      "ack_contract": "sink",
+      "fidelity": "APPROXIMATION",
+      "version": "B12-source-allowance-local-v3"
+    },
+    "ifc": {
+      "ack_contract": "sink",
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "memtxn": {
+      "ack_contract": "sink",
+      "fidelity": "APPROXIMATION",
+      "version": "b6-memtxn-active-map-v1"
+    },
+    "naive": {
+      "ack_contract": "source",
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "paper1": {
+      "ack_contract": "sink",
+      "fidelity": "APPROXIMATION",
+      "version": "B9-reservation-local-v3"
+    },
+    "paper2": {
+      "ack_contract": "quiescence",
+      "fidelity": "APPROXIMATION",
+      "version": "B10-channel-receipts-local-v3"
+    },
+    "reset": {
+      "ack_contract": "sink",
+      "fidelity": "REPRODUCED",
+      "version": "serial-v1"
+    },
+    "restart": {
+      "ack_contract": "sink",
+      "fidelity": "REPRODUCED",
+      "version": "b3-per-agent-restart-v1"
+    }
+  },
+  "model_calls": 0,
+  "policies": [
+    "P1",
+    "P2"
+  ],
+  "profile": "original-v1",
+  "scope": "phase11-local",
+  "supporting_evidence_sha256": {
+    "results/g2-g4-20261205/audit.json": "cab20749a489e36da3168f25e59926fbf39da90d45bd575f6ba0c2218d72599c",
+    "results/g4-sha-ci-20261205/summary.json": "a0020a9682e758426e5c1f8d3ef16ec3a02da14f8cf2fd3d47dc3149814cb9e9"
+  },
+  "totals": {
+    "functional_errors": 0,
+    "indeterminate": 0,
+    "lost_eligible": 1567,
+    "post_ack_violation": 1125,
+    "regenerated": 2206,
+    "replay_source_reads": 3816,
+    "retained": 8447,
+    "runs": 6760,
+    "unauthorized_pre_ack": 378,
+    "valid_ack": 6760
+  },
+  "unit_tests_passed": 106,
+  "validated_rows_and_traces_including_ctx": 6916
+}

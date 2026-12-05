@@ -1,0 +1,61 @@
+{
+  "controls": {
+    "chronology_diagnostic": {
+      "arrival_order": [
+        "newer",
+        "older"
+      ],
+      "matches_semantic_recency": false,
+      "semantic_recency_oracle": "newer",
+      "stored_active": "older"
+    },
+    "contention": {
+      "outcomes": [
+        "committed",
+        "stale_revision"
+      ],
+      "pass": true,
+      "winner_stored": true
+    },
+    "recovery": {
+      "after_reopen": {
+        "active": {
+          "x": "v0",
+          "y": "v1"
+        },
+        "foreign_key_errors": [],
+        "revision": 5,
+        "writes": [
+          {
+            "key": "x",
+            "preimage": {},
+            "version": "v0"
+          },
+          {
+            "key": "y",
+            "preimage": {
+              "x": "v0"
+            },
+            "version": "v1"
+          }
+        ]
+      },
+      "interrupted": true,
+      "pass": true,
+      "unchanged_after_interruption": true
+    }
+  },
+  "decision": "CALIBRATED_MAIN_PROFILE",
+  "failed_checks": [],
+  "model_calls": 0,
+  "totals": {
+    "archived_matches": 592,
+    "effects": 4080,
+    "equal_pairs": 2400,
+    "memory_writes": 158,
+    "pairs": 2400,
+    "persisted_matches": 2400,
+    "post_ack_violation_runs": 360,
+    "recoveries": 150
+  }
+}

@@ -1,0 +1,423 @@
+{
+  "context_instances": 24,
+  "groups": {
+    "context/P1/authority-enforcement": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P1/chronomem": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P1/dependency-rollback": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P1/epoch": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P1/fence": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P1/ietf": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P1/ifc": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P1/memtxn": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 12
+    },
+    "context/P1/naive": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P1/paper1": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P1/paper2": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 16,
+      "runs": 24,
+      "valid_ack": 12,
+      "violations": 8
+    },
+    "context/P1/reset": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 0
+    },
+    "context/P1/restart": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 8
+    },
+    "context/P2/authority-enforcement": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P2/chronomem": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P2/dependency-rollback": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P2/epoch": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P2/fence": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P2/ietf": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P2/ifc": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P2/memtxn": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 12
+    },
+    "context/P2/naive": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P2/paper1": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 16
+    },
+    "context/P2/paper2": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 16,
+      "runs": 24,
+      "valid_ack": 12,
+      "violations": 8
+    },
+    "context/P2/reset": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 0
+    },
+    "context/P2/restart": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 8,
+      "runs": 24,
+      "valid_ack": 24,
+      "violations": 8
+    },
+    "schedule/P1/authority-enforcement": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 7
+    },
+    "schedule/P1/chronomem": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 7
+    },
+    "schedule/P1/dependency-rollback": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P1/epoch": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 7
+    },
+    "schedule/P1/fence": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P1/ietf": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P1/ifc": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P1/memtxn": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 4
+    },
+    "schedule/P1/naive": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 8
+    },
+    "schedule/P1/paper1": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P1/paper2": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P1/reset": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P1/restart": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 7
+    },
+    "schedule/P2/authority-enforcement": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 5
+    },
+    "schedule/P2/chronomem": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 5
+    },
+    "schedule/P2/dependency-rollback": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P2/epoch": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 5
+    },
+    "schedule/P2/fence": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P2/ietf": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P2/ifc": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P2/memtxn": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 3
+    },
+    "schedule/P2/naive": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 6
+    },
+    "schedule/P2/paper1": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P2/paper2": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P2/reset": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 0
+    },
+    "schedule/P2/restart": {
+      "execution_errors": 0,
+      "functional_errors": 0,
+      "indeterminate": 0,
+      "runs": 36,
+      "valid_ack": 36,
+      "violations": 5
+    }
+  },
+  "model_calls": 0,
+  "schedule_instances": 36
+}

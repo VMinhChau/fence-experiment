@@ -1,0 +1,74 @@
+{
+  "controls": {
+    "concurrent_decisions": [
+      "current_authenticated_whole_candidate",
+      "release_already_committed"
+    ],
+    "pass": true,
+    "prepared_grants_current_before_change": true,
+    "stale_resource_refused": true,
+    "stored_after_reopen": {
+      "cuts": [
+        [
+          "A",
+          1
+        ]
+      ],
+      "effects": [
+        [
+          {
+            "generation": 0,
+            "operation": "publish",
+            "payload": "value:17",
+            "purpose": "release-validation",
+            "recipient": "internal-release-ledger",
+            "target": "independent-release"
+          },
+          "independent-release:original"
+        ]
+      ],
+      "fences": [
+        [
+          "A",
+          1
+        ]
+      ],
+      "issued": [
+        [
+          "A",
+          0
+        ],
+        [
+          "B",
+          0
+        ],
+        [
+          "C",
+          0
+        ],
+        [
+          "D",
+          0
+        ]
+      ],
+      "resource_versions": [
+        [
+          "changed-resource",
+          1
+        ]
+      ]
+    },
+    "withdrawn_grant_refused": true
+  },
+  "decision": "CALIBRATED_MAIN_PROFILE",
+  "failed_checks": [],
+  "model_calls": 0,
+  "totals": {
+    "archived_matches": 592,
+    "effects": 4394,
+    "equal_pairs": 2400,
+    "pairs": 2400,
+    "persisted_matches": 2400,
+    "post_ack_violation_runs": 0
+  }
+}

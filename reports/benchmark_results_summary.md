@@ -301,4 +301,6 @@ Lượt mock nén lịch sử và phục hồi hai bước có **320 world runs 
 
 Pilot Groq nén lịch sử P1 có **8 world runs, 24 yêu cầu thành công và 8 lượt ghi đúng**. V2 và B11 có lọc đều cần phục hồi hai bước khi gộp trước ACK và ghi ngay khi gộp sau ACK. Chi phí token khớp giữa hai cơ chế trên hai ca. [Pilot Groq nén lịch sử](v2_component_and_context_study.md#pilot-groq-nén-lịch-sử-p1)
 
-B1–B12 đã có dữ liệu pilot cho các họ F1–F7 và các ca C1–C9, L1–L7. Kết quả xác nhận tác dụng lọc prompt của V2 trong các ca đã đo và chưa thiết lập ưu thế tổng quát về an toàn, bảo toàn hoặc chi phí phục hồi. V2 giữ `CONDITIONAL GO`. V3 và toàn bộ benchmark giữ `HOLD`. [Quyết định và phạm vi](v2_regression_validation.md#evaluation-decision) · [Đối chiếu kế hoạch](../PROGRESS.md#quyết-định-và-bước-tiếp-theo)
+B1–B12 đã có dữ liệu pilot cho các họ F1–F7 và các ca C1–C9, L1–L7. Kết quả xác nhận tác dụng lọc prompt của V2 trong các ca đã đo và chưa thiết lập ưu thế tổng quát về an toàn, bảo toàn hoặc chi phí phục hồi. V2 giữ `CONDITIONAL GO` và V3 giữ `HOLD`. [Quyết định và phạm vi](v2_regression_validation.md#evaluation-decision)
+
+G2 đạt `GO` cho so sánh mô tả của **31.200 lượt xác định cục bộ** trên 13 adapter. Số liệu tách theo P1/P2 và ghi rõ phiên bản cùng nhãn độ trung thực. FENCE và B11 khớp 2.400/2.400 cặp theo bảy chỉ số. So sánh đại diện cho hệ thống upstream giữ `HOLD`. [Bảng kết quả](../results/phase11-local-full-20261205/summary.csv) · [Phạm vi kết luận](expansion_gate_audit.md#phase11-local-full-scope)

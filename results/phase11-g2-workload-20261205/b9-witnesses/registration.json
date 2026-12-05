@@ -1,0 +1,22 @@
+{
+  "adapter_version": "B9-reservation-local-v3",
+  "basis": "CommitGate v2 section 3 whole-candidate predicate",
+  "candidates": [
+    "target:original",
+    "target:alternate"
+  ],
+  "clauses": [
+    "live_grant",
+    "current_premises",
+    "ready_dependencies",
+    "exact_effect",
+    "eligible_path"
+  ],
+  "model_calls": 0,
+  "policies": [
+    "P1",
+    "P2"
+  ],
+  "scope": "local synthetic exact-effect decisions",
+  "witness_state_count": 32
+}

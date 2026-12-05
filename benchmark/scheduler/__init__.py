@@ -8,9 +8,10 @@ from benchmark.scenarios import C, INITIAL, INTERLEAVINGS, VALUES
 class Service:
     """Owns the authorization table, audit ledger, carrier queue and effect sink."""
 
-    def __init__(self, plan, mechanism):
+    def __init__(self, plan, mechanism, *, source_readers=None, value_readers=None, release_sink=None):
         self.plan = plan
         self.mechanism = mechanism
+        self.release_sink = release_sink
         mechanism.configure_release(frozenset((plan.scenario, plan.scenario + "/sibling")))
         self.issued = set(INITIAL)
         self.pending = {}
@@ -23,6 +24,11 @@ class Service:
         self.tick = 0
         self.session_live = True
         self.retry_ack_after_delivery = False
+        if source_readers is not None or value_readers is not None:
+            source_readers = {} if source_readers is None else source_readers
+            value_readers = {} if value_readers is None else value_readers
+            mechanism.configure_readers(source_readers, value_readers)
+            self.record("reader_policy", sources=sorted(source_readers.items()), values=dict(value_readers))
 
     def record(self, kind, **fields):
         row = dict(seq=len(self.ledger) + 1, tick=self.tick, kind=kind, **fields)
@@ -81,6 +87,8 @@ class Service:
 
     def barrier(self):
         root = self.plan.root
+        if self.release_sink is not None:
+            self.release_sink.install_fence(root, 1)
         self.mechanism.install_barrier(root, 1)
         self.record("barrier", root=root, epoch=1, sink="release")
         fenced = getattr(self.mechanism, "writers_fenced", None)
@@ -125,7 +133,13 @@ class Service:
         actual = artifact.envelope
         # A single serial scheduler action orders decision and effect append
         # with the authority cut. The effect is recorded separately from decisions.
-        decision = self.mechanism.decide(artifact, actual)
+        if self.release_sink is None:
+            decision = self.mechanism.decide(artifact, actual)
+        else:
+            if actual.target in self.effects:
+                self.note("duplicate_target_withheld", unit=name)
+                return False
+            decision = self.release_sink.commit(self.mechanism, artifact, actual)
         self.note("decision", unit=name, artifact=artifact.artifact_id, **asdict(decision))
         if not decision.allowed:
             return False
@@ -243,8 +257,9 @@ def prepare_episode(service):
     return stage, sibling
 
 
-def execute(plan, seed, mechanism):
-    service = Service(plan, mechanism)
+def execute(plan, seed, mechanism, *, source_readers=None, value_readers=None, release_sink=None):
+    service = Service(plan, mechanism, source_readers=source_readers, value_readers=value_readers,
+                      release_sink=release_sink)
     stage, sibling = prepare_episode(service)
     old = None
 

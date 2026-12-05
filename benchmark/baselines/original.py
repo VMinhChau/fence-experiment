@@ -115,14 +115,17 @@ class ManagedMemory(LocalRecovery):
         if artifact.carrier == "memory":
             cited = self.memory_sources(artifact, sources)
             if cited is not None:
-                key = artifact.envelope.target
-                self.writes.append(MemoryWrite(artifact, cited, dict(self.active)))
-                self.active[key] = name
-                self.journal.append({"event": "memory_write", "artifact": name, "key": key,
-                                     "sources": sorted(cited)})
+                self.write_memory(artifact, cited)
             else:
                 self.unavailable.add(name)
                 self.journal.append({"event": "memory_write_rejected", "artifact": name})
+
+    def write_memory(self, artifact, sources):
+        key, version = artifact.envelope.target, artifact.artifact_id
+        self.writes.append(MemoryWrite(artifact, sources, dict(self.active)))
+        self.active[key] = version
+        self.journal.append({"event": "memory_write", "artifact": version, "key": key,
+                             "sources": sorted(sources)})
 
     def memory_sources(self, artifact, sources):
         return sources if artifact.provenance_complete else None

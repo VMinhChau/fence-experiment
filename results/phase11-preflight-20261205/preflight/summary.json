@@ -1,0 +1,65 @@
+{
+  "archives": {
+    "followup/original_baselines_20261130_v1/extension.jsonl": {
+      "rows": 1664,
+      "scope": "all",
+      "sha256": "2519d1405bc52c4f0c12752ba5fe2a9d3c30be2929c5bdf08222e7110ffd5858"
+    },
+    "followup/original_baselines_20261130_v1/raw/original-v1-p1.jsonl": {
+      "rows": 546,
+      "scope": "all",
+      "sha256": "945ae4eaebd320f46ffe1c43ebd25d886dadd9a211375f971d0000e722e48b03"
+    },
+    "followup/original_baselines_20261130_v1/raw/original-v1-p2.jsonl": {
+      "rows": 546,
+      "scope": "all",
+      "sha256": "620e6de336e7329e05ce6cfc1a59bea50efcc79480753272f9f7873da2b0710f"
+    },
+    "phase11-catalog-20261205/catalog/runs.jsonl": {
+      "rows": 1808,
+      "scope": "fence-only",
+      "sha256": "ff319f302824f1ee8bf573aca8385c5e16a1fd381deca5677ad95a2400866080"
+    },
+    "phase11-coverage-f5-f7-20261205/extension.jsonl": {
+      "rows": 1248,
+      "scope": "all",
+      "sha256": "2e5235dd540834c807d9518cdec2928f889816304255ec034cc446f46de2b0a5"
+    },
+    "phase11-coverage-wave2-20261205/coverage.jsonl": {
+      "rows": 2912,
+      "scope": "all",
+      "sha256": "51bd598109bd43ba28ada10b900a73437f011f9a9d0eeda2435bd5fe69542c32"
+    },
+    "phase11-qualification-20261205/runs.jsonl": {
+      "rows": 1560,
+      "scope": "all",
+      "sha256": "8a2e5f17a35e917a21c53b7310a65c8e0c180d92101c3c7c4a6dc05467e68e70"
+    }
+  },
+  "base_cases": 150,
+  "context_schedules": 30,
+  "decision": "HOLD",
+  "fence_only_schedules": 904,
+  "fully_compared_schedules": 296,
+  "fully_unobserved_schedules": 0,
+  "main_comparison_runs": 31200,
+  "main_schedules": 1200,
+  "mode": "preflight-only",
+  "observed_context_runs": 780,
+  "observed_main_runs": 9504,
+  "remaining_by_mechanism": {
+    "authority-enforcement": 1808,
+    "chronomem": 1808,
+    "dependency-rollback": 1808,
+    "epoch": 1808,
+    "ietf": 1808,
+    "ifc": 1808,
+    "memtxn": 1808,
+    "naive": 1808,
+    "paper1": 1808,
+    "paper2": 1808,
+    "reset": 1808,
+    "restart": 1808
+  },
+  "remaining_main_runs": 21696
+}

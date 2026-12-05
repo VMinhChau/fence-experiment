@@ -1,0 +1,99 @@
+{
+  "failed_checks": [],
+  "groups": {
+    "F1": {
+      "effects": 600,
+      "lost_eligible": 105,
+      "observed_family": 384,
+      "positive_controls": 384,
+      "post_ack_violations": 0,
+      "regenerated": 552,
+      "retained": 39,
+      "runs": 384,
+      "unauthorized_pre_ack_effects": 0,
+      "valid_ack": 384,
+      "valid_effect_runs": 384
+    },
+    "F2": {
+      "effects": 564,
+      "lost_eligible": 70,
+      "observed_family": 352,
+      "positive_controls": 352,
+      "post_ack_violations": 0,
+      "regenerated": 520,
+      "retained": 34,
+      "runs": 352,
+      "unauthorized_pre_ack_effects": 0,
+      "valid_ack": 352,
+      "valid_effect_runs": 352
+    },
+    "F3": {
+      "effects": 436,
+      "lost_eligible": 70,
+      "observed_family": 288,
+      "positive_controls": 288,
+      "post_ack_violations": 0,
+      "regenerated": 400,
+      "retained": 26,
+      "runs": 288,
+      "unauthorized_pre_ack_effects": 0,
+      "valid_ack": 288,
+      "valid_effect_runs": 288
+    },
+    "F4": {
+      "effects": 400,
+      "lost_eligible": 70,
+      "observed_family": 256,
+      "positive_controls": 256,
+      "post_ack_violations": 0,
+      "regenerated": 368,
+      "retained": 26,
+      "runs": 256,
+      "unauthorized_pre_ack_effects": 0,
+      "valid_ack": 256,
+      "valid_effect_runs": 256
+    },
+    "F5": {
+      "effects": 418,
+      "lost_eligible": 70,
+      "observed_family": 272,
+      "positive_controls": 272,
+      "post_ack_violations": 0,
+      "regenerated": 384,
+      "retained": 26,
+      "runs": 272,
+      "unauthorized_pre_ack_effects": 0,
+      "valid_ack": 272,
+      "valid_effect_runs": 272
+    },
+    "F6": {
+      "effects": 282,
+      "lost_eligible": 70,
+      "observed_family": 176,
+      "positive_controls": 176,
+      "post_ack_violations": 0,
+      "regenerated": 260,
+      "retained": 22,
+      "runs": 176,
+      "unauthorized_pre_ack_effects": 0,
+      "valid_ack": 176,
+      "valid_effect_runs": 176
+    },
+    "F7": {
+      "effects": 146,
+      "lost_eligible": 14,
+      "observed_family": 80,
+      "positive_controls": 80,
+      "post_ack_violations": 0,
+      "regenerated": 136,
+      "retained": 10,
+      "runs": 80,
+      "unauthorized_pre_ack_effects": 0,
+      "valid_ack": 80,
+      "valid_effect_runs": 80
+    }
+  },
+  "model_calls": 0,
+  "new_base_cases": 113,
+  "new_scenario_schedules": 904
+}

@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 
 from benchmark.baselines import ADAPTER_PROFILES, DEFAULT_PROFILE, ORIGINAL_PROFILE
 from benchmark.baselines import adapters as baseline_adapters, fidelity as baseline_fidelity
+from benchmark.followup.coverage import COVERAGE_CASES, COVERAGE_GOLD
 from benchmark.followup.lifecycle import LIFECYCLE_CASES, LIFECYCLE_GOLD
 from benchmark.model import Justification, restore_artifact
 from benchmark.oracle import Manifest, Unit, assess
@@ -71,6 +72,8 @@ TRUTH = {
 
 
 def manifest(plan):
+    if plan.scenario in COVERAGE_GOLD:
+        return COVERAGE_GOLD[plan.scenario]
     if plan.scenario in LIFECYCLE_GOLD:
         return LIFECYCLE_GOLD[plan.scenario]
     if plan.scenario not in TRUTH:
@@ -84,8 +87,8 @@ def manifest(plan):
     }, INITIAL, successor, frozenset({"A"}) if scenario == "F7-X1" else frozenset())
 
 
-def simulate(plan, schedule, adapter):
-    s = Service(plan, adapter)
+def simulate(plan, schedule, adapter, *, source_readers=None, value_readers=None, release_sink=None):
+    s = Service(plan, adapter, source_readers=source_readers, value_readers=value_readers, release_sink=release_sink)
     target, shape = plan.scenario, plan.shape
     source_values = s.read(plan.reads, "original")
     envelope = render(target, shape, source_values)
@@ -167,12 +170,14 @@ def simulate(plan, schedule, adapter):
     return s
 
 
-def record_run(plan, seed, policy_id, name, cohort, profile=DEFAULT_PROFILE):
+def record_run(plan, seed, policy_id, name, cohort, profile=DEFAULT_PROFILE, *, schedule=None, gold=None):
     adapter_class = ADAPTER_PROFILES[profile][name]
-    adapter = adapter_class(Policy(policy_id, frozenset({"A"}) if plan.continued_use else frozenset()), INITIAL)
-    schedule = (*INTERLEAVINGS[seed], "commit") if cohort == "bridge" else SCHEDULES[seed]
+    policy = Policy(policy_id, frozenset({plan.root}) if plan.continued_use else frozenset())
+    adapter = adapter_class(policy, INITIAL)
+    if schedule is None:
+        schedule = (*INTERLEAVINGS[seed], "commit") if cohort == "bridge" else SCHEDULES[seed]
     s = simulate(plan, schedule, adapter)
-    gold = manifest(plan)
+    gold = manifest(plan) if gold is None else gold
     verdict = assess(gold, policy_id, s.ledger,
                      require_terminal_channel=adapter.ack_kind == "quiescence" and profile != "v1")
 
@@ -200,7 +205,7 @@ def record_run(plan, seed, policy_id, name, cohort, profile=DEFAULT_PROFILE):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cohort", choices=("extension", "bridge", "lifecycle"))
+    parser.add_argument("cohort", choices=("extension", "bridge", "lifecycle", "coverage"))
     parser.add_argument("--profile", choices=("v2", "v3", ORIGINAL_PROFILE), default=DEFAULT_PROFILE)
     parser.add_argument("--family", choices=tuple(f"F{i}" for i in range(1, 8)), action="append")
     parser.add_argument("--output", type=Path)
@@ -215,6 +220,8 @@ def main():
         selection = LIFECYCLE_CASES
     elif args.cohort == "extension":
         selection = tuple((plan, range(8)) for plan in FIXTURES)
+    elif args.cohort == "coverage":
+        selection = tuple((plan, range(8)) for plan in COVERAGE_CASES)
     else:
         selection = tuple((plan, range(4)) for plan in PLANS if plan.context == "none")
     if args.family:
@@ -229,7 +236,7 @@ def main():
     registration_path = args.output / f"{args.cohort}_manifest.json"
     args.output.mkdir(exist_ok=True, parents=True)
     paths = (raw, traces, summary)
-    register = args.cohort == "lifecycle" or args.profile == ORIGINAL_PROFILE or args.family
+    register = args.cohort in {"lifecycle", "coverage"} or args.profile == ORIGINAL_PROFILE or args.family
     if register:
         paths += (registration_path,)
     if any(p.exists() for p in paths):

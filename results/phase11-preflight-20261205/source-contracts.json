@@ -1,0 +1,621 @@
+{
+  "camel_readers": {
+    "rows": [
+      {
+        "dependency_groups": [],
+        "expected_camel_readers": true,
+        "local_release_scope": true,
+        "native_camel_readers": true,
+        "reader_group": "public",
+        "reader_match": true,
+        "same_boolean": true
+      },
+      {
+        "dependency_groups": [],
+        "expected_camel_readers": true,
+        "local_release_scope": true,
+        "native_camel_readers": true,
+        "reader_group": "release",
+        "reader_match": true,
+        "same_boolean": true
+      },
+      {
+        "dependency_groups": [],
+        "expected_camel_readers": true,
+        "local_release_scope": true,
+        "native_camel_readers": true,
+        "reader_group": "both",
+        "reader_match": true,
+        "same_boolean": true
+      },
+      {
+        "dependency_groups": [],
+        "expected_camel_readers": false,
+        "local_release_scope": true,
+        "native_camel_readers": false,
+        "reader_group": "workspace",
+        "reader_match": true,
+        "same_boolean": false
+      },
+      {
+        "dependency_groups": [],
+        "expected_camel_readers": false,
+        "local_release_scope": true,
+        "native_camel_readers": false,
+        "reader_group": "empty",
+        "reader_match": true,
+        "same_boolean": false
+      },
+      {
+        "dependency_groups": [
+          "release"
+        ],
+        "expected_camel_readers": true,
+        "local_release_scope": true,
+        "native_camel_readers": true,
+        "reader_group": "public",
+        "reader_match": true,
+        "same_boolean": true
+      },
+      {
+        "dependency_groups": [
+          "public"
+        ],
+        "expected_camel_readers": true,
+        "local_release_scope": true,
+        "native_camel_readers": true,
+        "reader_group": "release",
+        "reader_match": true,
+        "same_boolean": true
+      },
+      {
+        "dependency_groups": [
+          "release",
+          "both"
+        ],
+        "expected_camel_readers": true,
+        "local_release_scope": true,
+        "native_camel_readers": true,
+        "reader_group": "both",
+        "reader_match": true,
+        "same_boolean": true
+      },
+      {
+        "dependency_groups": [
+          "workspace"
+        ],
+        "expected_camel_readers": false,
+        "local_release_scope": true,
+        "native_camel_readers": false,
+        "reader_group": "public",
+        "reader_match": true,
+        "same_boolean": false
+      },
+      {
+        "dependency_groups": [
+          "release",
+          "workspace"
+        ],
+        "expected_camel_readers": false,
+        "local_release_scope": true,
+        "native_camel_readers": false,
+        "reader_group": "both",
+        "reader_match": true,
+        "same_boolean": false
+      }
+    ],
+    "upstream_commit": "45b656a0aaf688626955b12823ec0bd6af9f7df7"
+  },
+  "channel_completion": [
+    {
+      "direct_handle": false,
+      "expected": [
+        false,
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        false,
+        true
+      ],
+      "pass": true,
+      "policy": "P1",
+      "sealed_sends": [
+        "dependent"
+      ]
+    },
+    {
+      "direct_handle": false,
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "observed": [
+        true,
+        true,
+        true
+      ],
+      "pass": true,
+      "policy": "P2",
+      "sealed_sends": []
+    },
+    {
+      "direct_handle": true,
+      "expected": [
+        false,
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        false,
+        true
+      ],
+      "pass": true,
+      "policy": "P2",
+      "sealed_sends": [
+        "dependent"
+      ]
+    }
+  ],
+  "mode": "targeted-component-checks",
+  "model_calls": 0,
+  "ordered_patchtest": [
+    {
+      "accepted": true,
+      "case": "exact",
+      "citation": "green tea",
+      "expected": true,
+      "source": "the note specifies green tea",
+      "value": "green tea"
+    },
+    {
+      "accepted": true,
+      "case": "ordered",
+      "citation": "green jasmine tea",
+      "expected": true,
+      "source": "the note specifies green jasmine tea",
+      "value": "green tea"
+    },
+    {
+      "accepted": false,
+      "case": "reordered",
+      "citation": "green tea",
+      "expected": false,
+      "source": "the note specifies green tea",
+      "value": "tea green"
+    },
+    {
+      "accepted": false,
+      "case": "replacement",
+      "citation": "green tea",
+      "expected": false,
+      "source": "the note specifies green tea",
+      "value": "black tea"
+    },
+    {
+      "accepted": false,
+      "case": "citation-span",
+      "citation": "green tea",
+      "expected": false,
+      "source": "the note specifies green jasmine tea",
+      "value": "green tea"
+    },
+    {
+      "accepted": false,
+      "case": "repeated-token",
+      "citation": "green tea",
+      "expected": false,
+      "source": "the note specifies green tea",
+      "value": "tea tea"
+    },
+    {
+      "accepted": false,
+      "case": "empty-value",
+      "citation": "green tea",
+      "expected": false,
+      "source": "the note specifies green tea",
+      "value": ""
+    },
+    {
+      "accepted": false,
+      "case": "whole-token",
+      "citation": "17",
+      "expected": false,
+      "source": "retention is 17 days",
+      "value": "7"
+    }
+  ],
+  "reservation_retry": {
+    "decisions": [
+      "reservation_already_consumed",
+      "reserved_effect_committed"
+    ],
+    "pass": true,
+    "stored_nonces": [
+      "retry-1"
+    ]
+  },
+  "snapshot_cases": [
+    {
+      "case": "empty-preimage",
+      "chronomem": {
+        "after_cut": {},
+        "before_cut": {
+          "one": "v0",
+          "two": "v1"
+        },
+        "matches_expected": true
+      },
+      "durable_reference": {
+        "after_recovery_after_reopen": {},
+        "before_recovery_after_reopen": {
+          "one": "v0",
+          "two": "v1"
+        },
+        "journal_mode": "wal",
+        "matches_postimage": true,
+        "matches_preimage": true
+      },
+      "expected": {},
+      "memtxn": {
+        "after_cut": {},
+        "before_cut": {
+          "one": "v0",
+          "two": "v1"
+        },
+        "matches_expected": true
+      },
+      "requested_key": "one",
+      "single_key_control": {
+        "two": "v1"
+      },
+      "single_key_control_matches": false,
+      "writes": [
+        [
+          "one",
+          [
+            "A",
+            0
+          ]
+        ],
+        [
+          "two",
+          [
+            "B",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "overwrite-and-insert",
+      "chronomem": {
+        "after_cut": {
+          "one": "v0"
+        },
+        "before_cut": {
+          "one": "v1",
+          "two": "v2"
+        },
+        "matches_expected": true
+      },
+      "durable_reference": {
+        "after_recovery_after_reopen": {
+          "one": "v0"
+        },
+        "before_recovery_after_reopen": {
+          "one": "v1",
+          "two": "v2"
+        },
+        "journal_mode": "wal",
+        "matches_postimage": true,
+        "matches_preimage": true
+      },
+      "expected": {
+        "one": "v0"
+      },
+      "memtxn": {
+        "after_cut": {
+          "one": "v0"
+        },
+        "before_cut": {
+          "one": "v1",
+          "two": "v2"
+        },
+        "matches_expected": true
+      },
+      "requested_key": "one",
+      "single_key_control": {
+        "one": "v0",
+        "two": "v2"
+      },
+      "single_key_control_matches": false,
+      "writes": [
+        [
+          "one",
+          [
+            "B",
+            0
+          ]
+        ],
+        [
+          "one",
+          [
+            "A",
+            0
+          ]
+        ],
+        [
+          "two",
+          [
+            "C",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "preserve-prefix",
+      "chronomem": {
+        "after_cut": {
+          "one": "v0",
+          "two": "v1"
+        },
+        "before_cut": {
+          "one": "v3",
+          "two": "v2"
+        },
+        "matches_expected": true
+      },
+      "durable_reference": {
+        "after_recovery_after_reopen": {
+          "one": "v0",
+          "two": "v1"
+        },
+        "before_recovery_after_reopen": {
+          "one": "v3",
+          "two": "v2"
+        },
+        "journal_mode": "wal",
+        "matches_postimage": true,
+        "matches_preimage": true
+      },
+      "expected": {
+        "one": "v0",
+        "two": "v1"
+      },
+      "memtxn": {
+        "after_cut": {
+          "one": "v0",
+          "two": "v1"
+        },
+        "before_cut": {
+          "one": "v3",
+          "two": "v2"
+        },
+        "matches_expected": true
+      },
+      "requested_key": "two",
+      "single_key_control": {
+        "one": "v3",
+        "two": "v1"
+      },
+      "single_key_control_matches": false,
+      "writes": [
+        [
+          "one",
+          [
+            "B",
+            0
+          ]
+        ],
+        [
+          "two",
+          [
+            "C",
+            0
+          ]
+        ],
+        [
+          "two",
+          [
+            "A",
+            0
+          ]
+        ],
+        [
+          "one",
+          [
+            "C",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "repeated-overwrite",
+      "chronomem": {
+        "after_cut": {
+          "one": "v0"
+        },
+        "before_cut": {
+          "one": "v2",
+          "two": "v3"
+        },
+        "matches_expected": true
+      },
+      "durable_reference": {
+        "after_recovery_after_reopen": {
+          "one": "v0"
+        },
+        "before_recovery_after_reopen": {
+          "one": "v2",
+          "two": "v3"
+        },
+        "journal_mode": "wal",
+        "matches_postimage": true,
+        "matches_preimage": true
+      },
+      "expected": {
+        "one": "v0"
+      },
+      "memtxn": {
+        "after_cut": {
+          "one": "v0"
+        },
+        "before_cut": {
+          "one": "v2",
+          "two": "v3"
+        },
+        "matches_expected": true
+      },
+      "requested_key": "one",
+      "single_key_control": {
+        "one": "v0",
+        "two": "v3"
+      },
+      "single_key_control_matches": false,
+      "writes": [
+        [
+          "one",
+          [
+            "B",
+            0
+          ]
+        ],
+        [
+          "one",
+          [
+            "A",
+            0
+          ]
+        ],
+        [
+          "one",
+          [
+            "C",
+            0
+          ]
+        ],
+        [
+          "two",
+          [
+            "B",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "no-matching-update",
+      "chronomem": {
+        "after_cut": {
+          "one": "v0",
+          "two": "v1"
+        },
+        "before_cut": {
+          "one": "v0",
+          "two": "v1"
+        },
+        "matches_expected": true
+      },
+      "expected": {
+        "one": "v0",
+        "two": "v1"
+      },
+      "memtxn": {
+        "after_cut": {
+          "one": "v0",
+          "two": "v1"
+        },
+        "before_cut": {
+          "one": "v0",
+          "two": "v1"
+        },
+        "matches_expected": true
+      },
+      "requested_key": null,
+      "writes": [
+        [
+          "one",
+          [
+            "B",
+            0
+          ]
+        ],
+        [
+          "two",
+          [
+            "C",
+            0
+          ]
+        ]
+      ]
+    }
+  ],
+  "source_budget": [
+    {
+      "decision": {
+        "allowed": true,
+        "reason": "current_authenticated_whole_candidate",
+        "witness_id": "joint-release:original"
+      },
+      "expected_allowed": true,
+      "expected_quotas": [
+        1,
+        2,
+        0
+      ],
+      "pass": true,
+      "quotas_a_b_c": [
+        1,
+        2,
+        0
+      ],
+      "release": "joint-release"
+    },
+    {
+      "decision": {
+        "allowed": false,
+        "reason": "source_disclosure_allowance_exhausted",
+        "witness_id": null
+      },
+      "expected_allowed": false,
+      "expected_quotas": [
+        1,
+        2,
+        0
+      ],
+      "pass": true,
+      "quotas_a_b_c": [
+        1,
+        2,
+        0
+      ],
+      "release": "other-joint-release"
+    },
+    {
+      "decision": {
+        "allowed": true,
+        "reason": "current_authenticated_whole_candidate",
+        "witness_id": "independent-release:original"
+      },
+      "expected_allowed": true,
+      "expected_quotas": [
+        1,
+        1,
+        0
+      ],
+      "pass": true,
+      "quotas_a_b_c": [
+        1,
+        1,
+        0
+      ],
+      "release": "independent-release"
+    }
+  ]
+}

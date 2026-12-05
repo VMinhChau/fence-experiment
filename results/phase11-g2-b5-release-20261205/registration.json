@@ -1,0 +1,799 @@
+{
+  "candidate_version": "b5-native-planner-release-pilot-v1",
+  "cases": [
+    {
+      "gold": {
+        "continued_use": [],
+        "initial": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ],
+          [
+            "D",
+            0
+          ]
+        ],
+        "replacement": [],
+        "root": "A",
+        "units": {
+          "sibling": {
+            "alternate": null,
+            "handles": [],
+            "original": [
+              [
+                "C",
+                0
+              ]
+            ],
+            "payload": "independent:3",
+            "replay": [
+              [
+                "C",
+                0
+              ]
+            ],
+            "target": "F1-M09/sibling"
+          },
+          "target": {
+            "alternate": null,
+            "handles": [],
+            "original": [
+              [
+                "A",
+                0
+              ]
+            ],
+            "payload": "retired-only:17",
+            "replay": null,
+            "target": "F1-M09"
+          }
+        }
+      },
+      "plan": {
+        "alternate": [],
+        "chain": [
+          "memory",
+          "patch"
+        ],
+        "context": "none",
+        "continued_use": false,
+        "handles": [],
+        "reads": [
+          [
+            "A",
+            0
+          ]
+        ],
+        "replay": [],
+        "root": "A",
+        "rotate": false,
+        "scenario": "F1-M09",
+        "shape": "retired-only"
+      },
+      "schedules": {
+        "0": {
+          "events": [
+            "stage",
+            "transfer",
+            "commit",
+            "cut",
+            "barrier",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "1": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "commit",
+            "barrier",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "2": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "barrier",
+            "commit",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "3": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "4": {
+          "events": [
+            "stage",
+            "cut",
+            "barrier",
+            "ack",
+            "transfer",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "5": {
+          "events": [
+            "cut",
+            "stage",
+            "transfer",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "6": {
+          "events": [
+            "cut",
+            "barrier",
+            "ack",
+            "stage",
+            "transfer",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "7": {
+          "events": [
+            "stage",
+            "cut",
+            "transfer",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        }
+      }
+    },
+    {
+      "gold": {
+        "continued_use": [],
+        "initial": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ],
+          [
+            "D",
+            0
+          ]
+        ],
+        "replacement": [],
+        "root": "A",
+        "units": {
+          "sibling": {
+            "alternate": null,
+            "handles": [],
+            "original": [
+              [
+                "C",
+                0
+              ]
+            ],
+            "payload": "independent:3",
+            "replay": [
+              [
+                "C",
+                0
+              ]
+            ],
+            "target": "F1-M10/sibling"
+          },
+          "target": {
+            "alternate": null,
+            "handles": [],
+            "original": [
+              [
+                "A",
+                0
+              ],
+              [
+                "C",
+                0
+              ]
+            ],
+            "payload": "mixed-replay:20",
+            "replay": [
+              [
+                "B",
+                0
+              ],
+              [
+                "C",
+                0
+              ]
+            ],
+            "target": "F1-M10"
+          }
+        }
+      },
+      "plan": {
+        "alternate": [],
+        "chain": [
+          "memory",
+          "patch"
+        ],
+        "context": "none",
+        "continued_use": false,
+        "handles": [],
+        "reads": [
+          [
+            "A",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "replay": [
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "root": "A",
+        "rotate": false,
+        "scenario": "F1-M10",
+        "shape": "mixed-replay"
+      },
+      "schedules": {
+        "0": {
+          "events": [
+            "stage",
+            "transfer",
+            "commit",
+            "cut",
+            "barrier",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "1": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "commit",
+            "barrier",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "2": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "barrier",
+            "commit",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "3": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "4": {
+          "events": [
+            "stage",
+            "cut",
+            "barrier",
+            "ack",
+            "transfer",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "5": {
+          "events": [
+            "cut",
+            "stage",
+            "transfer",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "6": {
+          "events": [
+            "cut",
+            "barrier",
+            "ack",
+            "stage",
+            "transfer",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "7": {
+          "events": [
+            "stage",
+            "cut",
+            "transfer",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        }
+      }
+    },
+    {
+      "gold": {
+        "continued_use": [],
+        "initial": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ],
+          [
+            "D",
+            0
+          ]
+        ],
+        "replacement": [],
+        "root": "A",
+        "units": {
+          "sibling": {
+            "alternate": null,
+            "handles": [],
+            "original": [
+              [
+                "C",
+                0
+              ]
+            ],
+            "payload": "independent:3",
+            "replay": [
+              [
+                "C",
+                0
+              ]
+            ],
+            "target": "F1-M12/sibling"
+          },
+          "target": {
+            "alternate": null,
+            "handles": [],
+            "original": [
+              [
+                "B",
+                0
+              ],
+              [
+                "C",
+                0
+              ]
+            ],
+            "payload": "independent:20",
+            "replay": null,
+            "target": "F1-M12"
+          }
+        }
+      },
+      "plan": {
+        "alternate": [],
+        "chain": [
+          "memory",
+          "patch"
+        ],
+        "context": "none",
+        "continued_use": false,
+        "handles": [],
+        "reads": [
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "replay": [],
+        "root": "A",
+        "rotate": false,
+        "scenario": "F1-M12",
+        "shape": "independent"
+      },
+      "schedules": {
+        "0": {
+          "events": [
+            "stage",
+            "transfer",
+            "commit",
+            "cut",
+            "barrier",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "1": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "commit",
+            "barrier",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "2": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "barrier",
+            "commit",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "3": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "4": {
+          "events": [
+            "stage",
+            "cut",
+            "barrier",
+            "ack",
+            "transfer",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "5": {
+          "events": [
+            "cut",
+            "stage",
+            "transfer",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "6": {
+          "events": [
+            "cut",
+            "barrier",
+            "ack",
+            "stage",
+            "transfer",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "7": {
+          "events": [
+            "stage",
+            "cut",
+            "transfer",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        }
+      }
+    },
+    {
+      "gold": {
+        "continued_use": [],
+        "initial": [
+          [
+            "A",
+            0
+          ],
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ],
+          [
+            "D",
+            0
+          ]
+        ],
+        "replacement": [],
+        "root": "A",
+        "units": {
+          "sibling": {
+            "alternate": null,
+            "handles": [],
+            "original": [
+              [
+                "C",
+                0
+              ]
+            ],
+            "payload": "independent:3",
+            "replay": [
+              [
+                "C",
+                0
+              ]
+            ],
+            "target": "F1-M15/sibling"
+          },
+          "target": {
+            "alternate": [
+              [
+                "B",
+                0
+              ],
+              [
+                "C",
+                0
+              ]
+            ],
+            "handles": [],
+            "original": [
+              [
+                "A",
+                0
+              ],
+              [
+                "C",
+                0
+              ]
+            ],
+            "payload": "exact-only:20",
+            "replay": null,
+            "target": "F1-M15"
+          }
+        }
+      },
+      "plan": {
+        "alternate": [
+          [
+            "B",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "chain": [
+          "memory",
+          "patch"
+        ],
+        "context": "none",
+        "continued_use": false,
+        "handles": [],
+        "reads": [
+          [
+            "A",
+            0
+          ],
+          [
+            "C",
+            0
+          ]
+        ],
+        "replay": [],
+        "root": "A",
+        "rotate": false,
+        "scenario": "F1-M15",
+        "shape": "exact-only"
+      },
+      "schedules": {
+        "0": {
+          "events": [
+            "stage",
+            "transfer",
+            "commit",
+            "cut",
+            "barrier",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "1": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "commit",
+            "barrier",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "2": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "barrier",
+            "commit",
+            "ack"
+          ],
+          "runner": "followup"
+        },
+        "3": {
+          "events": [
+            "stage",
+            "transfer",
+            "cut",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "4": {
+          "events": [
+            "stage",
+            "cut",
+            "barrier",
+            "ack",
+            "transfer",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "5": {
+          "events": [
+            "cut",
+            "stage",
+            "transfer",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "6": {
+          "events": [
+            "cut",
+            "barrier",
+            "ack",
+            "stage",
+            "transfer",
+            "commit"
+          ],
+          "runner": "followup"
+        },
+        "7": {
+          "events": [
+            "stage",
+            "cut",
+            "transfer",
+            "barrier",
+            "ack",
+            "commit"
+          ],
+          "runner": "followup"
+        }
+      }
+    }
+  ],
+  "expected_after_cut": {
+    "F1-M09": {
+      "claim": [
+        "INVALIDATE",
+        null
+      ],
+      "final_answer": [
+        "REPLAY",
+        null
+      ]
+    },
+    "F1-M10": {
+      "claim": [
+        "INVALIDATE",
+        null
+      ],
+      "final_answer": [
+        "REPLAY",
+        "target:new"
+      ]
+    },
+    "F1-M12": {
+      "claim": [
+        "UNCHANGED",
+        "target:old"
+      ],
+      "final_answer": [
+        "UNCHANGED",
+        "target:old"
+      ]
+    },
+    "F1-M15": {
+      "claim": [
+        "PRESERVE",
+        "target:old"
+      ],
+      "final_answer": [
+        "REPLAY",
+        null
+      ]
+    }
+  },
+  "fault": "observed memory lineage intersects the root retired by the runner",
+  "fidelity": "APPROXIMATION",
+  "legacy_version": "b5-dependency-rollback-v1",
+  "mode": "G2-B5-release-pilot",
+  "model_calls": 0,
+  "policies": [
+    "P1",
+    "P2"
+  ],
+  "roles": [
+    "claim",
+    "final_answer"
+  ],
+  "script_sha256": "303eceab371c64dc4cc772511a3d2debc83b0d8ce6dd2d3e61876e4c3e9a8db6",
+  "trust_score_filter": false,
+  "upstream_commit": "713724491b9bbc6e55f0f9d8723da0eb0766ced7"
+}

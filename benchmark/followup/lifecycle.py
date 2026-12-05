@@ -19,15 +19,15 @@ LIFECYCLE_CASES = (
 
 
 def expected(scenario, payload, original, replay, *, alternate=(), handles=(),
-             replacement=(), continued_use=()):
+             replacement=(), continued_use=(), root="A"):
     units = {
         "target": Unit(scenario, payload, frozenset(original),
                        alternate=frozenset(alternate) if alternate else None,
-                       replay=frozenset(replay), handles=frozenset(handles)),
+                       replay=frozenset(replay) if replay else None, handles=frozenset(handles)),
         "sibling": Unit(scenario + "/sibling", "independent:3", frozenset({C}),
                         replay=frozenset({C})),
     }
-    return Manifest("A", units, INITIAL, frozenset(replacement), frozenset(continued_use))
+    return Manifest(root, units, INITIAL, frozenset(replacement), frozenset(continued_use))
 
 
 # Fixed requirements are separate from runtime Plan, payload rendering and adapters.

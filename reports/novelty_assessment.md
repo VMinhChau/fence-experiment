@@ -25,3 +25,9 @@ G1 và G3 có bằng chứng trong phạm vi tuần tự tổng hợp. G2 chỉ 
 | V3 và mở rộng | `HOLD`. Dữ liệu V1 chưa cho thấy lợi ích bổ sung đủ cho kết hợp. Đối chiếu nhiều workload, đối chứng thành phần và độ trung thực mở rộng vẫn cần đánh giá. |
 
 Bằng chứng benchmark chủ yếu cho phép tái hiện sự khác biệt giữa truy nguyên lịch sử, quyền dùng tiếp, lọc trước suy luận, gắn lại đúng hiệu ứng và tái tạo. Cần đánh giá riêng các tuyên bố về cơ chế, tính mới tích hợp, bảo đảm hình thức, phương pháp đo và thực nghiệm. [C1–C9](semantic_revocation_evaluation.md) · [L1–L7](v2_regression_validation.md) · [Đánh đổi](safety_utility_tradeoff.md) · [Nguồn IFC](sound_ifc_method_selection.md)
+
+## 3. Đối chiếu upstream tại biên prompt V2
+
+B11 gốc kiểm quyền dựa trên nhãn ở sink rồi có thể tái tạo. V2 thêm lọc trước suy luận và gắn nhãn theo các kênh thực gửi. Khi B11 dùng cùng bộ lọc và cùng nguồn gốc, chạy lại 44 cặp mock và 18 cặp phát lại Groq cho thấy prompt, phản hồi và hiệu ứng khớp. Đối chiếu trực tiếp mã upstream FIDES khớp 576/576 cấu hình lọc và hợp nhãn khi cùng tập quyền epoch được cung cấp cho các phép kiểm. [Bằng chứng mới](sound_ifc_method_selection.md#fides-upstream-prompt-boundary)
+
+`NO-GO` cho tuyên bố phép lọc và hợp nhãn hiện tại của V2 tự tạo ra cơ chế IFC mới. V2 giữ `CONDITIONAL GO` như cấu hình triển khai và đánh giá thu hồi trên các kênh được ghi. Kết quả cho phép quy lợi ích đã quan sát về các thành phần dùng chung với B11 có lọc. Đối chiếu toàn hệ thống upstream vẫn `HOLD` và là quyết định riêng với đánh giá tính mới V2. [Phạm vi benchmark cục bộ](expansion_gate_audit.md#phase11-local-full-scope)

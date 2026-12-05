@@ -1,0 +1,72 @@
+{
+  "by_family": {
+    "F1": {
+      "archived_keys": 64,
+      "archived_matches": 64,
+      "effects": 819,
+      "equal_pairs": 448,
+      "pairs": 448,
+      "persisted_matches": 448
+    },
+    "F2": {
+      "archived_keys": 64,
+      "archived_matches": 64,
+      "effects": 748,
+      "equal_pairs": 416,
+      "pairs": 416,
+      "persisted_matches": 416
+    },
+    "F3": {
+      "archived_keys": 64,
+      "archived_matches": 64,
+      "effects": 606,
+      "equal_pairs": 352,
+      "pairs": 352,
+      "persisted_matches": 352
+    },
+    "F4": {
+      "archived_keys": 64,
+      "archived_matches": 64,
+      "effects": 584,
+      "equal_pairs": 320,
+      "pairs": 320,
+      "persisted_matches": 320
+    },
+    "F5": {
+      "archived_keys": 112,
+      "archived_matches": 112,
+      "effects": 677,
+      "equal_pairs": 384,
+      "pairs": 384,
+      "persisted_matches": 384
+    },
+    "F6": {
+      "archived_keys": 112,
+      "archived_matches": 112,
+      "effects": 576,
+      "equal_pairs": 288,
+      "pairs": 288,
+      "persisted_matches": 288
+    },
+    "F7": {
+      "archived_keys": 112,
+      "archived_matches": 112,
+      "effects": 384,
+      "equal_pairs": 192,
+      "pairs": 192,
+      "persisted_matches": 192
+    }
+  },
+  "candidate_version": "b12-durable-online-sink-candidate-v1",
+  "decision": "CALIBRATED_MAIN_PROFILE",
+  "failed_checks": [],
+  "model_calls": 0,
+  "totals": {
+    "archived_keys": 592,
+    "archived_matches": 592,
+    "effects": 4394,
+    "equal_pairs": 2400,
+    "pairs": 2400,
+    "persisted_matches": 2400
+  }
+}

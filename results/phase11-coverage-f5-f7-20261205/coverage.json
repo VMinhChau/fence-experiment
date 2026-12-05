@@ -1,0 +1,47 @@
+{
+  "cases": [
+    "F5-X1",
+    "F5-X2",
+    "F6-X1",
+    "F6-X2",
+    "F7-X1",
+    "F7-X2"
+  ],
+  "distinct_schedules": 48,
+  "functional_errors": 0,
+  "mechanisms": [
+    "authority-enforcement",
+    "chronomem",
+    "dependency-rollback",
+    "epoch",
+    "fence",
+    "ietf",
+    "ifc",
+    "memtxn",
+    "naive",
+    "paper1",
+    "paper2",
+    "reset",
+    "restart"
+  ],
+  "policies": [
+    "P1",
+    "P2"
+  ],
+  "post_ack_violations_by_profile": {
+    "authority-enforcement": 35,
+    "chronomem": 35,
+    "epoch": 35,
+    "memtxn": 35,
+    "naive": 35,
+    "restart": 21
+  },
+  "runs": 1248,
+  "sha256": {
+    "extension.jsonl": "2e5235dd540834c807d9518cdec2928f889816304255ec034cc446f46de2b0a5",
+    "extension_manifest.json": "da8a1fa6a16d59666ea15b9a737c1c2791be0837c56970bcdf0fec26ed6aeb15",
+    "extension_summary.json": "88b0771ce53f3c1c4b763d54134b6e3e96b4df3c8d6a25c04291f2c9194055c9",
+    "extension_traces.jsonl.gz": "c4c0285a0002ef0568ed34b6cda6ba0a138fef173f7736e11316953b838321c6"
+  },
+  "valid_acks": 1248
+}

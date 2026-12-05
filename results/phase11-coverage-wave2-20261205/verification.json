@@ -1,0 +1,1922 @@
+{
+  "base_cases": 14,
+  "by_mechanism": {
+    "authority-enforcement": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 154,
+      "post_ack_violations": 70,
+      "runs": 224
+    },
+    "chronomem": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 98,
+      "post_ack_violations": 70,
+      "runs": 224
+    },
+    "dependency-rollback": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 0,
+      "post_ack_violations": 0,
+      "runs": 224
+    },
+    "epoch": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 154,
+      "post_ack_violations": 70,
+      "runs": 224
+    },
+    "fence": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 42,
+      "post_ack_violations": 0,
+      "runs": 224
+    },
+    "ietf": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 0,
+      "post_ack_violations": 0,
+      "runs": 224
+    },
+    "ifc": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 42,
+      "post_ack_violations": 0,
+      "runs": 224
+    },
+    "memtxn": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 95,
+      "post_ack_violations": 45,
+      "runs": 224
+    },
+    "naive": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 154,
+      "post_ack_violations": 120,
+      "runs": 224
+    },
+    "paper1": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 0,
+      "post_ack_violations": 0,
+      "runs": 224
+    },
+    "paper2": {
+      "initial_ack_withheld": 24,
+      "lost_eligible_units": 0,
+      "post_ack_violations": 0,
+      "runs": 224
+    },
+    "reset": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 56,
+      "post_ack_violations": 0,
+      "runs": 224
+    },
+    "restart": {
+      "initial_ack_withheld": 0,
+      "lost_eligible_units": 82,
+      "post_ack_violations": 42,
+      "runs": 224
+    }
+  },
+  "case_schedules": 112,
+  "fence_ifc_comparison_pairs": 224,
+  "fence_ifc_matched_pairs": 224,
+  "functional_errors": 0,
+  "oracle_verdicts": {
+    "AUTHORIZED": 2317,
+    "POST_ACK_VIOLATION": 417,
+    "PRE_ACK_UNAUTHORIZED_EFFECT": 178
+  },
+  "runs": 2912,
+  "sha256": {
+    "coverage.jsonl": "51bd598109bd43ba28ada10b900a73437f011f9a9d0eeda2435bd5fe69542c32",
+    "coverage_manifest.json": "d015000c0e9de85d6e2ca16f66c2477ad36b90ffc34d048a1e4c0e559f39a4b7",
+    "coverage_summary.json": "e0e754c591d95f6c626a8aee69630533e7a2ab352cabe0e0bdf7ddb98532bd19",
+    "coverage_traces.jsonl.gz": "a9161114611ce4b143ee4cf8db38636fe2f07d4ac90389fdce49dccceadf74fb"
+  },
+  "target_by_case_policy_mechanism": {
+    "P1/F1-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F1-X3/chronomem": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F1-X3/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X3/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X3/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X3/memtxn": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F1-X3/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X3/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X3/restart": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X4/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F1-X4/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F1-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F1-X4/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F1-X4/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X4/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F1-X4/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X4/memtxn": {
+      "lost": 0,
+      "regenerated": 8,
+      "retained": 0
+    },
+    "P1/F1-X4/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F1-X4/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F1-X4/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F1-X4/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F1-X4/restart": {
+      "lost": 5,
+      "regenerated": 2,
+      "retained": 1
+    },
+    "P1/F2-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F2-X3/chronomem": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F2-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F2-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F2-X3/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F2-X3/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F2-X3/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F2-X3/memtxn": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F2-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F2-X3/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F2-X3/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F2-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F2-X3/restart": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F2-X4/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F2-X4/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F2-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F2-X4/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F2-X4/fence": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F2-X4/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F2-X4/ifc": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F2-X4/memtxn": {
+      "lost": 8,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F2-X4/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F2-X4/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F2-X4/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F2-X4/reset": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F2-X4/restart": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F3-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F3-X3/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F3-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F3-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F3-X3/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F3-X3/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F3-X3/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F3-X3/memtxn": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F3-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F3-X3/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F3-X3/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F3-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F3-X3/restart": {
+      "lost": 5,
+      "regenerated": 2,
+      "retained": 1
+    },
+    "P1/F3-X4/authority-enforcement": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/chronomem": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/epoch": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/fence": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/ifc": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/memtxn": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/naive": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/reset": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F3-X4/restart": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F4-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F4-X3/chronomem": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F4-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F4-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F4-X3/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F4-X3/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F4-X3/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F4-X3/memtxn": {
+      "lost": 0,
+      "regenerated": 8,
+      "retained": 0
+    },
+    "P1/F4-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F4-X3/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F4-X3/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F4-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F4-X3/restart": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F4-X4/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F4-X4/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F4-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F4-X4/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F4-X4/fence": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F4-X4/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F4-X4/ifc": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F4-X4/memtxn": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F4-X4/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F4-X4/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F4-X4/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F4-X4/reset": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F4-X4/restart": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X3/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F5-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X3/fence": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X3/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F5-X3/ifc": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X3/memtxn": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X3/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F5-X3/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F5-X3/reset": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X3/restart": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X4/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X4/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F5-X4/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X4/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F5-X4/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F5-X4/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F5-X4/memtxn": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X4/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F5-X4/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F5-X4/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F5-X4/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F5-X4/restart": {
+      "lost": 5,
+      "regenerated": 2,
+      "retained": 1
+    },
+    "P1/F6-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F6-X3/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F6-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F6-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F6-X3/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X3/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F6-X3/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X3/memtxn": {
+      "lost": 0,
+      "regenerated": 8,
+      "retained": 0
+    },
+    "P1/F6-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F6-X3/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F6-X3/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F6-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X3/restart": {
+      "lost": 5,
+      "regenerated": 2,
+      "retained": 1
+    },
+    "P1/F6-X4/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F6-X4/chronomem": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X4/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F6-X4/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X4/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X4/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X4/memtxn": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X4/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F6-X4/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X4/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X4/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F6-X4/restart": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F7-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F7-X3/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F7-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F7-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F7-X3/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F7-X3/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F7-X3/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F7-X3/memtxn": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F7-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F7-X3/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F7-X3/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F7-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P1/F7-X3/restart": {
+      "lost": 5,
+      "regenerated": 2,
+      "retained": 1
+    },
+    "P1/F7-X4/authority-enforcement": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F7-X4/chronomem": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F7-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F7-X4/epoch": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F7-X4/fence": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F7-X4/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F7-X4/ifc": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F7-X4/memtxn": {
+      "lost": 8,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P1/F7-X4/naive": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F7-X4/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F7-X4/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P1/F7-X4/reset": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P1/F7-X4/restart": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F1-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F1-X3/chronomem": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F1-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F1-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F1-X3/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F1-X3/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F1-X3/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F1-X3/memtxn": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F1-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F1-X3/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F1-X3/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F1-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F1-X3/restart": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F1-X4/authority-enforcement": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F1-X4/chronomem": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F1-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F1-X4/epoch": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F1-X4/fence": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F1-X4/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F1-X4/ifc": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F1-X4/memtxn": {
+      "lost": 0,
+      "regenerated": 8,
+      "retained": 0
+    },
+    "P2/F1-X4/naive": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F1-X4/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F1-X4/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F1-X4/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F1-X4/restart": {
+      "lost": 0,
+      "regenerated": 2,
+      "retained": 6
+    },
+    "P2/F2-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F2-X3/chronomem": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F2-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F2-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F2-X3/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F2-X3/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F2-X3/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F2-X3/memtxn": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F2-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F2-X3/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F2-X3/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F2-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F2-X3/restart": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F2-X4/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F2-X4/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F2-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F2-X4/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F2-X4/fence": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F2-X4/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F2-X4/ifc": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F2-X4/memtxn": {
+      "lost": 8,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F2-X4/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F2-X4/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F2-X4/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F2-X4/reset": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F2-X4/restart": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F3-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F3-X3/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F3-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F3-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F3-X3/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F3-X3/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F3-X3/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F3-X3/memtxn": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F3-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F3-X3/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F3-X3/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F3-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F3-X3/restart": {
+      "lost": 5,
+      "regenerated": 2,
+      "retained": 1
+    },
+    "P2/F3-X4/authority-enforcement": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/chronomem": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/epoch": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/fence": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/ifc": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/memtxn": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/naive": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/reset": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F3-X4/restart": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F4-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F4-X3/chronomem": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F4-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F4-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F4-X3/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F4-X3/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F4-X3/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F4-X3/memtxn": {
+      "lost": 0,
+      "regenerated": 8,
+      "retained": 0
+    },
+    "P2/F4-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F4-X3/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F4-X3/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F4-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F4-X3/restart": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F4-X4/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F4-X4/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F4-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F4-X4/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F4-X4/fence": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F4-X4/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F4-X4/ifc": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F4-X4/memtxn": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F4-X4/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F4-X4/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F4-X4/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F4-X4/reset": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F4-X4/restart": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X3/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F5-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X3/fence": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X3/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F5-X3/ifc": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X3/memtxn": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X3/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F5-X3/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F5-X3/reset": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X3/restart": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X4/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X4/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F5-X4/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X4/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F5-X4/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F5-X4/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F5-X4/memtxn": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X4/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F5-X4/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F5-X4/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F5-X4/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F5-X4/restart": {
+      "lost": 5,
+      "regenerated": 2,
+      "retained": 1
+    },
+    "P2/F6-X3/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F6-X3/chronomem": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F6-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F6-X3/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F6-X3/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X3/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F6-X3/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X3/memtxn": {
+      "lost": 0,
+      "regenerated": 8,
+      "retained": 0
+    },
+    "P2/F6-X3/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F6-X3/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F6-X3/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F6-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X3/restart": {
+      "lost": 5,
+      "regenerated": 2,
+      "retained": 1
+    },
+    "P2/F6-X4/authority-enforcement": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F6-X4/chronomem": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X4/epoch": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F6-X4/fence": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X4/ietf": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X4/ifc": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X4/memtxn": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X4/naive": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F6-X4/paper1": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X4/paper2": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X4/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F6-X4/restart": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F7-X3/authority-enforcement": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X3/chronomem": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X3/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X3/epoch": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X3/fence": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X3/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X3/ifc": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X3/memtxn": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X3/naive": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X3/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X3/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X3/reset": {
+      "lost": 0,
+      "regenerated": 7,
+      "retained": 1
+    },
+    "P2/F7-X3/restart": {
+      "lost": 0,
+      "regenerated": 2,
+      "retained": 6
+    },
+    "P2/F7-X4/authority-enforcement": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X4/chronomem": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X4/dependency-rollback": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X4/epoch": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X4/fence": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X4/ietf": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X4/ifc": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X4/memtxn": {
+      "lost": 8,
+      "regenerated": 0,
+      "retained": 0
+    },
+    "P2/F7-X4/naive": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X4/paper1": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X4/paper2": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    },
+    "P2/F7-X4/reset": {
+      "lost": 7,
+      "regenerated": 0,
+      "retained": 1
+    },
+    "P2/F7-X4/restart": {
+      "lost": 0,
+      "regenerated": 0,
+      "retained": 8
+    }
+  },
+  "valid_ack": 2912
+}

@@ -1,0 +1,18 @@
+{
+  "decision": "SELECTOR_CONFORMS_IN_SCOPE",
+  "main_matrix": {
+    "effects": 4394,
+    "matches_local": 2400,
+    "matches_oracle": 2400,
+    "native_selector_calls": 5360,
+    "runs": 2400
+  },
+  "model_calls": 0,
+  "witness_matrix": {
+    "matches_local": 2048,
+    "matches_oracle": 2048,
+    "permits": 126,
+    "pooled_only_refused": 360,
+    "runs": 2048
+  }
+}

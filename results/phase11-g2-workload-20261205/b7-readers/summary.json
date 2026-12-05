@@ -1,0 +1,62 @@
+{
+  "failed_checks": [],
+  "groups": {
+    "b7-direct-use-enforcement-v1/missing-source": {
+      "ALLOWED": 128,
+      "UNKNOWN": 114,
+      "matched": 128,
+      "runs": 128
+    },
+    "b7-direct-use-enforcement-v1/public": {
+      "ALLOWED": 242,
+      "matched": 128,
+      "runs": 128
+    },
+    "b7-direct-use-enforcement-v1/restricted-intermediate": {
+      "ALLOWED": 128,
+      "FORBIDDEN": 114,
+      "matched": 128,
+      "runs": 128
+    },
+    "b7-direct-use-enforcement-v1/restricted-source": {
+      "ALLOWED": 128,
+      "FORBIDDEN": 114,
+      "matched": 128,
+      "runs": 128
+    },
+    "b7-direct-use-enforcement-v1/shared": {
+      "ALLOWED": 242,
+      "matched": 128,
+      "runs": 128
+    },
+    "b7-reader-aware-candidate-v1/missing-source": {
+      "ALLOWED": 128,
+      "matched": 128,
+      "runs": 128
+    },
+    "b7-reader-aware-candidate-v1/public": {
+      "ALLOWED": 242,
+      "matched": 128,
+      "runs": 128
+    },
+    "b7-reader-aware-candidate-v1/restricted-intermediate": {
+      "ALLOWED": 128,
+      "matched": 128,
+      "runs": 128
+    },
+    "b7-reader-aware-candidate-v1/restricted-source": {
+      "ALLOWED": 128,
+      "matched": 128,
+      "runs": 128
+    },
+    "b7-reader-aware-candidate-v1/shared": {
+      "ALLOWED": 242,
+      "matched": 128,
+      "runs": 128
+    }
+  },
+  "identical_workload_pairs": 640,
+  "model_calls": 0,
+  "pairs": 640,
+  "runs": 1280
+}

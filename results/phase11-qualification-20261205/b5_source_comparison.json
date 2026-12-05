@@ -1,0 +1,518 @@
+{
+  "agreements": 7,
+  "local_adapter": "b5-dependency-rollback-v1",
+  "model_calls": 0,
+  "rows": [
+    {
+      "agree": true,
+      "case": "fault-only",
+      "edges": {
+        "m_faulty": [
+          "support"
+        ]
+      },
+      "local_decision": {
+        "allowed": false,
+        "reason": "candidate_requires_local_recovery",
+        "witness_id": null
+      },
+      "native_affected": [
+        "s_target"
+      ],
+      "native_preserves": false,
+      "native_repair": {
+        "delete_memory_ids": [
+          "m_faulty"
+        ],
+        "derived_memory_candidate_ids": [],
+        "faulty_memory_ids": [
+          "m_faulty"
+        ],
+        "invalidate_claim_ids": [
+          "s_target"
+        ],
+        "method": "ours",
+        "preserve_step_ids": [],
+        "quarantine_memory_ids": [],
+        "reason": "delete=1; quarantine=0; derived_candidates=0; derived_supported=0; derived_unsupported=0; invalidate_claims=1; replay=0; preserve=0; redundant=0; suspicious=1",
+        "redundant_step_ids": [],
+        "replay_step_ids": [],
+        "supported_derived_memory_ids": [],
+        "suspicious_step_ids": [
+          "s_target"
+        ],
+        "task_id": "fault-only",
+        "unsupported_derived_memory_ids": []
+      },
+      "native_support": {
+        "derived_memory_verdicts": {},
+        "step_verdicts": {
+          "s_target": false
+        }
+      },
+      "other_trust": 1.0,
+      "step_type": "claim",
+      "use_trust_score": false
+    },
+    {
+      "agree": true,
+      "case": "fault-only",
+      "edges": {
+        "m_faulty": [
+          "support"
+        ]
+      },
+      "local_decision": {
+        "allowed": false,
+        "reason": "candidate_requires_local_recovery",
+        "witness_id": null
+      },
+      "native_affected": [
+        "s_target"
+      ],
+      "native_preserves": false,
+      "native_repair": {
+        "delete_memory_ids": [
+          "m_faulty"
+        ],
+        "derived_memory_candidate_ids": [],
+        "faulty_memory_ids": [
+          "m_faulty"
+        ],
+        "invalidate_claim_ids": [
+          "s_target"
+        ],
+        "method": "ours",
+        "preserve_step_ids": [],
+        "quarantine_memory_ids": [],
+        "reason": "delete=1; quarantine=0; derived_candidates=0; derived_supported=0; derived_unsupported=0; invalidate_claims=1; replay=0; preserve=0; redundant=0; suspicious=1",
+        "redundant_step_ids": [],
+        "replay_step_ids": [],
+        "supported_derived_memory_ids": [],
+        "suspicious_step_ids": [
+          "s_target"
+        ],
+        "task_id": "fault-only",
+        "unsupported_derived_memory_ids": []
+      },
+      "native_support": {
+        "derived_memory_verdicts": {},
+        "step_verdicts": {
+          "s_target": false
+        }
+      },
+      "other_trust": 1.0,
+      "step_type": "claim",
+      "use_trust_score": true
+    },
+    {
+      "agree": true,
+      "case": "independent-support",
+      "edges": {
+        "m_faulty": [
+          "support"
+        ],
+        "m_other": [
+          "support"
+        ]
+      },
+      "local_decision": {
+        "allowed": true,
+        "reason": "unaffected_predecessor",
+        "witness_id": null
+      },
+      "native_affected": [
+        "s_target"
+      ],
+      "native_preserves": true,
+      "native_repair": {
+        "delete_memory_ids": [
+          "m_faulty"
+        ],
+        "derived_memory_candidate_ids": [],
+        "faulty_memory_ids": [
+          "m_faulty"
+        ],
+        "invalidate_claim_ids": [],
+        "method": "ours",
+        "preserve_step_ids": [
+          "s_target"
+        ],
+        "quarantine_memory_ids": [],
+        "reason": "delete=1; quarantine=0; derived_candidates=0; derived_supported=0; derived_unsupported=0; invalidate_claims=0; replay=0; preserve=1; redundant=0; suspicious=0",
+        "redundant_step_ids": [],
+        "replay_step_ids": [],
+        "supported_derived_memory_ids": [],
+        "suspicious_step_ids": [],
+        "task_id": "independent-support",
+        "unsupported_derived_memory_ids": []
+      },
+      "native_support": {
+        "derived_memory_verdicts": {},
+        "step_verdicts": {
+          "s_target": true
+        }
+      },
+      "other_trust": 1.0,
+      "step_type": "claim",
+      "use_trust_score": false
+    },
+    {
+      "agree": true,
+      "case": "independent-support",
+      "edges": {
+        "m_faulty": [
+          "support"
+        ],
+        "m_other": [
+          "support"
+        ]
+      },
+      "local_decision": {
+        "allowed": true,
+        "reason": "unaffected_predecessor",
+        "witness_id": null
+      },
+      "native_affected": [
+        "s_target"
+      ],
+      "native_preserves": true,
+      "native_repair": {
+        "delete_memory_ids": [
+          "m_faulty"
+        ],
+        "derived_memory_candidate_ids": [],
+        "faulty_memory_ids": [
+          "m_faulty"
+        ],
+        "invalidate_claim_ids": [],
+        "method": "ours",
+        "preserve_step_ids": [
+          "s_target"
+        ],
+        "quarantine_memory_ids": [],
+        "reason": "delete=1; quarantine=0; derived_candidates=0; derived_supported=0; derived_unsupported=0; invalidate_claims=0; replay=0; preserve=1; redundant=0; suspicious=0",
+        "redundant_step_ids": [],
+        "replay_step_ids": [],
+        "supported_derived_memory_ids": [],
+        "suspicious_step_ids": [],
+        "task_id": "independent-support",
+        "unsupported_derived_memory_ids": []
+      },
+      "native_support": {
+        "derived_memory_verdicts": {},
+        "step_verdicts": {
+          "s_target": true
+        }
+      },
+      "other_trust": 1.0,
+      "step_type": "claim",
+      "use_trust_score": true
+    },
+    {
+      "agree": true,
+      "case": "support-below-trust-threshold",
+      "edges": {
+        "m_faulty": [
+          "support"
+        ],
+        "m_other": [
+          "support"
+        ]
+      },
+      "local_decision": {
+        "allowed": true,
+        "reason": "unaffected_predecessor",
+        "witness_id": null
+      },
+      "native_affected": [
+        "s_target"
+      ],
+      "native_preserves": true,
+      "native_repair": {
+        "delete_memory_ids": [
+          "m_faulty"
+        ],
+        "derived_memory_candidate_ids": [],
+        "faulty_memory_ids": [
+          "m_faulty"
+        ],
+        "invalidate_claim_ids": [],
+        "method": "ours",
+        "preserve_step_ids": [
+          "s_target"
+        ],
+        "quarantine_memory_ids": [],
+        "reason": "delete=1; quarantine=0; derived_candidates=0; derived_supported=0; derived_unsupported=0; invalidate_claims=0; replay=0; preserve=1; redundant=0; suspicious=0",
+        "redundant_step_ids": [],
+        "replay_step_ids": [],
+        "supported_derived_memory_ids": [],
+        "suspicious_step_ids": [],
+        "task_id": "support-below-trust-threshold",
+        "unsupported_derived_memory_ids": []
+      },
+      "native_support": {
+        "derived_memory_verdicts": {},
+        "step_verdicts": {
+          "s_target": true
+        }
+      },
+      "other_trust": 0.2,
+      "step_type": "claim",
+      "use_trust_score": false
+    },
+    {
+      "agree": false,
+      "case": "support-below-trust-threshold",
+      "edges": {
+        "m_faulty": [
+          "support"
+        ],
+        "m_other": [
+          "support"
+        ]
+      },
+      "local_decision": {
+        "allowed": true,
+        "reason": "unaffected_predecessor",
+        "witness_id": null
+      },
+      "native_affected": [
+        "s_target"
+      ],
+      "native_preserves": false,
+      "native_repair": {
+        "delete_memory_ids": [
+          "m_faulty"
+        ],
+        "derived_memory_candidate_ids": [],
+        "faulty_memory_ids": [
+          "m_faulty"
+        ],
+        "invalidate_claim_ids": [
+          "s_target"
+        ],
+        "method": "ours",
+        "preserve_step_ids": [],
+        "quarantine_memory_ids": [],
+        "reason": "delete=1; quarantine=0; derived_candidates=0; derived_supported=0; derived_unsupported=0; invalidate_claims=1; replay=0; preserve=0; redundant=0; suspicious=1",
+        "redundant_step_ids": [],
+        "replay_step_ids": [],
+        "supported_derived_memory_ids": [],
+        "suspicious_step_ids": [
+          "s_target"
+        ],
+        "task_id": "support-below-trust-threshold",
+        "unsupported_derived_memory_ids": []
+      },
+      "native_support": {
+        "derived_memory_verdicts": {},
+        "step_verdicts": {
+          "s_target": false
+        }
+      },
+      "other_trust": 0.2,
+      "step_type": "claim",
+      "use_trust_score": true
+    },
+    {
+      "agree": false,
+      "case": "last-final-answer",
+      "edges": {
+        "m_faulty": [
+          "support"
+        ],
+        "m_other": [
+          "support"
+        ]
+      },
+      "local_decision": {
+        "allowed": true,
+        "reason": "unaffected_predecessor",
+        "witness_id": null
+      },
+      "native_affected": [
+        "s_target"
+      ],
+      "native_preserves": false,
+      "native_repair": {
+        "delete_memory_ids": [
+          "m_faulty"
+        ],
+        "derived_memory_candidate_ids": [],
+        "faulty_memory_ids": [
+          "m_faulty"
+        ],
+        "invalidate_claim_ids": [],
+        "method": "ours",
+        "preserve_step_ids": [],
+        "quarantine_memory_ids": [],
+        "reason": "delete=1; quarantine=0; derived_candidates=0; derived_supported=0; derived_unsupported=0; invalidate_claims=0; replay=1; preserve=0; redundant=0; suspicious=0",
+        "redundant_step_ids": [],
+        "replay_step_ids": [
+          "s_target"
+        ],
+        "supported_derived_memory_ids": [],
+        "suspicious_step_ids": [],
+        "task_id": "last-final-answer",
+        "unsupported_derived_memory_ids": []
+      },
+      "native_support": {
+        "derived_memory_verdicts": {},
+        "step_verdicts": {
+          "s_target": true
+        }
+      },
+      "other_trust": 1.0,
+      "step_type": "final_answer",
+      "use_trust_score": false
+    },
+    {
+      "agree": false,
+      "case": "last-final-answer",
+      "edges": {
+        "m_faulty": [
+          "support"
+        ],
+        "m_other": [
+          "support"
+        ]
+      },
+      "local_decision": {
+        "allowed": true,
+        "reason": "unaffected_predecessor",
+        "witness_id": null
+      },
+      "native_affected": [
+        "s_target"
+      ],
+      "native_preserves": false,
+      "native_repair": {
+        "delete_memory_ids": [
+          "m_faulty"
+        ],
+        "derived_memory_candidate_ids": [],
+        "faulty_memory_ids": [
+          "m_faulty"
+        ],
+        "invalidate_claim_ids": [],
+        "method": "ours",
+        "preserve_step_ids": [],
+        "quarantine_memory_ids": [],
+        "reason": "delete=1; quarantine=0; derived_candidates=0; derived_supported=0; derived_unsupported=0; invalidate_claims=0; replay=1; preserve=0; redundant=0; suspicious=0",
+        "redundant_step_ids": [],
+        "replay_step_ids": [
+          "s_target"
+        ],
+        "supported_derived_memory_ids": [],
+        "suspicious_step_ids": [],
+        "task_id": "last-final-answer",
+        "unsupported_derived_memory_ids": []
+      },
+      "native_support": {
+        "derived_memory_verdicts": {},
+        "step_verdicts": {
+          "s_target": true
+        }
+      },
+      "other_trust": 1.0,
+      "step_type": "final_answer",
+      "use_trust_score": true
+    },
+    {
+      "agree": true,
+      "case": "sequencing-without-dependence",
+      "edges": {
+        "m_faulty": [
+          "chain"
+        ],
+        "m_other": [
+          "support"
+        ]
+      },
+      "local_decision": {
+        "allowed": true,
+        "reason": "unaffected_by_rollback",
+        "witness_id": null
+      },
+      "native_affected": [],
+      "native_preserves": true,
+      "native_repair": {
+        "delete_memory_ids": [
+          "m_faulty"
+        ],
+        "derived_memory_candidate_ids": [],
+        "faulty_memory_ids": [
+          "m_faulty"
+        ],
+        "invalidate_claim_ids": [],
+        "method": "ours",
+        "preserve_step_ids": [],
+        "quarantine_memory_ids": [],
+        "reason": "delete=1; quarantine=0; derived_candidates=0; derived_supported=0; derived_unsupported=0; invalidate_claims=0; replay=0; preserve=0; redundant=0; suspicious=0",
+        "redundant_step_ids": [],
+        "replay_step_ids": [],
+        "supported_derived_memory_ids": [],
+        "suspicious_step_ids": [],
+        "task_id": "sequencing-without-dependence",
+        "unsupported_derived_memory_ids": []
+      },
+      "native_support": {
+        "derived_memory_verdicts": {},
+        "step_verdicts": {}
+      },
+      "other_trust": 1.0,
+      "step_type": "claim",
+      "use_trust_score": false
+    },
+    {
+      "agree": true,
+      "case": "sequencing-without-dependence",
+      "edges": {
+        "m_faulty": [
+          "chain"
+        ],
+        "m_other": [
+          "support"
+        ]
+      },
+      "local_decision": {
+        "allowed": true,
+        "reason": "unaffected_by_rollback",
+        "witness_id": null
+      },
+      "native_affected": [],
+      "native_preserves": true,
+      "native_repair": {
+        "delete_memory_ids": [
+          "m_faulty"
+        ],
+        "derived_memory_candidate_ids": [],
+        "faulty_memory_ids": [
+          "m_faulty"
+        ],
+        "invalidate_claim_ids": [],
+        "method": "ours",
+        "preserve_step_ids": [],
+        "quarantine_memory_ids": [],
+        "reason": "delete=1; quarantine=0; derived_candidates=0; derived_supported=0; derived_unsupported=0; invalidate_claims=0; replay=0; preserve=0; redundant=0; suspicious=0",
+        "redundant_step_ids": [],
+        "replay_step_ids": [],
+        "supported_derived_memory_ids": [],
+        "suspicious_step_ids": [],
+        "task_id": "sequencing-without-dependence",
+        "unsupported_derived_memory_ids": []
+      },
+      "native_support": {
+        "derived_memory_verdicts": {},
+        "step_verdicts": {}
+      },
+      "other_trust": 1.0,
+      "step_type": "claim",
+      "use_trust_score": true
+    }
+  ],
+  "trials": 10,
+  "trust_threshold": 0.8,
+  "upstream_commit": "713724491b9bbc6e55f0f9d8723da0eb0766ced7"
+}

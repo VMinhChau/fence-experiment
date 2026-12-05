@@ -26,11 +26,12 @@ def run_key(plan, seed, mechanism, policy_id, repetition=None):
     return f"{key}-rep{repetition}" if repetition is not None else key
 
 
-def run_one(plan, seed, mechanism, policy_id, *, profile=DEFAULT_PROFILE, executor=execute, repetition=None):
+def run_one(plan, seed, mechanism, policy_id, *, profile=DEFAULT_PROFILE, executor=execute,
+            repetition=None, gold=None):
     adapter_class = ADAPTER_PROFILES[profile][mechanism]
     policy = Policy(policy_id, frozenset({"A"}) if plan.continued_use else frozenset())
     adapter = adapter_class(policy, INITIAL)
-    manifest = manifest_for(plan.scenario)
+    manifest = manifest_for(plan.scenario) if gold is None else gold
     family = plan.scenario.split("-")[0]
     key = run_key(plan, seed, mechanism, policy_id, repetition)
     assumption = {

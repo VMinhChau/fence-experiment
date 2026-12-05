@@ -1,0 +1,136 @@
+{
+  "archives": {
+    "followup/original_baselines_20261130_v1/extension.jsonl": {
+      "rows": 1664,
+      "scope": "all",
+      "sha256": "2519d1405bc52c4f0c12752ba5fe2a9d3c30be2929c5bdf08222e7110ffd5858"
+    },
+    "followup/original_baselines_20261130_v1/raw/original-v1-p1.jsonl": {
+      "rows": 546,
+      "scope": "all",
+      "sha256": "945ae4eaebd320f46ffe1c43ebd25d886dadd9a211375f971d0000e722e48b03"
+    },
+    "followup/original_baselines_20261130_v1/raw/original-v1-p2.jsonl": {
+      "rows": 546,
+      "scope": "all",
+      "sha256": "620e6de336e7329e05ce6cfc1a59bea50efcc79480753272f9f7873da2b0710f"
+    },
+    "phase11-catalog-20261205/catalog/runs.jsonl": {
+      "rows": 1808,
+      "scope": "fence-only",
+      "sha256": "ff319f302824f1ee8bf573aca8385c5e16a1fd381deca5677ad95a2400866080"
+    },
+    "phase11-coverage-f5-f7-20261205/extension.jsonl": {
+      "rows": 1248,
+      "scope": "all",
+      "sha256": "2e5235dd540834c807d9518cdec2928f889816304255ec034cc446f46de2b0a5"
+    },
+    "phase11-coverage-wave2-20261205/coverage.jsonl": {
+      "rows": 2912,
+      "scope": "all",
+      "sha256": "51bd598109bd43ba28ada10b900a73437f011f9a9d0eeda2435bd5fe69542c32"
+    },
+    "phase11-g2-continuation-20261205/controls/epoch/runs.jsonl": {
+      "rows": 1808,
+      "scope": "epoch-only",
+      "sha256": "2ae8cf41c88350dd8271ee611dd379bd7c2ea4695b7dad421bef6b076b061b9b"
+    },
+    "phase11-g2-continuation-20261205/controls/naive/runs.jsonl": {
+      "rows": 1808,
+      "scope": "naive-only",
+      "sha256": "dec5aad57687b8d5fb9709c1e25c7c6e36dc7d567695956b9bd6c5a1f8f7637e"
+    },
+    "phase11-g2-continuation-20261205/controls/reset/runs.jsonl": {
+      "rows": 1808,
+      "scope": "reset-only",
+      "sha256": "04a6e57b28556a6facea17aefb102fe1281c3da852e733a7de734ce3fde09553"
+    },
+    "phase11-g2-continuation-20261205/controls/restart/runs.jsonl": {
+      "rows": 1808,
+      "scope": "restart-only",
+      "sha256": "4ee85821d65e81e7857a490439dd28c675ebce6c90f7d439e029c8c8a44c1f07"
+    },
+    "phase11-g2-continuation-20261205/ifc-catalog/runs.jsonl": {
+      "rows": 1808,
+      "scope": "ifc-only",
+      "sha256": "96539a0036aee34e370a7c4145313079da06260c1fec6260e99a1b5bcee2f04b"
+    },
+    "phase11-qualification-20261205/runs.jsonl": {
+      "rows": 1560,
+      "scope": "all",
+      "sha256": "8a2e5f17a35e917a21c53b7310a65c8e0c180d92101c3c7c4a6dc05467e68e70"
+    }
+  },
+  "base_cases": 150,
+  "calibrated_b12": {
+    "archive": "phase11-g2-b12-main-20261205/b12",
+    "fidelity": "APPROXIMATION",
+    "rechecked_archived_rows": 592,
+    "rows": 2400,
+    "scope": "calibrated-local-B12-main",
+    "sha256": "5d0a45d222b74d5e0fe2f95b06bfee095f8b78dede9e90e8881f6b8b89a0916d",
+    "version": "b12-durable-online-sink-candidate-v1"
+  },
+  "calibrated_b6": {
+    "archive": "phase11-g2-b6-main-20261205/b6",
+    "fidelity": "APPROXIMATION",
+    "rechecked_archived_rows": 592,
+    "rows": 2400,
+    "scope": "calibrated-local-B6-main",
+    "sha256": "3cd061b4a0acafb823a76707e99c5f0484c8f5e42a7844164eb6cf3eb0e52355",
+    "version": "b6-durable-active-map-candidate-v1"
+  },
+  "calibrated_b7": {
+    "archive": "phase11-g2-main-calibration-20261205/b7",
+    "fidelity": "APPROXIMATION",
+    "rechecked_archived_rows": 592,
+    "rows": 2400,
+    "scope": "calibrated-local-B7-main",
+    "sha256": "0f81df37a8b834a92831a9a6657afc10cccae7cbbdb1120fc9ca8281d01160cd",
+    "version": "b7-reader-aware-candidate-v1"
+  },
+  "context_schedules": 30,
+  "decision": "HOLD",
+  "fence_ifc_comparison": {
+    "differences_by_metric": {},
+    "matching_pairs": 2400,
+    "metrics": [
+      "ack",
+      "post_ack_violation",
+      "retained",
+      "regenerated",
+      "effects",
+      "functional_errors",
+      "replay_source_reads"
+    ],
+    "pairs": 2400
+  },
+  "fence_ifc_only_schedules": 0,
+  "fence_only_schedules": 0,
+  "fully_compared_schedules": 296,
+  "fully_unobserved_schedules": 0,
+  "locally_reproduced": {
+    "mechanisms": [
+      "fence",
+      "ifc",
+      "naive",
+      "reset",
+      "restart",
+      "epoch"
+    ],
+    "runs": 14400,
+    "schedules": 1200
+  },
+  "main_comparison_runs": 31200,
+  "main_schedules": 1200,
+  "mode": "preflight-only",
+  "observed_context_runs": 780,
+  "observed_main_runs": 23968,
+  "remaining_by_mechanism": {
+    "chronomem": 1808,
+    "dependency-rollback": 1808,
+    "paper1": 1808,
+    "paper2": 1808
+  },
+  "remaining_main_runs": 7232
+}

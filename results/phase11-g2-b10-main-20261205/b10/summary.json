@@ -1,0 +1,25 @@
+{
+  "controls": {
+    "ack_after_reopen": true,
+    "ack_before_terminal": false,
+    "ack_withheld_when_evidence_missing": {
+      "barrier": true,
+      "terminal": true
+    },
+    "pass": true,
+    "valid_chain": true
+  },
+  "decision": "CALIBRATED_MAIN_PROFILE",
+  "failed_checks": [],
+  "model_calls": 0,
+  "totals": {
+    "archived_matches": 592,
+    "durable_records": 9600,
+    "effects": 4394,
+    "equal_pairs": 2400,
+    "initial_ack_withheld": 245,
+    "pairs": 2400,
+    "persisted_matches": 2400,
+    "post_ack_violation_runs": 0
+  }
+}

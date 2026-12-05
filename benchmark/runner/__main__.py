@@ -39,10 +39,20 @@ def execution_options(parser, args):
         parser.error("Set a positive model call limit and timeout, with 1–6 context pairs")
 
 
-def run_context(source_root, args, manifest, manifest_path, raw_path, trace_root, journal):
+def select_context_cases(source_root, parser, args):
+    inputs = json.loads((source_root / "results/followup/llm_inputs.json").read_text())
+    if args.context_case is None:
+        return inputs[:args.context_count]
+    by_id = {case["id"]: case for case in inputs}
+    if (len(set(args.context_case)) != len(args.context_case)
+            or any(name not in by_id for name in args.context_case)):
+        parser.error("--context-case requires distinct registered case IDs")
+    return [by_id[name] for name in args.context_case]
+
+
+def run_context(inputs, manifest, manifest_path, raw_path, trace_root, journal):
     from benchmark.live.context import run_pair, score_requests
 
-    inputs = json.loads((source_root / "results/followup/llm_inputs.json").read_text())[:args.context_count]
     manifest.update(context_cases=inputs, protected_effect_boundary="none", assumption_status="EXCLUDED")
     write_json(manifest_path, manifest)
     observations = []
@@ -79,12 +89,17 @@ def main():
     parser.add_argument("--replay-file", type=Path)
     parser.add_argument("--timeout", type=int, default=120)
     parser.add_argument("--max-model-calls", type=int, default=1000)
-    parser.add_argument("--context-count", type=int, default=4)
+    context_selection = parser.add_mutually_exclusive_group()
+    context_selection.add_argument("--context-count", type=int, default=4)
+    context_selection.add_argument("--context-case", action="append", help="Registered context pair ID (repeatable)")
     parser.add_argument("--compare-serial", action="store_true")
     args = parser.parse_args()
     if args.suite == "full":
-        parser.exit(2, "Full suite is gated on upstream fidelity, broader fixtures and pilot justification.\n")
+        parser.exit(2, "Full suite remains on HOLD pending source fidelity checks for the comparison scope. "
+                    "See BENCHMARK_PLAN.md and benchmark.followup.phase11_preflight.\n")
     execution_options(parser, args)
+    if args.context_case is not None and args.suite != "live-context":
+        parser.error("--context-case requires --suite live-context")
     profile_adapters = ADAPTER_PROFILES[args.profile]
     if args.baseline is not None and args.baseline not in profile_adapters:
         parser.error(f"baseline {args.baseline} is unavailable in profile {args.profile}")
@@ -100,12 +115,14 @@ def main():
         and (args.seed is None or args.seed == seed)
     ]
     if args.suite == "live-context" and any((args.baseline, args.case, args.family, args.seed is not None)):
-        parser.error("Context arms use --context-count and do not select a mechanism")
+        parser.error("Context arms use --context-count or --context-case and do not select a mechanism")
     if not selected:
         parser.error("the filters selected no instances")
     batch = args.batch or uuid4().hex[:12]
     if not batch or not all(c.isascii() and (c.isalnum() or c in "-_") for c in batch):
         parser.error("batch may contain ASCII letters, digits, underscores and hyphens")
+    source_root = Path(__file__).resolve().parents[2]
+    context_inputs = select_context_cases(source_root, parser, args) if args.suite == "live-context" else None
     adapters = (args.baseline,) if args.baseline else tuple(profile_adapters)
     raw_root = args.output / "raw"
     raw_root.mkdir(parents=True, exist_ok=True)
@@ -121,7 +138,6 @@ def main():
         except ImportError as error:
             parser.error(f"LangGraph import failed: {error}. Install requirements-live.txt in the active venv.")
     trace_root.mkdir()
-    source_root = Path(__file__).resolve().parents[2]
     source_files = sorted([*source_root.glob("benchmark/**/*.py"), source_root / "authority/fence.py"])
     hashes = {
         path.relative_to(source_root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
@@ -157,7 +173,7 @@ def main():
                 manifest["provider_request_policy"] = journal.request_policy
             if args.suite == "live-context":
                 manifest.update(instances=[], mechanisms=[], policy=None)
-                return run_context(source_root, args, manifest, manifest_path, raw_path, trace_root, journal)
+                return run_context(context_inputs, manifest, manifest_path, raw_path, trace_root, journal)
             manifest["release_prompt_version"] = journal.release_prompt_version
         write_json(manifest_path, manifest)
         raw = stack.enter_context(raw_path.open("x", encoding="utf-8"))

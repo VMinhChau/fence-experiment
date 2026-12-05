@@ -31,3 +31,13 @@ Các lượt đã chạy đo tác động kết hợp của lọc ngữ cảnh v
 | Đặt lại toàn cục | Giữ làm đối chứng. Kiểm từng mục giúp giữ ngữ cảnh có tập nhãn còn quyền, để đo chi phí phục hồi và công việc giữ được so với đặt lại. [So sánh chạy thật](semantic_revocation_evaluation.md) |
 
 Lựa chọn này nhằm bao phủ phụ thuộc qua kênh prompt rõ ràng với nguồn gốc đầu vào đầy đủ và đáng tin. Phép hợp cho một chặn trên bảo thủ trên các kênh đã ghi. Mở rộng chặn trên ra mọi phụ thuộc thực tế đòi hỏi kiểm soát toàn bộ luồng áp dụng, nhãn nguồn đúng và dữ liệu được bảo vệ không đi qua trạng thái hay đường điều khiển chưa quan sát được. Các điều kiện này xác định phạm vi lập luận của V2. [Giả định 5](assumption5_analysis.md)
+
+<a id="fides-upstream-prompt-boundary"></a>
+
+## Đối chiếu trực tiếp FIDES tại biên prompt
+
+Kiểm **576 cấu hình xác định** qua hai kênh ngữ cảnh, ba trạng thái quyền gồm trước cắt, sau cắt và sau cấp epoch mới, ba cấu hình P1/P2 có hoặc không cho dùng tiếp A, và hai thời điểm tạo prompt gồm ban đầu và phục hồi. Mỗi kênh có nhãn đã biết lấy từ các epoch đã cấp. Phép thử chạy đường dựng prompt của V2 và B11 có lọc. Cả hai khớp từng prompt và hợp nhãn trên toàn bộ 576 cấu hình. [Đăng ký và revision nguồn](../results/phase11-upstream-ifc-fides-20261205/registration.json) · [Kết quả](../results/phase11-upstream-ifc-fides-20261205/summary.json)
+
+Đối chiếu gọi `PowersetLattice.leq/join` từ notebook FIDES của tác giả và `check_confidentiality_allowed` cùng `combine_labels` từ Microsoft Agent Framework. Với SDK, mỗi atom `(nguồn, epoch)` được mã hóa thành một principal tổng hợp. Harness đưa tập quyền tại thời điểm gửi vào phép đối chiếu dưới dạng tập được phép của đích. Các hàm upstream khớp **576/576** kỳ vọng lọc từng mục và hợp nhãn trên phần được gửi. Phép ánh xạ đo đúng hai phép toán này. Thu hồi động, chính sách P2, bắt cạnh prompt, kiểm lúc commit và tái dẫn xuất thuộc runner RevokeRace-SE. [Notebook FIDES](https://github.com/microsoft/fides/blob/669c046c4adbc56ee49c9672fdd30c54937ea062/Tutorial.ipynb) · [Mã SDK](https://github.com/microsoft/agent-framework/blob/567e4d458b59b83ac9b19088a43a2853094c6df1/python/packages/core/agent_framework/security.py) · [Tái lập](../RUNBOOK.md#reproduce-fides-prompt-boundary)
+
+Lần chạy lại phép đối chứng V2 và B11 dùng cùng bộ lọc khớp **44/44 cặp mock** và **18/18 cặp phát lại Groq** về prompt, phản hồi và hiệu ứng. Trong các biên đã kiểm, bằng chứng cho thấy lọc từng mục và hợp nhãn V2 có thể biểu diễn bằng các phép IFC đã có. Độ trung thực của quy trình thu hồi toàn hệ thống upstream cần bằng chứng ở phạm vi riêng. [Đối chứng cùng bộ lọc](v2_component_and_context_study.md#đối-chiếu-10ah-với-b11-dùng-cùng-bộ-lọc-prompt)

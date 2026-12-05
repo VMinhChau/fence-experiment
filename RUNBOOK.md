@@ -863,3 +863,551 @@ OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-g4-sha-ci.XXXXXX")
 ```
 
 Cohort gồm 144 lượt và 0 lời gọi mô hình. Runner thực thi test thật trên commit ban đầu để tạo biên nhận CI cục bộ, rồi áp dụng hai quy tắc tra cứu biên nhận trước khi cập nhật `main`. Quy tắc theo SHA yêu cầu đúng commit; quy tắc theo cây yêu cầu đúng cây Git, commit cha, test, đầu vào và môi trường. Cả hai kiểm quyền đích riêng trước khi dùng biên nhận. `summary.json` tách số lần chạy lại CI và chênh lệch chi phí ghép cặp sau ACK. [Kết quả cohort](results/g4-sha-ci-20261205/summary.json)
+
+<a id="reproduce-phase11-coverage-f5-f7"></a>
+
+### 9.3. Kiểm thử độ bao phủ F5–F7
+
+```zsh
+OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-coverage.XXXXXX")
+.venv/bin/python -B -m benchmark.followup.suite extension --profile original-v1 \
+  --family F5 --family F6 --family F7 --output "$OUT"
+```
+
+Kỳ vọng 1.248 lượt trên 48 tổ hợp ca–lịch, tính qua 13 cơ chế và P1/P2. Oracle ghi riêng vi phạm sau ACK và lỗi chức năng. [Bản ghi đã xác minh](results/phase11-coverage-f5-f7-20261205/coverage.json)
+
+<a id="reproduce-phase11-coverage-wave2"></a>
+
+### 9.4. Đợt bổ sung F1–F7
+
+```zsh
+OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-wave2.XXXXXX")
+.venv/bin/python -B -m benchmark.followup.suite coverage --profile original-v1 --output "$OUT"
+cmp "$OUT/coverage.jsonl" results/phase11-coverage-wave2-20261205/coverage.jsonl
+```
+
+Kỳ vọng 2.912 lượt trên 14 ca mới và 112 tổ hợp ca–lịch. Không cần gọi mô hình. Các tệp `coverage_manifest.json` và `coverage_summary.json` ghi danh mục, oracle và kết quả theo chính sách, họ kịch bản và adapter. [Bản ghi đã xác minh](results/phase11-coverage-wave2-20261205/verification.json)
+
+<a id="reproduce-phase11-local"></a>
+
+### 9.5. Tái lập benchmark Giai đoạn 11 cục bộ
+
+Chạy cả danh mục 37 ca đã xác minh và đối chiếu bản ghi cùng trace. Lệnh in đường dẫn kết quả ngay khi bắt đầu. Bộ chạy xác định có 6.760 lượt chính và 156 lượt thuộc sáu phép thử CTX riêng. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-local-decision)
+
+```zsh
+(
+  set -e
+  set -o pipefail
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-local.XXXXXX")
+  echo "Kết quả lưu tại $OUT"
+  ORIGINAL=results/followup/original_baselines_20261130_v1
+  WAVE1=results/phase11-coverage-f5-f7-20261205
+  WAVE2=results/phase11-coverage-wave2-20261205
+
+  for POLICY in P1 P2; do
+    BATCH="original-v1-${POLICY:l}"
+    .venv/bin/python -B -m benchmark.runner --suite pilot --profile original-v1 \
+      --policy "$POLICY" --batch "$BATCH" --output "$OUT/pilot"
+    cmp "$ORIGINAL/raw/$BATCH.jsonl" "$OUT/pilot/raw/$BATCH.jsonl"
+    diff -qr "$ORIGINAL/traces/$BATCH" "$OUT/pilot/traces/$BATCH"
+  done
+
+  .venv/bin/python -B -m benchmark.followup.suite extension --profile original-v1 \
+    --family F1 --family F2 --family F3 --family F4 --output "$OUT/original-extension"
+  cmp "$ORIGINAL/extension.jsonl" "$OUT/original-extension/extension.jsonl"
+  cmp "$ORIGINAL/extension_traces.jsonl" "$OUT/original-extension/extension_traces.jsonl"
+
+  .venv/bin/python -B -m benchmark.followup.suite extension --profile original-v1 \
+    --family F5 --family F6 --family F7 --output "$OUT/wave1"
+  cmp "$WAVE1/extension.jsonl" "$OUT/wave1/extension.jsonl"
+  gzip -dc "$WAVE1/extension_traces.jsonl.gz" | cmp - "$OUT/wave1/extension_traces.jsonl"
+
+  .venv/bin/python -B -m benchmark.followup.suite coverage --profile original-v1 --output "$OUT/wave2"
+  cmp "$WAVE2/coverage.jsonl" "$OUT/wave2/coverage.jsonl"
+  gzip -dc "$WAVE2/coverage_traces.jsonl.gz" | cmp - "$OUT/wave2/coverage_traces.jsonl"
+  echo "Đã đối chiếu khớp 6.760 lượt chính và 156 lượt CTX với bản lưu."
+)
+```
+
+`cmp` và `diff` chỉ in khi gặp khác biệt. Dòng cuối xác nhận cả năm bộ bản ghi và trace khớp. [Kiểm toán 37 ca](results/phase11-local-20261205/verification.json)
+
+<a id="reproduce-phase11-qualification"></a>
+
+### 9.6. Kiểm chứng trước khi mở benchmark đầy đủ
+
+Khối lệnh tái lập 936 lượt lịch bổ sung và 624 lượt CTX, rồi đối chiếu B5 với bản mã nguồn tác giả đã ghim. Phần clone GitHub dùng cho đối chiếu B5. Cả hai bước dùng 0 lời gọi mô hình. [Kết quả](reports/expansion_gate_audit.md#phase11-qualification)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-qualification.XXXXXX")
+  SAVED=results/phase11-qualification-20261205
+  echo "Kết quả lưu tại $OUT"
+
+  .venv/bin/python -B -m benchmark.followup.phase11_qualification --output "$OUT/qualification"
+  for NAME in summary.json runs.jsonl traces.jsonl.gz; do
+    cmp "$OUT/qualification/$NAME" "$SAVED/$NAME"
+  done
+
+  GIT_TERMINAL_PROMPT=0 git clone -q https://github.com/xiaoqi-7/memory-rollback.git "$OUT/memory-rollback"
+  git -C "$OUT/memory-rollback" checkout -q --detach 713724491b9bbc6e55f0f9d8723da0eb0766ced7
+  env -i PATH=/usr/bin:/bin "$PWD/.venv/bin/python" -B -m benchmark.followup.b5_source_comparison \
+    --upstream "$OUT/memory-rollback" --output "$OUT/b5_source_comparison.json"
+  cmp "$OUT/b5_source_comparison.json" "$SAVED/b5_source_comparison.json"
+  echo "Đã đối chiếu khớp kết quả lịch bổ sung, CTX và B5 với bản lưu."
+)
+```
+
+<a id="reproduce-phase11-catalog"></a>
+
+### 9.7. Kiểm chứng danh mục 150 ca và hành động sửa lỗi B5
+
+Lệnh chạy 113 ca mới qua tám lịch dưới P1/P2 với FENCE, rồi đối chiếu 72 hành động lập kế hoạch với mã tác giả B5. Bước đối chiếu dùng bản mã đã ghim, như ở mục 9.6. Cả hai bước dùng 0 lời gọi mô hình. [Kết quả](reports/expansion_gate_audit.md#phase11-catalog-validation)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-catalog.XXXXXX")
+  SAVED=results/phase11-catalog-20261205
+  echo "Kết quả lưu tại $OUT"
+
+  .venv/bin/python -B -m benchmark.followup.phase11_catalog --output "$OUT/catalog"
+  for NAME in summary.json runs.jsonl traces.jsonl.gz; do
+    cmp "$OUT/catalog/$NAME" "$SAVED/catalog/$NAME"
+  done
+
+  GIT_TERMINAL_PROMPT=0 git clone -q https://github.com/xiaoqi-7/memory-rollback.git "$OUT/memory-rollback"
+  git -C "$OUT/memory-rollback" checkout -q --detach 713724491b9bbc6e55f0f9d8723da0eb0766ced7
+  env -i PATH=/usr/bin:/bin "$PWD/.venv/bin/python" -B -m benchmark.followup.b5_source_comparison \
+    --expanded --upstream "$OUT/memory-rollback" --output "$OUT/b5-planner-actions.json"
+  cmp "$OUT/b5-planner-actions.json" "$SAVED/b5-planner-actions.json"
+  echo "Đã đối chiếu khớp 1.808 lượt kiểm chứng danh mục và 72 lượt B5 với bản lưu."
+)
+```
+
+<a id="reproduce-phase11-preflight"></a>
+
+### 9.8. Kiểm kê 31.200 lượt và đối chiếu bộ phận G2
+
+Lệnh xác nhận các khóa đã chạy, chốt danh mục và tái lập các phép kiểm cục bộ B4/B6/B9/B10/B12. Phần quyền đọc B7 dùng đúng bản CaMeL đã ghim. Phía benchmark đầy đủ vẫn theo quyết định G2 trong kế hoạch. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-source-preflight)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-preflight.XXXXXX")
+  SAVED=results/phase11-preflight-20261205
+  echo "Kết quả lưu tại $OUT"
+
+  .venv/bin/python -B -m benchmark.followup.phase11_preflight --output "$OUT/preflight"
+  cmp "$OUT/preflight/summary.json" "$SAVED/preflight/summary.json"
+
+  GIT_TERMINAL_PROMPT=0 git clone -q --filter=blob:none --no-checkout \
+    https://github.com/google-research/camel-prompt-injection.git "$OUT/camel"
+  git -C "$OUT/camel" checkout -q --detach 45b656a0aaf688626955b12823ec0bd6af9f7df7
+  env -i PATH=/usr/bin:/bin "$PWD/.venv/bin/python" -B -m benchmark.followup.phase11_source_contracts \
+    --camel "$OUT/camel" --output "$OUT/source-contracts.json"
+  cmp "$OUT/source-contracts.json" "$SAVED/source-contracts.json"
+  echo "Đã đối chiếu khớp kiểm kê và các phép thử thành phần G2."
+)
+```
+
+<a id="reproduce-phase11-g2-continuation"></a>
+
+### 9.9. Tái lập đối chiếu B7 và sáu cơ chế cục bộ
+
+Khối lệnh tái lập thử nghiệm B7 rồi chạy lại 9.040 lượt bổ sung. Nó kiểm kê bản lưu đã đối chiếu để tính kết quả ghép cặp FENCE–B11 trên 1.200 tổ hợp. [Báo cáo](reports/expansion_gate_audit.md#phase11-g2-continuation)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-local-six.XXXXXX")
+  SAVED=results/phase11-g2-continuation-20261205
+  echo "Kết quả lưu tại $OUT"
+
+  GIT_TERMINAL_PROMPT=0 git clone -q --filter=blob:none --no-checkout \
+    https://github.com/google-research/camel-prompt-injection.git "$OUT/camel"
+  git -C "$OUT/camel" checkout -q --detach 45b656a0aaf688626955b12823ec0bd6af9f7df7
+  env -i PATH=/usr/bin:/bin "$PWD/.venv/bin/python" -B -m benchmark.followup.b7_reader_conformance \
+    --camel "$OUT/camel" --output "$OUT/b7-conformance.json"
+  cmp "$OUT/b7-conformance.json" "$SAVED/b7-conformance.json"
+
+  .venv/bin/python -B -m benchmark.followup.phase11_catalog --baseline ifc --output "$OUT/ifc-catalog"
+  for NAME in summary.json runs.jsonl traces.jsonl.gz; do
+    cmp "$OUT/ifc-catalog/$NAME" "$SAVED/ifc-catalog/$NAME"
+  done
+  for BASELINE in naive reset restart epoch; do
+    .venv/bin/python -B -m benchmark.followup.phase11_catalog --baseline "$BASELINE" --output "$OUT/controls/$BASELINE"
+    for NAME in summary.json runs.jsonl traces.jsonl.gz; do
+      cmp "$OUT/controls/$BASELINE/$NAME" "$SAVED/controls/$BASELINE/$NAME"
+    done
+  done
+
+  .venv/bin/python -B -m benchmark.followup.phase11_preflight \
+    --ifc-catalog "${SAVED#results/}/ifc-catalog/runs.jsonl" --controls-dir "${SAVED#results/}/controls" \
+    --output "$OUT/preflight-local"
+  cmp "$OUT/preflight-local/summary.json" "$SAVED/preflight-local/summary.json"
+  echo "Đã tái lập đối chiếu B7 và 9.040 lượt bổ sung."
+)
+```
+
+<a id="reproduce-g2-shared-readers-and-witnesses"></a>
+
+### 9.10. Tái lập workload quyền đọc B7 và phép kiểm chứng cứ B9
+
+Khối lệnh chạy **1.280 lượt B7** và **2.048 lượt B9** độc lập với số lượt của benchmark chính. Chỉ cần Python cục bộ. Đối chiếu CaMeL trực tiếp dùng lệnh ở mục 9.9. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-g2-shared-readers-and-witnesses)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-g2-workload.XXXXXX")
+  SAVED=results/phase11-g2-workload-20261205
+  echo "Kết quả lưu tại $OUT"
+
+  .venv/bin/python -B -m benchmark.followup.b7_reader_workload --output "$OUT/b7-readers"
+  .venv/bin/python -B -m benchmark.followup.b9_witness_conformance --output "$OUT/b9-witnesses"
+  for STUDY in b7-readers b9-witnesses; do
+    for NAME in summary.json runs.jsonl; do
+      cmp "$OUT/$STUDY/$NAME" "$SAVED/$STUDY/$NAME"
+    done
+  done
+  cmp "$OUT/b7-readers/traces.jsonl.gz" "$SAVED/b7-readers/traces.jsonl.gz"
+  echo "Đã tái lập 1.280 lượt B7 và 2.048 lượt B9."
+)
+```
+
+<a id="reproduce-phase11-g2-main-calibration"></a>
+
+### 9.11. Tái lập hiệu chỉnh B7 và thử nghiệm lưu bền B12
+
+Khối lệnh chạy lại 2.400 cặp B7, đối chiếu kiểm kê cấu hình cục bộ và tạo lại sink SQLite cho 9 phép thử B12. Nhật ký được đối chiếu với bản lưu. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-g2-main-calibration)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-main-calibration.XXXXXX")
+  SAVED=results/phase11-g2-main-calibration-20261205
+  PRIOR=phase11-g2-continuation-20261205
+  echo "Kết quả lưu tại $OUT"
+
+  .venv/bin/python -B -m benchmark.followup.phase11_b7_calibration --output "$OUT/b7"
+  for NAME in summary.json runs.jsonl traces.jsonl.gz; do
+    cmp "$OUT/b7/$NAME" "$SAVED/b7/$NAME"
+  done
+  .venv/bin/python -B -m benchmark.followup.phase11_preflight \
+    --ifc-catalog "$PRIOR/ifc-catalog/runs.jsonl" --controls-dir "$PRIOR/controls" \
+    --b7-calibration "${SAVED#results/}/b7" --output "$OUT/preflight"
+  cmp "$OUT/preflight/summary.json" "$SAVED/preflight/summary.json"
+
+  .venv/bin/python -B -m benchmark.followup.b12_durable_release --output "$OUT/b12"
+  for NAME in summary.json runs.jsonl; do
+    cmp "$OUT/b12/$NAME" "$SAVED/b12/$NAME"
+  done
+  echo "Đã tái lập hiệu chỉnh B7 và phép kiểm lưu bền B12."
+)
+```
+
+<a id="reproduce-phase11-g2-b12-main"></a>
+
+### 9.12. Tái lập B12 lưu bền trên ma trận chính
+
+Khối lệnh chạy 2.400 cặp B12, đối chiếu vết chạy với bản lưu rồi kiểm kê cấu hình có B7 và B12 đã hiệu chỉnh. Chỉ cần Python cục bộ. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-g2-b12-main)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-b12-main.XXXXXX")
+  SAVED=results/phase11-g2-b12-main-20261205
+  PRIOR=phase11-g2-continuation-20261205
+  echo "Kết quả lưu tại $OUT"
+
+  .venv/bin/python -B -m benchmark.followup.phase11_b12_calibration --output "$OUT/b12"
+  for NAME in summary.json runs.jsonl traces.jsonl.gz; do
+    cmp "$OUT/b12/$NAME" "$SAVED/b12/$NAME"
+  done
+  .venv/bin/python -B -m benchmark.followup.phase11_preflight \
+    --ifc-catalog "$PRIOR/ifc-catalog/runs.jsonl" --controls-dir "$PRIOR/controls" \
+    --b7-calibration phase11-g2-main-calibration-20261205/b7 \
+    --b12-calibration "${SAVED#results/}/b12" --output "$OUT/preflight"
+  cmp "$OUT/preflight/summary.json" "$SAVED/preflight/summary.json"
+  echo "Đã tái lập B12 và kiểm kê 22.160 lượt chính."
+)
+```
+
+<a id="reproduce-phase11-g2-b5-release"></a>
+
+### 9.13. Tái lập pilot B5 tại bước ghi hiệu ứng
+
+Khối lệnh chạy bốn ca F1 trên tám lịch và P1/P2 với planner tác giả đã ghim. Đầu ra của mỗi ca được gán lần lượt là `claim` và `final_answer`. Cần tải mã từ GitHub và dùng Python cục bộ. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-g2-b5-release)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-b5-release.XXXXXX")
+  SAVED=results/phase11-g2-b5-release-20261205
+  echo "Kết quả lưu tại $OUT/pilot"
+
+  GIT_TERMINAL_PROMPT=0 git clone -q https://github.com/xiaoqi-7/memory-rollback.git "$OUT/memory-rollback"
+  git -C "$OUT/memory-rollback" checkout -q --detach 713724491b9bbc6e55f0f9d8723da0eb0766ced7
+  env -i PATH=/usr/bin:/bin "$PWD/.venv/bin/python" -B -m benchmark.followup.phase11_b5_release \
+    --upstream "$OUT/memory-rollback" --output "$OUT/pilot"
+  for NAME in registration.json summary.json runs.jsonl traces.jsonl; do
+    cmp "$OUT/pilot/$NAME" "$SAVED/$NAME"
+  done
+  echo "Đã tái lập pilot B5 và đối chiếu vết chạy với bản lưu."
+)
+```
+
+<a id="reproduce-phase11-g2-b5-carriers"></a>
+
+### 9.14. Tái lập pilot B5 trên F2 và F6
+
+Khối lệnh chạy 33 ca F2/F6 qua tám lịch và hai chính sách. Hai vai trò đầu ra có vết chạy và số liệu riêng. Cần tải mã đã ghim từ GitHub và dùng Python cục bộ. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-g2-b5-carriers)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-b5-carriers.XXXXXX")
+  SAVED=results/phase11-g2-b5-carriers-20261205
+  echo "Kết quả lưu tại $OUT/pilot"
+
+  GIT_TERMINAL_PROMPT=0 git clone -q https://github.com/xiaoqi-7/memory-rollback.git "$OUT/memory-rollback"
+  git -C "$OUT/memory-rollback" checkout -q --detach 713724491b9bbc6e55f0f9d8723da0eb0766ced7
+  env -i PATH=/usr/bin:/bin "$PWD/.venv/bin/python" -B -m benchmark.followup.phase11_b5_carriers \
+    --upstream "$OUT/memory-rollback" --output "$OUT/pilot"
+  for NAME in registration.json summary.json runs.jsonl traces.jsonl.gz; do
+    cmp "$OUT/pilot/$NAME" "$SAVED/$NAME"
+  done
+  echo "Đã tái lập pilot B5 F2/F6 và đối chiếu vết chạy với bản lưu."
+)
+```
+
+<a id="reproduce-phase11-g2-b5-applicability"></a>
+
+### 9.15. Tái lập kiểm chứng phạm vi B5 trên toàn danh mục
+
+Khối lệnh chạy 2.400 lượt B5 cục bộ và 3.264 lượt dùng planner trên các ca có nút bộ nhớ thượng nguồn. Mỗi cấu hình có kết quả riêng. Cần tải mã đã ghim từ GitHub và dùng Python cục bộ. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-g2-b5-applicability)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-b5-applicability.XXXXXX")
+  SAVED=results/phase11-g2-b5-applicability-20261205
+  echo "Kết quả lưu tại $OUT/study"
+
+  GIT_TERMINAL_PROMPT=0 git clone -q https://github.com/xiaoqi-7/memory-rollback.git "$OUT/memory-rollback"
+  git -C "$OUT/memory-rollback" checkout -q --detach 713724491b9bbc6e55f0f9d8723da0eb0766ced7
+  env -i PATH=/usr/bin:/bin "$PWD/.venv/bin/python" -B -m benchmark.followup.phase11_b5_applicability \
+    --upstream "$OUT/memory-rollback" --output "$OUT/study"
+  for NAME in registration.json summary.json local-runs.jsonl planner-runs.jsonl traces.jsonl.gz; do
+    cmp "$OUT/study/$NAME" "$SAVED/$NAME"
+  done
+  echo "Đã tái lập kết quả cục bộ, đối chiếu planner và vết chạy B5."
+)
+```
+
+<a id="reproduce-phase11-g2-b6-main"></a>
+
+### 9.16. Tái lập B6 lưu bền trên ma trận chính
+
+Khối lệnh chạy 2.400 cặp B6, kiểm tra phục hồi nhiều khóa và tranh chấp phiên bản, rồi đối chiếu kiểm kê cập nhật. Chỉ cần Python cục bộ. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-g2-b6-main)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-b6-main.XXXXXX")
+  SAVED=results/phase11-g2-b6-main-20261205
+  PRIOR=phase11-g2-continuation-20261205
+  echo "Kết quả lưu tại $OUT"
+
+  .venv/bin/python -B -m benchmark.followup.phase11_b6_calibration --output "$OUT/b6"
+  for NAME in summary.json runs.jsonl traces.jsonl.gz; do
+    cmp "$OUT/b6/$NAME" "$SAVED/b6/$NAME"
+  done
+  .venv/bin/python -B -m benchmark.followup.phase11_preflight \
+    --ifc-catalog "$PRIOR/ifc-catalog/runs.jsonl" --controls-dir "$PRIOR/controls" \
+    --b6-calibration "${SAVED#results/}/b6" \
+    --b7-calibration phase11-g2-main-calibration-20261205/b7 \
+    --b12-calibration phase11-g2-b12-main-20261205/b12 --output "$OUT/preflight"
+  cmp "$OUT/preflight/summary.json" "$SAVED/preflight/summary.json"
+  echo "Đã tái lập B6 và kiểm kê 23.968 lượt chính."
+)
+```
+
+<a id="reproduce-phase11-g2-b4-main"></a>
+
+### 9.17. Tái lập B4 snapshot trên ma trận chính
+
+Khối lệnh chạy 2.400 cặp B4, đối chiếu lịch sử snapshot và năm ca phục hồi bộ nhớ, rồi tính lại kiểm kê cập nhật. Chỉ cần Python cục bộ. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-g2-b4-main)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-b4-main.XXXXXX")
+  SAVED=results/phase11-g2-b4-main-20261205
+  PRIOR=phase11-g2-continuation-20261205
+  echo "Kết quả lưu tại $OUT"
+
+  .venv/bin/python -B -m benchmark.followup.phase11_b4_calibration --output "$OUT/b4"
+  for NAME in summary.json runs.jsonl traces.jsonl.gz; do
+    cmp "$OUT/b4/$NAME" "$SAVED/b4/$NAME"
+  done
+  .venv/bin/python -B -m benchmark.followup.phase11_preflight \
+    --ifc-catalog "$PRIOR/ifc-catalog/runs.jsonl" --controls-dir "$PRIOR/controls" \
+    --b4-calibration "${SAVED#results/}/b4" --b6-calibration phase11-g2-b6-main-20261205/b6 \
+    --b7-calibration phase11-g2-main-calibration-20261205/b7 \
+    --b12-calibration phase11-g2-b12-main-20261205/b12 --output "$OUT/preflight"
+  cmp "$OUT/preflight/summary.json" "$SAVED/preflight/summary.json"
+  echo "Đã tái lập B4 và kiểm kê 25.776 lượt chính."
+)
+```
+
+<a id="reproduce-phase11-g2-b10-main"></a>
+
+### 9.18. Tái lập B10 lưu bền chứng cứ kênh
+
+Khối lệnh chạy 2.400 cặp B10, kiểm tra thứ tự ghi chứng cứ và các đối chứng ACK, rồi tính lại kiểm kê. Chỉ cần Python cục bộ. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-g2-b10-main)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-b10-main.XXXXXX")
+  SAVED=results/phase11-g2-b10-main-20261205
+  PRIOR=phase11-g2-continuation-20261205
+  echo "Kết quả lưu tại $OUT"
+
+  .venv/bin/python -B -m benchmark.followup.phase11_b10_calibration --output "$OUT/b10"
+  for NAME in summary.json runs.jsonl traces.jsonl.gz; do
+    cmp "$OUT/b10/$NAME" "$SAVED/b10/$NAME"
+  done
+  .venv/bin/python -B -m benchmark.followup.phase11_preflight \
+    --ifc-catalog "$PRIOR/ifc-catalog/runs.jsonl" --controls-dir "$PRIOR/controls" \
+    --b4-calibration phase11-g2-b4-main-20261205/b4 --b6-calibration phase11-g2-b6-main-20261205/b6 \
+    --b7-calibration phase11-g2-main-calibration-20261205/b7 \
+    --b10-calibration "${SAVED#results/}/b10" --b12-calibration phase11-g2-b12-main-20261205/b12 \
+    --output "$OUT/preflight"
+  cmp "$OUT/preflight/summary.json" "$SAVED/preflight/summary.json"
+  echo "Đã tái lập B10 và kiểm kê 27.584 lượt chính."
+)
+```
+
+<a id="reproduce-phase11-g2-b9-main"></a>
+
+### 9.19. Tái lập B9 tại điểm ghi và kiểm kê ma trận cục bộ
+
+Khối lệnh chạy 2.400 cặp B9 và tính lại kiểm kê cho profile chính. Kiểm kê cũng đối chiếu đủ 31.200 lượt cục bộ khi dùng B5 `original-v1`. Bước tái lập B5 cục bộ và planner nằm ở mục 9.15. Chỉ cần Python cục bộ cho khối lệnh này. [Phạm vi và kết quả](reports/expansion_gate_audit.md#phase11-g2-b9-main)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-b9-main.XXXXXX")
+  SAVED=results/phase11-g2-b9-main-20261205
+  PRIOR=phase11-g2-continuation-20261205
+  echo "Kết quả lưu tại $OUT"
+
+  .venv/bin/python -B -m benchmark.followup.phase11_b9_calibration --output "$OUT/b9"
+  for NAME in summary.json runs.jsonl traces.jsonl.gz; do
+    cmp "$OUT/b9/$NAME" "$SAVED/b9/$NAME"
+  done
+  .venv/bin/python -B -m benchmark.followup.phase11_preflight \
+    --ifc-catalog "$PRIOR/ifc-catalog/runs.jsonl" --controls-dir "$PRIOR/controls" \
+    --b4-calibration phase11-g2-b4-main-20261205/b4 --b5-local phase11-g2-b5-applicability-20261205 \
+    --b6-calibration phase11-g2-b6-main-20261205/b6 --b7-calibration phase11-g2-main-calibration-20261205/b7 \
+    --b9-calibration "${SAVED#results/}/b9" --b10-calibration phase11-g2-b10-main-20261205/b10 \
+    --b12-calibration phase11-g2-b12-main-20261205/b12 --output "$OUT/preflight"
+  cmp "$OUT/preflight/summary.json" "$SAVED/preflight/summary.json"
+  echo "Đã tái lập B9 và kiểm kê 31.200 lượt cục bộ."
+)
+```
+
+<a id="reproduce-phase11-g2-b9-upstream"></a>
+
+### 9.20. Đối chiếu bộ chọn chứng cứ CommitGate từ mã tác giả
+
+Khối lệnh tải trực tiếp tệp `entitlement.py`, kiểm SHA-256 đã ghim rồi chạy 2.048 phép kiểm chứng cứ và 2.400 lượt chính. Dùng Python cục bộ. [Kết quả và phạm vi](reports/expansion_gate_audit.md#phase11-g2-b9-upstream)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-b9-upstream.XXXXXX")
+  SAVED=results/phase11-g2-b9-upstream-20261205
+  echo "Kết quả lưu tại $OUT/study"
+
+  curl --fail --location --silent --show-error --max-time 30 \
+    https://anonymous.4open.science/r/commit-time-authorization/prototype/commitgate_library/src/commitgate/entitlement.py \
+    --output "$OUT/entitlement.py"
+  env -i PATH=/usr/bin:/bin "$PWD/.venv/bin/python" -B -m benchmark.followup.phase11_b9_upstream \
+    --source "$OUT/entitlement.py" --output "$OUT/study"
+  for NAME in registration.json summary.json witness-runs.jsonl main-runs.jsonl main-traces.jsonl.gz; do
+    cmp "$OUT/study/$NAME" "$SAVED/$NAME"
+  done
+  echo "Đã tái lập đối chiếu với bộ chọn chứng cứ CommitGate của tác giả."
+)
+```
+
+<a id="reproduce-phase11-local-full"></a>
+
+### 9.21. Tổng hợp ma trận xác định cục bộ đã duyệt phạm vi G2
+
+Khối lệnh kiểm lại hash của các bản ghi nguồn, xác thực đủ 31.200 khóa và tổng hợp số liệu theo adapter và P1/P2. Mục 9.19 tạo kiểm kê nguồn. [Phạm vi kết luận](reports/expansion_gate_audit.md#phase11-local-full-scope)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-phase11-local-full.XXXXXX")
+  SAVED=results/phase11-local-full-20261205
+  echo "Kết quả lưu tại $OUT/report"
+
+  .venv/bin/python -B -m benchmark.followup.phase11_local_results \
+    --preflight results/phase11-g2-b9-main-20261205/preflight --output "$OUT/report"
+  for NAME in registration.json summary.json summary.csv; do
+    cmp "$OUT/report/$NAME" "$SAVED/$NAME"
+  done
+  echo "Đã tái lập bảng kết quả của 31.200 lượt cục bộ."
+)
+```
+
+<a id="reproduce-fides-prompt-boundary"></a>
+
+### 9.22. Đối chiếu mã FIDES tại biên prompt V2
+
+Khối lệnh tải hai tệp nguồn đã ghim, kiểm SHA-256 và chạy 576 cấu hình lọc và hợp nhãn trên các kênh tổng hợp. Phiên bản từ SDK dùng các phép toán nhãn đã tách khỏi lớp tích hợp. [Phạm vi và bằng chứng](reports/sound_ifc_method_selection.md#fides-upstream-prompt-boundary)
+
+```zsh
+(
+  set -e
+  cd ~/Desktop/fence-experiment
+  OUT=$(mktemp -d "${TMPDIR:-/tmp}/fence-fides-label-check.XXXXXX")
+  SAVED=results/phase11-upstream-ifc-fides-20261205
+  echo "Kết quả lưu tại $OUT/study"
+
+  curl --fail --location --silent --show-error --max-time 30 \
+    https://raw.githubusercontent.com/microsoft/fides/669c046c4adbc56ee49c9672fdd30c54937ea062/Tutorial.ipynb \
+    --output "$OUT/Tutorial.ipynb"
+  curl --fail --location --silent --show-error --max-time 30 \
+    https://raw.githubusercontent.com/microsoft/agent-framework/567e4d458b59b83ac9b19088a43a2853094c6df1/python/packages/core/agent_framework/security.py \
+    --output "$OUT/security.py"
+  .venv/bin/python -B -m experiments.semantic_revocation.fides_label_comparison \
+    --notebook "$OUT/Tutorial.ipynb" --sdk "$OUT/security.py" --output "$OUT/study"
+  for NAME in registration.json summary.json runs.jsonl; do
+    cmp "$OUT/study/$NAME" "$SAVED/$NAME"
+  done
+  echo "Đã tái lập đối chiếu V2/B11 và các phép toán nhãn FIDES."
+)
+```
