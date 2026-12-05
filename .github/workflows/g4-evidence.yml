@@ -1,0 +1,28 @@
+name: G4 hosted evidence
+on:
+  push:
+    branches:
+      - 'ci-evidence-g4/**'
+permissions:
+  contents: read
+jobs:
+  upstream-tests:
+    name: G4 upstream tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify Git subject
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git show -s --format='%H %T %P' HEAD
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.14.0'
+      - name: Check native tests and observe patch behavior
+        run: |
+          npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+          npm test
+          node -e "process.stdout.write(require('./').lookup('sample.fence-g4-doc') || 'missing')"
